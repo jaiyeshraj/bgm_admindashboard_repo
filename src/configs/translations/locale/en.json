@@ -9,6 +9,11 @@
   "users": "Users",
   "button.logout": "Logout",
   "logout_warning": "Warning",
+  "reply":"Reply",
   "yes": "Yes",
+  "message": "Message",
+  "send": "Send",
+  "empty_spaces": "Text field shouldn’t be empty ",
+  "reply_feedback": "New Message",
   "no": "No"
 }
