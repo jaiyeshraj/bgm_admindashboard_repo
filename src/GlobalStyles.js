@@ -9,7 +9,7 @@ const GlobalStyles = createGlobalStyle`
     :root {
         --overallBackground: #fff;
         --grey: #343A41;
-        --yellow: #E5E16B;
+        --blue: #0990A6
     }
     @font-face {
         font-family: 'Inter';

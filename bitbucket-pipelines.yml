@@ -1,4 +1,4 @@
-image: node:14.17.0
+image: atlassian/default-image:2
 
 clone:
   depth: full # SonarCloud scanner needs the full history to assign issues properly
@@ -6,31 +6,111 @@ clone:
 definitions:
   services:
     docker:
-      memory: 2048
+      memory: 2048 # reduce memory for docker-in-docker from 1GB to 2048MB
   caches:
     sonar: ~/.sonar/cache # Caching SonarCloud artifacts will speed up your build
   steps:
-    - step: &build-test-sonarcloud
-        name: Build, test and analyze on SonarCloud
+    - step: &Test-build
+        name: Build
         caches:
           - node
           - sonar
         script:
-          - pipe: sonarsource/sonarcloud-scan:1.2.2
-    - step: &check-quality-gate-sonarcloud
-        name: Check the Quality Gate on SonarCloud
+          - apt-get install -y zip
+          - zip -r production.zip .
+          - chmod +x ./scripts/start_server.sh
+          - ./scripts/start_server.sh
+          - pipe: sonarsource/sonarcloud-scan:1.4.0
+            variables:
+              SONAR_TOKEN: ${SONAR_TOKEN}
+          - pipe: sonarsource/sonarcloud-quality-gate:0.1.6
+            variables:
+              SONAR_TOKEN: ${SONAR_TOKEN}
+        artifacts:
+          - production.zip
+    - step: &Deploy-step
+        name: Upload to S3
+        services:
+          - docker
         script:
-          - pipe: sonarsource/sonarcloud-quality-gate:0.1.4
-
-pipelines: # More info here: https://confluence.atlassian.com/bitbucket/configure-bitbucket-pipelines-yml-792298910.html
+          - pipe: atlassian/aws-code-deploy:0.3.2
+            variables:
+              AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+              AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+              AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+              S3_BUCKET: $S3_BUCKET
+              COMMAND: 'upload'
+              APPLICATION_NAME: $APPLICATION_NAME
+              ZIP_FILE: 'production.zip'
+              VERSION_LABEL: 'bgm-0.0.1'
+    - step: &Push-to-server
+        name: Deploy with CodeDeploy
+        services:
+          - docker
+        script:
+          - echo "Environment ${REPOSITORY_VARIABLE}"
+          - pipe: atlassian/aws-code-deploy:0.3.2
+            variables:
+              AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+              AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+              AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+              S3_BUCKET: $S3_BUCKET
+              COMMAND: 'deploy'
+              APPLICATION_NAME: $APPLICATION_NAME
+              DEPLOYMENT_GROUP: $DEPLOYMENT_GROUP
+              IGNORE_APPLICATION_STOP_FAILURES: 'true'
+              FILE_EXISTS_BEHAVIOR: 'OVERWRITE'
+              WAIT: 'true'
+              VERSION_LABEL: 'bgm-0.0.1'
+    - step: &email-sending
+        name: Sending email
+        script:
+          # Test deploy
+          - pipe: atlassian/email-notify:0.4.4
+            variables:
+              USERNAME: ${SENDGRID_USERNAME}
+              PASSWORD: ${SENDGRID_PASSWORD}
+              FROM: ${SENDGRID_FROM_USERNAME}
+              TO: 'backend_alerts@applaunch.io'
+              HOST: ${SMTP_HOST}
+              PORT: ${SMTP_PORT}
+              BODY_HTML: './cicd/scripts/emailTemplate.html'
+pipelines:
   default:
     - step:
-        size: 2x # Double resources available for this step.
+        <<: *Test-build
+        deployment: development-build
   branches:
-    "**":
-      - step: *build-test-sonarcloud
-      - step: *check-quality-gate-sonarcloud
-pull-requests:
-  "**":
-    - step: *build-test-sonarcloud
-    - step: *check-quality-gate-sonarcloud
+    master:
+      - step:
+          <<: *Test-build
+          deployment: development-build
+      - step:
+          <<: *Deploy-step
+          deployment: development-upload-s3
+      - step:
+          <<: *Push-to-server
+          deployment: development-codedeploy
+    staging:
+      - step:
+          <<: *Test-build
+          deployment: staging-build
+      - step:
+          <<: *Deploy-step
+          deployment: staging-upload-s3
+      - step:
+          <<: *Push-to-server
+          deployment: staging-codedeploy
+    release/*:
+      - step:
+          <<: *Test-build
+          deployment: production-build
+      - step:
+          <<: *Deploy-step
+          deployment: production-upload-s3
+      - step:
+          <<: *Push-to-server
+          deployment: production-codedeploy
+      - step:
+          <<: *email-sending
+          deployment: production-email-sending
