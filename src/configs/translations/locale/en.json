@@ -2,7 +2,7 @@
   "button.login": "Login",
   "button.reset":"Reset",
   "placeholder.userId": "User/email",
-  "placeholder.password": "Password",
+  "placeholder.pwd": "Password",
   "dashboard": "Overview",
   "favorites": "Favorites",
   "feedback": "Feedback",

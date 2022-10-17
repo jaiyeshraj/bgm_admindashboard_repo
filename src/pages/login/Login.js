@@ -55,7 +55,7 @@ const Login = () => {
                 <Input
                   type="password"
                   placeholder={intl.formatMessage({
-                    id: 'placeholder.password',
+                    id: 'placeholder.pwd',
                   })}
                   error={errors.password}
                   name="password"
