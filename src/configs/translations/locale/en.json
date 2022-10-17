@@ -1,0 +1,14 @@
+{
+  "button.login": "Login",
+  "button.reset":"Reset",
+  "placeholder.userId": "User/email",
+  "placeholder.password": "Password",
+  "dashboard": "Overview",
+  "favorites": "Favorites",
+  "feedback": "Feedback",
+  "users": "Users",
+  "button.logout": "Logout",
+  "logout_warning": "Warning",
+  "yes": "Yes",
+  "no": "No"
+}

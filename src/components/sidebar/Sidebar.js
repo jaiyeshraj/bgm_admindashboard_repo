@@ -1,0 +1,75 @@
+import React from 'react';
+import * as S from './sidebar.styles';
+import { useIntl } from 'react-intl';
+import { MenuList } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
+
+// Images
+import LogoOne from 'assets/images/logo.svg';
+
+//route
+import { ROOT, USERS, FAVORITES, FEEDBACK } from 'routes/routes';
+
+//icon
+import { MdDashboardCustomize, MdSpa, MdFavorite } from 'react-icons/md';
+import { HiOutlineUsers } from 'react-icons/hi';
+
+import { RiFeedbackLine } from 'react-icons/ri';
+
+//redux
+import { useSelector } from 'react-redux';
+
+const Sidebar = () => {
+  const intl = useIntl();
+  const history = useHistory();
+  const toggle = useSelector(state => state.auth.toggle);
+
+  const sidebarMenu = [
+    {
+      src: <MdDashboardCustomize />,
+      title: intl.formatMessage({ id: 'dashboard' }),
+      route: ROOT,
+    },
+    {
+      src: <HiOutlineUsers />,
+      title: intl.formatMessage({ id: 'users' }),
+      route: USERS,
+    },
+    {
+      src: <MdFavorite />,
+      title: intl.formatMessage({ id: 'favorites' }),
+      route: FAVORITES,
+    },
+    {
+      src: <RiFeedbackLine />,
+      title: intl.formatMessage({ id: 'feedback' }),
+      route: FEEDBACK,
+    },
+  ];
+
+  const handleMenuClick = clickedMenu => {
+    history.push(clickedMenu);
+  };
+
+  return (
+    <S.SidebarContainer toggled={toggle}>
+      <S.SidebarLogo toggled={toggle}>
+        <S.LogoImage toggled={toggle} src={LogoOne} aria-label="ResilYou Logo" />
+      </S.SidebarLogo>
+
+      <S.SidebarMenu>
+        <MenuList>
+          {sidebarMenu &&
+            sidebarMenu.map(item => (
+              <S.MenuItem toggled={toggle} onClick={() => handleMenuClick(item.route)}>
+                <S.Icon toggled={toggle}>{item.src}</S.Icon>
+                <S.MenuTitle>{item.title}</S.MenuTitle>
+              </S.MenuItem>
+            ))}
+        </MenuList>
+      </S.SidebarMenu>
+    </S.SidebarContainer>
+  );
+};
+
+export default Sidebar;

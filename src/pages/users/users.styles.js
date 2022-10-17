@@ -1,0 +1,40 @@
+import styled from 'styled-components';
+
+export const td = styled.td`
+  border: 1px solid #dddddd;
+
+  text-align: left;
+
+  padding: 8px;
+
+  text-align: left;
+`;
+
+export const tr = styled.tr`
+  border: 1px solid #dddddd;
+
+  padding: 5px;
+
+  text-align: left;
+
+  font-family: Inter;
+
+  font-size: 20px;
+`;
+
+export const th = styled.th`
+  text-align: left;
+
+  border: 1px solid #dddddd;
+
+  padding: 8px;
+
+  font-family: Inter;
+`;
+
+export const table = styled.table`
+  border-collapse: collapse;
+
+  font-family: Inter;
+  width: 100%;
+`;
