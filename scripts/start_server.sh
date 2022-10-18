@@ -32,8 +32,8 @@ git secrets --add --allowed 'src/configs/translations/locale/en.json:.*'
 git secrets --add --allowed 'package.json:.*'
 git secrets --add --allowed 'src/assets/images/logoScannatics.svg:.*'
 
-git secrets --add -l 'AKIA[0-9A-Z]{20}:'
-git secrets --add -l '"AKIA[0-9A-Z]{20}":'
+# git secrets --add -l 'AKIA[0-9A-Z]{20}:'
+# git secrets --add -l '"AKIA[0-9A-Z]{20}":'
 # git secrets --add  "'[0-9a-zA-Z@#$%^!&+=.\-_:*]{20,200}'"
 # git secrets --add  '"[0-9a-zA-Z@#$%^!&+=.\-_:*]{20,200}"'
 # git secrets --add  '[0-9a-zA-Z@#$%^!&+=.\-_:*]{20,200}'
