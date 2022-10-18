@@ -1,0 +1,20 @@
+{
+  "button.login": "Login",
+  "button.reset":"Reset",
+  "placeholder.userId": "User/email",
+  "placeholder.pwd": "Password",
+  "dashboard": "Overview",
+  "challenges": "Challenges",
+  "users": "Users",
+  "button.logout": "Logout",
+  "logout_warning": "Warning",
+  "yes": "Yes",
+  "no": "No",
+  "feedback": "Feedback",
+  "reply":"Reply",
+  "message": "Message",
+  "reply_feedback": "New Message",
+  "empty_spaces": "Text field shouldn’t be empty ",
+  "send": "Send",
+  "favorites": "Favorites"
+}
