@@ -11,6 +11,7 @@ import Dashboard from 'pages/dashboard/Dashboard';
 import Users from 'pages/users/Users';
 import Favorites from 'pages/favorites/Favorites';
 import Feedback from 'pages/feedback/Feedback';
+import Challenges from 'pages/challenges/Challenges';
 
 const App = () => {
   return (
@@ -22,6 +23,7 @@ const App = () => {
           <CustomRoute path={routes.USERS} exact component={Users} />
           <CustomRoute path={routes.FAVORITES} exact component={Favorites} />
           <CustomRoute path={routes.FEEDBACK} exact component={Feedback} />
+          <CustomRoute path={routes.CHALLENGES} exact component={Challenges} />
 
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>

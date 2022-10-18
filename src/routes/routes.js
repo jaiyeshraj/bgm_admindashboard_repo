@@ -5,3 +5,4 @@ export const DASHBOARD = '/dashboard';
 export const USERS = '/users';
 export const FAVORITES = '/favorites';
 export const FEEDBACK = '/feedback';
+export const CHALLENGES = '/challenges';

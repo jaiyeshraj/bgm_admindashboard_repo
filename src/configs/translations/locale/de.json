@@ -4,6 +4,7 @@
   "placeholder.userId": "User/email",
   "placeholder.pwd": "Password",
   "dashboard": "Overview",
+  "challenges": "Challenges",
   "users": "Users",
   "button.logout": "Logout",
   "logout_warning": "Warning",

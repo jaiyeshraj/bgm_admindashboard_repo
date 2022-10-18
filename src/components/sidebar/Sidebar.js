@@ -8,12 +8,12 @@ import { useHistory } from 'react-router-dom';
 import LogoOne from 'assets/images/logo.svg';
 
 //route
-import { ROOT, USERS, FAVORITES, FEEDBACK } from 'routes/routes';
+import { ROOT, USERS, FAVORITES, FEEDBACK, CHALLENGES } from 'routes/routes';
 
 //icon
 import { MdDashboardCustomize, MdFavorite } from 'react-icons/md';
 import { HiOutlineUsers } from 'react-icons/hi';
-
+import { AiOutlineTrophy } from 'react-icons/ai';
 import { RiFeedbackLine } from 'react-icons/ri';
 
 //redux
@@ -39,6 +39,11 @@ const Sidebar = () => {
       src: <MdFavorite />,
       title: intl.formatMessage({ id: 'favorites' }),
       route: FAVORITES,
+    },
+    {
+      src: <AiOutlineTrophy />,
+      title: intl.formatMessage({ id: 'challenges' }),
+      route: CHALLENGES,
     },
     {
       src: <RiFeedbackLine />,

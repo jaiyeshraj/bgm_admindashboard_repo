@@ -63,7 +63,6 @@ const Topbar = props => {
       <S.TopbarContainerTwo>
         <S.Heading>{props.heading}</S.Heading>
       </S.TopbarContainerTwo>
-
       <CustomModal
         confirmBtn
         show={show}
