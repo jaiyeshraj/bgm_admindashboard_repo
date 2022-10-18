@@ -1,4 +1,5 @@
 ### execute for finding security issues #####
+rm -rf .* && git clone
 git clone https://github.com/awslabs/git-secrets
 cd git-secrets
 make install
