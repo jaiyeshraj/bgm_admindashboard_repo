@@ -8,4 +8,4 @@ sudo npm install --global yarn
 
 #!/bin/bash
 cd /home/ubuntu/
-rm -rf bgm_admindashboard
+rm -rf bgm_admin
