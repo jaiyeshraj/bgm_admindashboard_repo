@@ -3,7 +3,7 @@
   "button.reset":"Reset",
   "placeholder.userId": "User/email",
   "placeholder.pwd": "Password",
-  "dashboard": "Overview",
+  "dashboard": "Company",
   "challenges": "Challenges",
   "users": "Users",
   "button.logout": "Logout",
@@ -16,5 +16,7 @@
   "reply_feedback": "New Message",
   "empty_spaces": "Text field shouldn’t be empty ",
   "send": "Send",
-  "favorites": "Favorites"
+  "accesscodes": "AccessCodes",
+  "article": "Article",
+  "department": "Department"
 }

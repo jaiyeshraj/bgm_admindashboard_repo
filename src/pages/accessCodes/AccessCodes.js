@@ -4,10 +4,10 @@ import { useIntl } from 'react-intl';
 //component
 import Layout from 'components/layout/Layout';
 
-const Favorites = () => {
+const AccessCodes = () => {
   const intl = useIntl();
 
-  return <Layout heading={intl.formatMessage({ id: 'favorites' })}></Layout>;
+  return <Layout heading={intl.formatMessage({ id: 'accesscodes' })}></Layout>;
 };
 
-export default Favorites;
+export default AccessCodes;
