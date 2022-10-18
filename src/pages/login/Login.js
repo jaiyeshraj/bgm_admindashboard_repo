@@ -3,7 +3,7 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import * as S from './login.styles';
 import { useIntl } from 'react-intl';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 
 import { ROOT } from '../../routes/routes';
@@ -15,7 +15,7 @@ import Loader from 'components/loader/Loader';
 
 const Login = () => {
   const intl = useIntl();
-  const dispatch = useDispatch();
+
   const history = useHistory();
   const loading = useSelector(state => state.auth.loading);
 
@@ -29,14 +29,9 @@ const Login = () => {
     password: Yup.string().required('Required'),
   });
 
-  const onFormSubmit = (values, { resetForm }) => {
-    console.log(values);
-    resetForm();
-  };
-
   return (
-    <S.LoginContainer>
-      <S.LoginInnerContainer>
+    <S.loginContainer>
+      <S.loginInnerContainer>
         <Formik initialValues={initialValues} validationSchema={validationSchema}>
           {({ handleSubmit, handleChange, values, errors }) => (
             <form noValidate autoComplete="off" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column' }}>
@@ -72,8 +67,8 @@ const Login = () => {
             </form>
           )}
         </Formik>
-      </S.LoginInnerContainer>
-    </S.LoginContainer>
+      </S.loginInnerContainer>
+    </S.loginContainer>
   );
 };
 

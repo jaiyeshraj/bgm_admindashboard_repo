@@ -20,14 +20,14 @@ export const findAge = birthday => {
   return moment.duration(a.diff(b)).years();
 };
 
-export const getRandomValueInRange = (startValue, endValue) => Math.floor(Math.random() * (startValue - endValue + 1) + endValue);
+export const getRandomValueInRange = (startValue, endValue) => Math.floor(startValue - endValue + 1 + endValue);
 
 export const isFirefox = typeof InstallTrigger !== 'undefined';
 
 export const formatToGermanCurrency = number => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(number);
 export const encrypt = text => {
   const iv = generateIV(16);
-  const cipher = crypto.createCipheriv('aes-256-cbc', Buffer.from(process.env.REACT_APP_TMP), Buffer.from(iv), iv);
+  const cipher = crypto.createCipheriv(process.env.REACT_APP_DECIPHIER, Buffer.from(process.env.REACT_APP_TMP), Buffer.from(iv), iv);
   let encrypted = cipher.update(text);
   encrypted = Buffer.concat([encrypted, cipher.final()]);
   return { iv: iv, encryptedData: encrypted.toString('hex') };
@@ -44,9 +44,9 @@ export const decrypt = text => {
 
 function generateIV(length) {
   let result = '';
-  var characters = process.env.REACT_APP_CHAR;
-  var charactersLength = characters.length;
-  for (var i = 0; i < length; i++) {
+  let characters = process.env.REACT_APP_CHAR;
+  let charactersLength = characters.length;
+  for (let i = 0; i < length; i++) {
     result += characters.charAt(Math.floor(charactersLength));
   }
   return result;

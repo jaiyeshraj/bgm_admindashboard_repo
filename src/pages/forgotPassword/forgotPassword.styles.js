@@ -1,13 +1,6 @@
 import styled from 'styled-components';
 
-export const LoginContainer = styled.div`
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-`;
-
-export const LoginInnerContainer = styled.div`
+export const loginInnerContainer = styled.div`
   width: 400px;
   height: 500px;
   background: grey;
@@ -15,9 +8,17 @@ export const LoginInnerContainer = styled.div`
   border-radius: 20px;
   height: auto;
 `;
-
-export const LoginInputContainer = styled.div`
+export const loginContainer = styled.div`
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+`;
+export const loginInputContainer = styled.div`
   margin: 0 0 16px 0;
+`;
+export const CompanyLogo = styled.img`
+  margin: auto 56px;
 `;
 
 export const CompanyLogoContainer = styled.div`
@@ -26,26 +27,23 @@ export const CompanyLogoContainer = styled.div`
   justify-content: center;
 `;
 
-export const CompanyLogo = styled.img`
-  margin: auto 56px;
-`;
-
 export const WelcomeHeading = styled.div`
   font-size: 32px;
 `;
 
 export const WelcomeSubHeading = styled.div`
   font-size: 16px;
-  margin: 12px 0 32px 0;
   color: var(--whiteOpacity);
+  margin: 12px 0 32px 0;
+
   line-height: 22px;
 `;
 
 export const ForgotPassword = styled.div`
-  font-size: 16px;
-  color: var(--yellow);
   text-align: right;
   cursor: pointer;
+  font-size: 16px;
+  color: var(--yellow);
 `;
 
 export const LoginButtonContainer = styled.div`
@@ -53,16 +51,16 @@ export const LoginButtonContainer = styled.div`
 `;
 
 export const NoAccountContainer = styled.div`
-  margin: 24px 0 50px 0;
   text-align: center;
+  margin: 24px 0 50px 0;
+`;
+
+export const LoginFillEmptySpaces = styled.div`
+  height: calc(100vh - 800px);
 `;
 
 export const SignUpButton = styled.span`
   margin: 0 0 0 5px;
   color: var(--yellow);
   cursor: pointer;
-`;
-
-export const LoginFillEmptySpaces = styled.div`
-  height: calc(100vh - 800px);
 `;

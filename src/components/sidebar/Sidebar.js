@@ -11,7 +11,7 @@ import LogoOne from 'assets/images/logo.svg';
 import { ROOT, USERS, FAVORITES, FEEDBACK } from 'routes/routes';
 
 //icon
-import { MdDashboardCustomize, MdSpa, MdFavorite } from 'react-icons/md';
+import { MdDashboardCustomize, MdFavorite } from 'react-icons/md';
 import { HiOutlineUsers } from 'react-icons/hi';
 
 import { RiFeedbackLine } from 'react-icons/ri';

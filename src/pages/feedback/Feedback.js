@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './feedback.styles';
-// import Pagination from '@material-ui/lab/Pagination';
+
 import { Grid, Modal } from '@material-ui/core';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
@@ -25,8 +25,8 @@ const Feedback = () => {
     message: Yup.string().test('empty-check', intl.formatMessage({ id: 'empty_spaces' }), msg => msg && msg.trim().length !== 0),
   });
 
-  const onFormSubmit = values => {};
-  const replyFeedback = val => {
+  const onFormSubmit = _values => {};
+  const replyFeedback = _val => {
     setOpen(true);
   };
 

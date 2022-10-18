@@ -6,7 +6,7 @@ const SquareCheckbox = ({ margin, isChecked, ...props }) => {
 
   return (
     <S.SquareCheckBoxContainer margin={margin} rounded={props.rounded} filled={props.filled}>
-      <S.CustomSquareCheckBox checked={checked} onChange={e => console.log('')} {...props} />
+      <S.CustomSquareCheckBox checked={checked} onChange={() => console.log('')} {...props} />
       <label onClick={() => setChecked(!checked)}></label>
     </S.SquareCheckBoxContainer>
   );

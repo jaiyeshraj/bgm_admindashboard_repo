@@ -8,7 +8,7 @@ import * as yup from 'yup';
 import Dropdown from 'components/formComponents/Dropdown';
 import CustomButton from 'components/formComponents/CustomButton';
 
-const useStyles = makeStyles(theme => ({
+const useStyles = makeStyles(_theme => ({
   root: {
     flexGrow: 1,
     width: '95%',
@@ -54,7 +54,7 @@ function createYupSchema(schema, config) {
   return schema;
 }
 
-const CustomForm = ({ formFields, closeForm, onSubmit, buttonValue }) => {
+const CustomForm = ({ formFields, onSubmit, buttonValue }) => {
   const classes = useStyles();
 
   const initialValues = {};

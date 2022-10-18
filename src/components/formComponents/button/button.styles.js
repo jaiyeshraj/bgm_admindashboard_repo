@@ -6,6 +6,8 @@ export const CustomButtonContainer = styled.div`
   flex-direction: row;
   justify-content: center;
   margin: ${props => props.margin};
+  background: #fff;
+  border-radius: 18px;
 `;
 
 export const CustomButton = styled.button`

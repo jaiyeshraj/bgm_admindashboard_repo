@@ -47,12 +47,12 @@ const ForgotPassword = () => {
   };
 
   return (
-    <S.LoginContainer>
-      <S.LoginInnerContainer>
+    <S.loginContainer>
+      <S.loginInnerContainer>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
-          {({ handleSubmit, handleChange, handleBlur, values, touched, errors, isValid, dirty }) => (
+          {({ handleSubmit, handleChange, values, errors }) => (
             <form noValidate autoComplete="off" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column' }}>
-              <S.LoginInputContainer>
+              <S.loginInputContainer>
                 <Input
                   type="text"
                   placeholder={intl.formatMessage({ id: 'placeholder.userId' })}
@@ -62,7 +62,7 @@ const ForgotPassword = () => {
                   value={values.userId}
                   filled
                 />
-              </S.LoginInputContainer>
+              </S.loginInputContainer>
               {/* <S.LoginInputContainer>
                 <Input
                   type="password"
@@ -84,8 +84,8 @@ const ForgotPassword = () => {
             </form>
           )}
         </Formik>
-      </S.LoginInnerContainer>
-    </S.LoginContainer>
+      </S.loginInnerContainer>
+    </S.loginContainer>
   );
 };
 

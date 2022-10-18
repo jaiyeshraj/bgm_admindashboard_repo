@@ -1,7 +1,7 @@
 import React from 'react';
 import * as S from './switch.styles';
 
-const Switch = ({ color, switchedOn, small, ...props }) => {
+const Switch = ({ _color, switchedOn, small, ...props }) => {
   return (
     <S.SwitchWrapper>
       <S.SwitchContainer>
