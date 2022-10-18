@@ -2,6 +2,7 @@
 
 git clone https://github.com/awslabs/git-secrets
 cd git-secrets
+sudo apt instll -y make
 make install
 cd ../
 git secrets --install
