@@ -9,7 +9,6 @@ definitions:
       memory: 2048 # reduce memory for docker-in-docker from 1GB to 2048MB
   caches:
     sonar: ~/.sonar/cache # Caching SonarCloud artifacts will speed up your build
-
   steps:
     - step: &Test-build
         name: Build
