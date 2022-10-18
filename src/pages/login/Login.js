@@ -44,6 +44,7 @@ const Login = () => {
                   onChange={handleChange}
                   value={values.userId}
                   filled
+                  style={{ marginBottom: '12px' }}
                 />
               </S.LoginInputContainer>
               <S.LoginInputContainer>
@@ -57,9 +58,12 @@ const Login = () => {
                   onChange={handleChange}
                   value={values.password}
                   filled
+                  style={{ marginBottom: '12px' }}
                 />
               </S.LoginInputContainer>
-              <S.ForgotPassword onClick={() => history.push('/forgotPassword')}>Forgot Password?</S.ForgotPassword>
+              <S.ForgotPassword style={{ marginBottom: '8px' }} onClick={() => history.push('/forgotPassword')}>
+                Forgot Password?
+              </S.ForgotPassword>
               <Button textColor="var(--grey)" color="var(--yellow)" onClick={() => history.push(ROOT)} style={{ width: '100%', height: '60px' }}>
                 <TranslationMessage id="button.login" />
               </Button>
