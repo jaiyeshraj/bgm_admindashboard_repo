@@ -10,7 +10,7 @@ export const LoginContainer = styled.div`
 
 export const LoginInnerContainer = styled.div`
   width: 450px;
-  height: 640px;
+
   padding: 50px;
   border-radius: 1rem;
   background: linear-gradient(180deg, rgba(16, 16, 16, 0.0001) -19.09%, #101010 100%);

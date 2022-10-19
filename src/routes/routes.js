@@ -8,3 +8,4 @@ export const FEEDBACK = '/feedback';
 export const CHALLENGES = '/challenges';
 export const ACCESSCODES = '/accesscodes';
 export const ARTICLE = '/article';
+export const USER_INFORMATION = '/userinformation';

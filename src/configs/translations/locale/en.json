@@ -20,6 +20,7 @@
   "send": "Send",
   "accesscodes": "AccessCodes",
   "article": "Article",
+  "user_info": "User Information",
   "welcome_login":"Content Management System",
   "empty_spaces": "Text field shouldn’t be empty ",
   "reply_feedback": "New Message",

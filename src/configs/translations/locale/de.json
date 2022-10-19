@@ -17,6 +17,7 @@
   "feedback": "Feedback",
   "reply":"Reply",
   "message": "Message",
+  "user_info": "User Information",
   "reply_feedback": "New Message",
   "empty_spaces": "Text field shouldn’t be empty ",
   "send": "Send",

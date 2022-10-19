@@ -10,47 +10,46 @@ import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 const Users = () => {
   const intl = useIntl();
 
-  const names = ['Users', 'Edit', 'Delete'];
+  const names = ['User Name', 'Description', 'Image', 'Actions'];
 
   const rows = [
     {
-      Users: '',
+      UserName: '',
 
-      Edit: <AiOutlineEdit />,
+      Description: '',
 
-      Delete: <AiOutlineDelete />,
+      Image: '',
     },
 
     {
-      Users: '',
+      UserName: '',
 
-      Edit: <AiOutlineEdit />,
+      Description: '',
 
-      Delete: <AiOutlineDelete />,
+      Image: '',
+    },
+    {
+      UserName: '',
+
+      Description: '',
+
+      Image: '',
     },
 
     {
-      Users: '',
+      UserName: '',
 
-      Edit: <AiOutlineEdit />,
+      Description: '',
 
-      Delete: <AiOutlineDelete />,
+      Image: '',
     },
 
     {
-      Users: '',
+      UserName: '',
 
-      Edit: <AiOutlineEdit />,
+      Description: '',
 
-      Delete: <AiOutlineDelete />,
-    },
-
-    {
-      Users: '',
-
-      Edit: <AiOutlineEdit />,
-
-      Delete: <AiOutlineDelete />,
+      Image: '',
     },
   ];
 
@@ -68,11 +67,17 @@ const Users = () => {
         <tbody className="table-body">
           {rows.map(x => (
             <S.tr>
-              <S.td>{x.Machines}</S.td>
+              <S.td>{x.UserName}</S.td>
 
-              <S.td>{x.Edit}</S.td>
+              <S.td>{x.Description}</S.td>
 
-              <S.td>{x.Delete}</S.td>
+              <S.td>{x.Image}</S.td>
+              <S.td>
+                <S.actionDiv>
+                  <AiOutlineEdit style={{ marginRight: '16px' }} />
+                  <AiOutlineDelete />
+                </S.actionDiv>
+              </S.td>
             </S.tr>
           ))}
         </tbody>

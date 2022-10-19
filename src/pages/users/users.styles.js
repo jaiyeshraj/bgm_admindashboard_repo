@@ -6,8 +6,6 @@ export const td = styled.td`
   text-align: left;
 
   padding: 8px;
-
-  text-align: left;
 `;
 
 export const tr = styled.tr`
@@ -36,5 +34,10 @@ export const table = styled.table`
   border-collapse: collapse;
 
   font-family: Inter;
+
   width: 100%;
+`;
+export const actionDiv = styled.div`
+  cursor: pointer;
+  // display: contents;
 `;
