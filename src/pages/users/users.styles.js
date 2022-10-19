@@ -39,5 +39,4 @@ export const table = styled.table`
 `;
 export const actionDiv = styled.div`
   cursor: pointer;
-  // display: contents;
 `;
