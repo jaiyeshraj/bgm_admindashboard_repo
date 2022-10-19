@@ -1,4 +1,4 @@
-cd /home/ubuntu/bgm_admindashboard
+cd /home/ubuntu/bgm_admin
 
 buildCommand=$(cat ./package.json \
   | grep build \
@@ -19,11 +19,11 @@ else
 	exit 1
 fi
 
-yarn install
-cp -a //home/ubuntu/node_services/.env /home/ubuntu/bgm_admindashboard
+yarn 
+cp -a //home/ubuntu/node_services/.env /home/ubuntu/bgm_admin
 yarn build
 cp -a //home/ubuntu/node_services/.htaccess /var/www/html
 
-cd /home/ubuntu/bgm_admindashboard
-cp -a //home/ubuntu/bgm_admindashboard/dist/. /var/www/html/
+cd /home/ubuntu/bgm_admin
+cp -a //home/ubuntu/bgm_admin/dist/. /var/www/html/
 ### copy htaccess into html file###
