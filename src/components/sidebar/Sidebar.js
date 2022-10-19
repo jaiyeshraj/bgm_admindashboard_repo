@@ -8,14 +8,13 @@ import { useHistory } from 'react-router-dom';
 import LogoOne from 'assets/images/logo.svg';
 
 //route
-import { ROOT, USERS, DEPARTMENT, FEEDBACK, CHALLENGES, ACCESSCODES, ARTICLE } from 'routes/routes';
+import { ROOT, USERS, DEPARTMENT, FEEDBACK, CHALLENGES, ACCESSCODES, ARTICLE, USER_INFORMATION } from 'routes/routes';
 
 //icon
-import { MdDashboardCustomize, MdOutlineArticle } from 'react-icons/md';
+import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo } from 'react-icons/md';
 import { HiOutlineUsers } from 'react-icons/hi';
-import { AiOutlineTrophy } from 'react-icons/ai';
+import { AiOutlineTrophy, AiOutlineHome } from 'react-icons/ai';
 import { RiFeedbackLine } from 'react-icons/ri';
-import { AiOutlineHome } from 'react-icons/ai';
 import { TbLockAccess } from 'react-icons/tb';
 
 //redux
@@ -56,6 +55,11 @@ const Sidebar = () => {
       src: <AiOutlineTrophy />,
       title: intl.formatMessage({ id: 'challenges' }),
       route: CHALLENGES,
+    },
+    {
+      src: <MdOutlineInfo />,
+      title: intl.formatMessage({ id: 'user_info' }),
+      route: USER_INFORMATION,
     },
     {
       src: <RiFeedbackLine />,

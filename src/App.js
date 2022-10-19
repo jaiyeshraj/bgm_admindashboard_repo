@@ -14,6 +14,7 @@ import Feedback from 'pages/feedback/Feedback';
 import Challenges from 'pages/challenges/Challenges';
 import AccessCodes from 'pages/accessCodes/AccessCodes';
 import Article from 'pages/article/Article';
+import UserInformation from 'pages/userInformation/UserInformation';
 
 const App = () => {
   return (
@@ -28,6 +29,7 @@ const App = () => {
           <CustomRoute path={routes.CHALLENGES} exact component={Challenges} />
           <CustomRoute path={routes.ACCESSCODES} exact component={AccessCodes} />
           <CustomRoute path={routes.ARTICLE} exact component={Article} />
+          <CustomRoute path={routes.USER_INFORMATION} exact component={UserInformation} />
 
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>
