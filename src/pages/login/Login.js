@@ -38,7 +38,7 @@ const Login = () => {
       .email(intl.formatMessage({ id: 'valid_email' })),
     password: Yup.string()
       .required(intl.formatMessage({ id: 'required_password' }))
-      .min(8, intl.formatMessage({ id: 'valid_password_length' })),
+      .min(8, intl.formatMessage({ id: 'valid_pwd_length' })),
   });
 
   const onFormSubmit = (values, { resetForm }) => {

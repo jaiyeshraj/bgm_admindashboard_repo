@@ -5,7 +5,7 @@
   "required_email": "Email is required",
   "valid_email": "Enter a valid email",
   "required_password": "Password is required",
-  "valid_password_length": "Password should be at least 8 characters",
+  "valid_pwd_length": "Password should be at least 8 characters",
   "placeholder.pwd": "Password",
   "dashboard": "Company",
   "department": "Department",
