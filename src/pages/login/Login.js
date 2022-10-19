@@ -10,8 +10,11 @@ import { ROOT } from '../../routes/routes';
 // Components
 import Input from 'components/formComponents/input/Input';
 import TranslationMessage from 'configs/translations/TranslationMessage';
-import Button from 'components/formComponents/button/Button';
+
 import Loader from 'components/loader/Loader';
+
+// Images
+import Logo from 'assets/images/logo.svg';
 
 const Login = () => {
   const intl = useIntl();
@@ -19,60 +22,82 @@ const Login = () => {
   const history = useHistory();
   const loading = useSelector(state => state.auth.loading);
 
+  const token = useSelector(state => state.auth.token);
+  const authenticated = token?.token;
+  if (authenticated) history.push(ROOT);
+
+  const loginRedirection = () => history.push(ROOT);
+
   const initialValues = {
     userId: '',
     password: '',
   };
-
-  const validationSchema = Yup.object().shape({
-    userId: Yup.string().required('Required'),
-    password: Yup.string().required('Required'),
+  const validationSchema = Yup.object({
+    email: Yup.string()
+      .required(intl.formatMessage({ id: 'required_email' }))
+      .email(intl.formatMessage({ id: 'valid_email' })),
+    password: Yup.string()
+      .required(intl.formatMessage({ id: 'required_password' }))
+      .min(8, intl.formatMessage({ id: 'valid_pwd_length' })),
   });
 
+  const onFormSubmit = (values, { resetForm }) => {
+    dispatch(
+      AuthActions.signInRequest({
+        formValues: { email: values.email, password: values.password },
+        func: loginRedirection,
+      })
+    );
+    resetForm();
+  };
+
   return (
-    <S.loginContainer>
-      <S.loginInnerContainer>
-        <Formik initialValues={initialValues} validationSchema={validationSchema}>
+    <S.LoginContainer>
+      <S.LoginInnerContainer>
+        <S.LoginImage>
+          <img src={Logo} type="image/svg+xml" aria-label="BGM Logo" />
+        </S.LoginImage>
+        <S.TitleText>
+          <TranslationMessage id="welcome_login" />
+        </S.TitleText>
+        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
-            <form noValidate autoComplete="off" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column' }}>
-              <S.LoginInputContainer>
+            <form noValidate autoComplete="off" onSubmit={handleSubmit}>
+              <S.InputField>
                 <Input
+                  filled
                   type="text"
+                  name="email"
+                  maxLength={30}
+                  value={values.email}
+                  error={errors.email}
+                  onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'placeholder.userId' })}
-                  error={errors.userId}
-                  name="userId"
-                  onChange={handleChange}
-                  value={values.userId}
-                  filled
-                  style={{ marginBottom: '12px' }}
                 />
-              </S.LoginInputContainer>
-              <S.LoginInputContainer>
+              </S.InputField>
+              <S.InputField>
                 <Input
-                  type="password"
-                  placeholder={intl.formatMessage({
-                    id: 'placeholder.pwd',
-                  })}
-                  error={errors.password}
-                  name="password"
-                  onChange={handleChange}
-                  value={values.password}
                   filled
-                  style={{ marginBottom: '12px' }}
+                  type="password"
+                  name="password"
+                  minLength={8}
+                  maxLength={20}
+                  value={values.password}
+                  error={errors.password}
+                  onChange={handleChange}
+                  placeholder={intl.formatMessage({ id: 'placeholder.pwd' })}
                 />
-              </S.LoginInputContainer>
-              <S.ForgotPassword style={{ marginBottom: '8px' }} onClick={() => history.push('/forgotPassword')}>
-                Forgot Password?
-              </S.ForgotPassword>
-              <Button textColor="var(--grey)" color="var(--yellow)" onClick={() => history.push(ROOT)} style={{ width: '100%', height: '60px' }}>
+              </S.InputField>
+
+              <S.Button type="submit" onClick={() => history.push(ROOT)}>
                 <TranslationMessage id="button.login" />
-              </Button>
+              </S.Button>
               <Loader loading={loading} top="-135px" />
             </form>
           )}
         </Formik>
-      </S.loginInnerContainer>
-    </S.loginContainer>
+      </S.LoginInnerContainer>
+    </S.LoginContainer>
   );
 };
 

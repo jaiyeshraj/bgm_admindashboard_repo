@@ -9,7 +9,7 @@ const Challenges = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'challenges' })}>
-      <div>Challenges</div>
+      <div>New Challenges</div>
     </Layout>
   );
 };

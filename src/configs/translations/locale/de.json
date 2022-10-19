@@ -2,8 +2,12 @@
   "button.login": "Login",
   "button.reset":"Reset",
   "placeholder.userId": "User/email",
+  "required_email": "Email is required",
+  "valid_email": "Enter a valid email",
+  "required_password": "Password is required",
+  "valid_pwd_length": "Password should be at least 8 characters",
   "placeholder.pwd": "Password",
-  "dashboard": "Overview",
+  "dashboard": "Company",
   "challenges": "Challenges",
   "users": "Users",
   "button.logout": "Logout",
@@ -16,5 +20,8 @@
   "reply_feedback": "New Message",
   "empty_spaces": "Text field shouldn’t be empty ",
   "send": "Send",
-  "favorites": "Favorites"
+  "accesscodes": "AccessCodes",
+  "welcome_login":"Content Management System",
+  "article": "Article",
+  "department": "Department"
 }

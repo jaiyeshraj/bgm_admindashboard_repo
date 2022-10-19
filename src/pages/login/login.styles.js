@@ -1,66 +1,53 @@
 import styled from 'styled-components';
 
-export const loginContainer = styled.div`
+export const LoginContainer = styled.div`
   height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-`;
-
-export const loginInnerContainer = styled.div`
-  width: 400px;
-  height: 500px;
-  border-radius: 20px;
-  height: auto;
-  background: #0990a6;
-  padding: 50px;
-`;
-
-export const LoginInputContainer = styled.div`
-  console.log('%c [ oginInputContainer ]-20', 'font-size:13px; background:pink; color:#bf2c9f;', oginInputContainer)
-  margin: 0 0 16px 0;
-`;
-
-export const CompanyLogo = styled.img`
-  margin: auto 56px;
-`;
-export const CompanyLogoContainer = styled.div`
-  display: flex;
-  margin: 90px 100px 100px;
+  background: #999ca0;
   justify-content: center;
 `;
-export const WelcomeHeading = styled.div`
-  font-size: 32px;
+
+export const LoginInnerContainer = styled.div`
+  width: 450px;
+  height: 640px;
+  padding: 50px;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(16, 16, 16, 0.0001) -19.09%, #101010 100%);
 `;
 
-export const ForgotPassword = styled.div`
+export const InputField = styled.div`
+  margin-bottom: 12px;
   font-size: 16px;
-  color: var(--yellow);
-  text-align: right;
-  cursor: pointer;
 `;
 
-export const WelcomeSubHeading = styled.div`
-  font-size: 16px;
-  color: var(--whiteOpacity);
-  line-height: 22px;
-  margin: 12px 0 32px 0;
-`;
-
-export const LoginButtonContainer = styled.div`
-  margin: 50px 0 0 0;
-`;
-export const LoginFillEmptySpaces = styled.div`
-  height: calc(100vh - 800px);
-`;
-
-export const NoAccountContainer = styled.div`
-  margin: 24px 0 50px 0;
+export const LoginImage = styled.div`
+  padding-top: 50px;
   text-align: center;
 `;
 
-export const SignUpButton = styled.span`
-  cursor: pointer;
-  margin: 0 0 0 5px;
-  color: var(--yellow);
+export const TitleText = styled.h2`
+  margin-top: 30px;
+  margin-bottom: 60px;
+  text-align: center;
+  color: #fff;
+`;
+
+export const Button = styled.button`
+border: 0;
+color: #fff;
+width: 100%;
+cursor: pointer;
+margin-top: 30px;
+border-radius: 12px;
+background: #0990A6;
+padding: 16px 12px;
+'&:hover': {
+  background-color: #0990A6;
+},
+`;
+
+export const ErrorMessage = styled.p`
+  color: red;
+  font-size: 16px;
 `;

@@ -9,9 +9,11 @@ import CustomRoute from 'routes/customRoute';
 import Login from 'pages/login/Login';
 import Dashboard from 'pages/dashboard/Dashboard';
 import Users from 'pages/users/Users';
-import Favorites from 'pages/favorites/Favorites';
+import Department from 'pages/department/Department';
 import Feedback from 'pages/feedback/Feedback';
 import Challenges from 'pages/challenges/Challenges';
+import AccessCodes from 'pages/accessCodes/AccessCodes';
+import Article from 'pages/article/Article';
 
 const App = () => {
   return (
@@ -21,9 +23,11 @@ const App = () => {
           <CustomRoute path={routes.LOGIN} exact component={Login} />
           <CustomRoute path={routes.ROOT} exact component={Dashboard} />
           <CustomRoute path={routes.USERS} exact component={Users} />
-          <CustomRoute path={routes.FAVORITES} exact component={Favorites} />
+          <CustomRoute path={routes.DEPARTMENT} exact component={Department} />
           <CustomRoute path={routes.FEEDBACK} exact component={Feedback} />
           <CustomRoute path={routes.CHALLENGES} exact component={Challenges} />
+          <CustomRoute path={routes.ACCESSCODES} exact component={AccessCodes} />
+          <CustomRoute path={routes.ARTICLE} exact component={Article} />
 
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>
