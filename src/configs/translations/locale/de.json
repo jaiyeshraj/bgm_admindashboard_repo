@@ -2,6 +2,10 @@
   "button.login": "Login",
   "button.reset":"Reset",
   "placeholder.userId": "User/email",
+  "required_email": "Email is required",
+  "valid_email": "Enter a valid email",
+  "required_password": "Password is required",
+  "valid_password_length": "Password should be at least 8 characters",
   "placeholder.pwd": "Password",
   "dashboard": "Company",
   "challenges": "Challenges",
@@ -17,6 +21,7 @@
   "empty_spaces": "Text field shouldn’t be empty ",
   "send": "Send",
   "accesscodes": "AccessCodes",
+  "welcome_login":"Content Management System",
   "article": "Article",
   "department": "Department"
 }
