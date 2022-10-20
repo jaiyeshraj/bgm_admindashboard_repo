@@ -11,7 +11,8 @@ export const LoginContainer = styled.div`
 export const LoginInnerContainer = styled.div`
   width: 450px;
 
-  padding: 50px;
+  // padding: 50px;
+  padding: 35px 50px 50px 50px;
   border-radius: 1rem;
   background: linear-gradient(180deg, rgba(16, 16, 16, 0.0001) -19.09%, #101010 100%);
 `;
@@ -30,7 +31,7 @@ export const TitleText = styled.h2`
   margin-top: 30px;
   margin-bottom: 60px;
   text-align: center;
-  color: #fff;
+  color: #ddd9d9;
 `;
 
 export const Button = styled.button`
@@ -42,6 +43,8 @@ margin-top: 30px;
 border-radius: 12px;
 background: #0990A6;
 padding: 16px 12px;
+font-size: 16px;
+font-family: 'Inter';
 '&:hover': {
   background-color: #0990A6;
 },
