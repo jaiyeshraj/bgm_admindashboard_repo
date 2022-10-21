@@ -21,6 +21,7 @@ export const InputField = styled.div`
   margin-bottom: 20px;
   font-size: 16px;
 `;
+
 export const EditInputContainer = styled.div`
   color: white;
   margin: 20px 0px;
@@ -32,4 +33,11 @@ export const LabelDiv = styled.div`
   position: relative;
   top: 35px;
 `;
-export const radioBox = styled.div``;
+export const FormInput = styled.div`
+ 
+
+  position: relative;
+  left: 15%;
+  top: 5px;
+}
+`;
