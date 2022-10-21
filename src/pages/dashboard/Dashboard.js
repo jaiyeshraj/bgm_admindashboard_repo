@@ -9,7 +9,7 @@ const Dashboard = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'dashboard' })}>
-      <div>Company</div>
+      <div>Overview</div>
     </Layout>
   );
 };

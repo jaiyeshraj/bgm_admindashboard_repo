@@ -8,11 +8,11 @@ import { useHistory } from 'react-router-dom';
 import LogoOne from 'assets/images/logo.svg';
 
 //route
-import { ROOT, USERS, DEPARTMENT, FEEDBACK, CHALLENGES, ACCESSCODES, ARTICLE, USER_INFORMATION } from 'routes/routes';
+import { ROOT, USERS, DEPARTMENT, FEEDBACK, CHALLENGES, ACCESSCODES, ARTICLE, USER_INFORMATION, COMPANY } from 'routes/routes';
 
 //icon
 import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo } from 'react-icons/md';
-import { HiOutlineUsers } from 'react-icons/hi';
+import { HiOutlineUsers, HiOutlineOfficeBuilding } from 'react-icons/hi';
 import { AiOutlineTrophy, AiOutlineHome } from 'react-icons/ai';
 import { RiFeedbackLine } from 'react-icons/ri';
 import { TbLockAccess } from 'react-icons/tb';
@@ -30,6 +30,11 @@ const Sidebar = () => {
       src: <MdDashboardCustomize />,
       title: intl.formatMessage({ id: 'dashboard' }),
       route: ROOT,
+    },
+    {
+      src: <HiOutlineOfficeBuilding />,
+      title: intl.formatMessage({ id: 'company' }),
+      route: COMPANY,
     },
     {
       src: <HiOutlineUsers />,
