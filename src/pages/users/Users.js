@@ -6,50 +6,46 @@ import * as S from './users.styles';
 import Layout from 'components/layout/Layout';
 
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
+import { MdVerified, MdCancel } from 'react-icons/md';
 
 const Users = () => {
   const intl = useIntl();
 
-  const names = ['User Name', 'Description', 'Image', 'Actions'];
+  const names = ['User Name', 'Email Address', 'Gender', 'Verified', 'Actions'];
 
   const rows = [
     {
+      id: '1',
       UserName: '',
-
-      Description: '',
-
-      Image: '',
+      EmailAddress: '',
+      Gender: 'Male',
     },
 
     {
+      id: '1',
       UserName: '',
-
-      Description: '',
-
-      Image: '',
+      EmailAddress: '',
+      Gender: 'Male',
     },
     {
+      id: '0',
       UserName: '',
-
-      Description: '',
-
-      Image: '',
+      EmailAddress: '',
+      Gender: 'Female',
     },
 
     {
+      id: '1',
       UserName: '',
-
-      Description: '',
-
-      Image: '',
+      EmailAddress: '',
+      Gender: 'Female',
     },
 
     {
+      id: '0',
       UserName: '',
-
-      Description: '',
-
-      Image: '',
+      EmailAddress: '',
+      Gender: 'Female',
     },
   ];
 
@@ -69,13 +65,17 @@ const Users = () => {
             <S.tr>
               <S.td>{x.UserName}</S.td>
 
-              <S.td>{x.Description}</S.td>
+              <S.td>{x.EmailAddress}</S.td>
 
-              <S.td>{x.Image}</S.td>
+              <S.td>{x.Gender}</S.td>
+
+              <S.td>
+                <S.verifiedDiv>{x.id === '1' ? <MdVerified size={18} color={'#228B22'} /> : <MdCancel size={18} color={'#EE4B2B'} />}</S.verifiedDiv>
+              </S.td>
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} />
-                  <AiOutlineDelete />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
+                  <AiOutlineDelete size={18} color={'#ff1931'} />
                 </S.actionDiv>
               </S.td>
             </S.tr>
