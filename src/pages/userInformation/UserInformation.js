@@ -8,6 +8,7 @@ import * as Yup from 'yup';
 import Layout from 'components/layout/Layout';
 import Input from 'components/formComponents/input/Input';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import { ROOT } from '../../routes/routes';
 
 const UserInformation = () => {
   const intl = useIntl();
@@ -16,10 +17,10 @@ const UserInformation = () => {
     userName: '',
     company: '',
     department: '',
+    gender: '',
   };
   const validationSchema = Yup.object({
     userName: Yup.string().required(intl.formatMessage({ id: 'required_userName' })),
-
     company: Yup.string().required(intl.formatMessage({ id: 'required_Company' })),
     department: Yup.string().required(intl.formatMessage({ id: 'required_department' })),
   });
@@ -32,7 +33,7 @@ const UserInformation = () => {
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
             <form noValidate autoComplete="off" onSubmit={handleSubmit}>
-              <S.InputField>
+              {/* <S.InputField>
                 <S.LabelDiv>User Name:</S.LabelDiv>
                 <Input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '60%' }}
@@ -72,16 +73,68 @@ const UserInformation = () => {
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.department' })}
                 />
-              </S.InputField>
+              </S.InputField> */}
+
               <S.InputField>
-                <S.LabelDiv>Gender:</S.LabelDiv>
-                <Input type="radio" id="gender" name="gender" value="male" /> Male
-                <Input type="radio" id="gender" name="gender" value="female" /> Female
+                <S.LabelDiv>User Name:</S.LabelDiv>
+                <S.FormInput>
+                  <input
+                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    type="text"
+                    name="userName"
+                    value={values.userName}
+                    error={errors.userName}
+                    onChange={handleChange}
+                    placeholder={intl.formatMessage({ id: 'ph.userName' })}
+                  />
+                </S.FormInput>
               </S.InputField>
 
-              <S.Button type="submit" onClick={() => history.push(ROOT)}>
-                <TranslationMessage id="button.save" />
-              </S.Button>
+              <S.InputField>
+                <S.LabelDiv>Company Name:</S.LabelDiv>
+                <S.FormInput>
+                  <input
+                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    type="text"
+                    name="company"
+                    value={values.company}
+                    error={errors.company}
+                    onChange={handleChange}
+                    placeholder={intl.formatMessage({ id: 'ph.CompanyName' })}
+                  />
+                </S.FormInput>
+              </S.InputField>
+
+              <S.InputField>
+                <S.LabelDiv>Department:</S.LabelDiv>
+                <S.FormInput>
+                  <input
+                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    type="text"
+                    name="department"
+                    value={values.department}
+                    error={errors.department}
+                    onChange={handleChange}
+                    placeholder={intl.formatMessage({ id: 'ph.department' })}
+                  />
+                </S.FormInput>
+              </S.InputField>
+
+              <S.InputField>
+                <S.LabelDiv>Gender:</S.LabelDiv>
+                <S.FormInput>
+                  <select id="gender" style={{ width: '40%', padding: '12px 12px', borderRadius: '8px', color: 'grey' }}>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Others">Others</option>
+                  </select>
+                </S.FormInput>
+              </S.InputField>
+              <S.FormInput>
+                <S.Button type="submit" onClick={() => history.push(ROOT)}>
+                  <TranslationMessage id="button.save" />
+                </S.Button>
+              </S.FormInput>
             </form>
           )}
         </Formik>
