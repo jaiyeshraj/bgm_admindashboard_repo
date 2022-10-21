@@ -6,7 +6,6 @@ import * as Yup from 'yup';
 
 //component
 import Layout from 'components/layout/Layout';
-import Input from 'components/formComponents/input/Input';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import { ROOT } from '../../routes/routes';
 
@@ -18,11 +17,13 @@ const UserInformation = () => {
     company: '',
     department: '',
     gender: '',
+    description: '',
   };
   const validationSchema = Yup.object({
     userName: Yup.string().required(intl.formatMessage({ id: 'required_userName' })),
     company: Yup.string().required(intl.formatMessage({ id: 'required_Company' })),
     department: Yup.string().required(intl.formatMessage({ id: 'required_department' })),
+    description: Yup.string().required(intl.formatMessage({ id: 'required_desc' })),
   });
   const onFormSubmit = () => {};
 
@@ -33,48 +34,6 @@ const UserInformation = () => {
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
             <form noValidate autoComplete="off" onSubmit={handleSubmit}>
-              {/* <S.InputField>
-                <S.LabelDiv>User Name:</S.LabelDiv>
-                <Input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '60%' }}
-                  type="text"
-                  name="userName"
-                  maxLength={30}
-                  value={values.userName}
-                  error={errors.userName}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.userName' })}
-                />
-              </S.InputField>
-              <S.InputField>
-                <S.LabelDiv>Company Name:</S.LabelDiv>
-                <Input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '60%' }}
-                  type="text"
-                  name="company"
-                  minLength={8}
-                  maxLength={20}
-                  value={values.company}
-                  error={errors.company}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.CompanyName' })}
-                />
-              </S.InputField>
-              <S.InputField>
-                <S.LabelDiv>Department:</S.LabelDiv>
-                <Input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '60%' }}
-                  type="text"
-                  name="department"
-                  minLength={8}
-                  maxLength={20}
-                  value={values.department}
-                  error={errors.department}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.department' })}
-                />
-              </S.InputField> */}
-
               <S.InputField>
                 <S.LabelDiv>User Name:</S.LabelDiv>
                 <S.FormInput>
@@ -128,6 +87,26 @@ const UserInformation = () => {
                     <option value="Female">Female</option>
                     <option value="Others">Others</option>
                   </select>
+                </S.FormInput>
+              </S.InputField>
+              <S.InputField>
+                <S.LabelDiv>Upload Image:</S.LabelDiv>
+                <S.FormInput>
+                  <input type="file" id="myFile" name="filename" />
+                </S.FormInput>
+              </S.InputField>
+
+              <S.InputField>
+                <S.LabelDiv>Description:</S.LabelDiv>
+                <S.FormInput>
+                  <textarea
+                    rows="4"
+                    cols="50"
+                    name="comment"
+                    id="description"
+                    placeholder={intl.formatMessage({ id: 'ph.desc' })}
+                    style={{ width: '40%', padding: '12px 12px', borderRadius: '8px', color: 'grey', fontSize: '14px' }}
+                  />
                 </S.FormInput>
               </S.InputField>
               <S.FormInput>
