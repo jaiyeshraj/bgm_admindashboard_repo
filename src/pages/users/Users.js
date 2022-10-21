@@ -70,11 +70,7 @@ const Users = () => {
               <S.td>{x.Gender}</S.td>
 
               <S.td>
-                <S.verifiedDiv>
-                  {/* <MdVerified size={18} color={'rgb(20 169 65)'} /> */}
-                  {x.id === '1' ? <MdVerified size={18} color={'#228B22'} /> : <MdCancel size={18} color={'#EE4B2B'} />}
-                  {/* {rows.id === '0' && <MdCancel size={18} color={'rgb(20 169 65)'} />} */}
-                </S.verifiedDiv>
+                <S.verifiedDiv>{x.id === '1' ? <MdVerified size={18} color={'#228B22'} /> : <MdCancel size={18} color={'#EE4B2B'} />}</S.verifiedDiv>
               </S.td>
               <S.td>
                 <S.actionDiv>
