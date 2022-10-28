@@ -11,6 +11,7 @@ import { ROOT } from '../../routes/routes';
 // Components
 import Input from 'components/formComponents/input/Input';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 import Loader from 'components/loader/Loader';
 
@@ -44,6 +45,7 @@ const Login = () => {
   });
 
   const onFormSubmit = (initialValues, { resetForm }) => {
+    console.log(initialValues, 'initial valiues');
     dispatch(
       AuthActions.signInRequest({
         formValues: { email: initialValues.email, password: initialValues.password },
@@ -91,7 +93,7 @@ const Login = () => {
                 />
               </S.InputField>
 
-              <S.Button type="submit" onClick={() => history.push(ROOT)}>
+              <S.Button type="submit">
                 <TranslationMessage id="button.login" />
               </S.Button>
               <Loader loading={loading} top="-135px" />

@@ -16,6 +16,7 @@ import AccessCodes from 'pages/accessCodes/AccessCodes';
 import Article from 'pages/article/Article';
 import Company from 'pages/company/Company';
 import UserInformation from 'pages/userInformation/UserInformation';
+import ContactDetails from 'pages/contactDetails/ContactDetails';
 
 const App = () => {
   return (
@@ -32,7 +33,7 @@ const App = () => {
           <CustomRoute path={routes.ARTICLE} exact component={Article} />
           <CustomRoute path={routes.COMPANY} exact component={Company} />
           <CustomRoute path={routes.USER_INFORMATION} exact component={UserInformation} />
-
+          <CustomRoute path={routes.CONTACT_DETAILS} exact component={ContactDetails} />
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>
       </Router>
