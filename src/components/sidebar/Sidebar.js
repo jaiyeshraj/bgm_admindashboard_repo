@@ -8,10 +8,22 @@ import { useHistory } from 'react-router-dom';
 import LogoOne from 'assets/images/logo.svg';
 
 //route
-import { ROOT, USERS, DEPARTMENT, FEEDBACK, CHALLENGES, ACCESSCODES, ARTICLE, USER_INFORMATION, COMPANY, CONTACT_DETAILS } from 'routes/routes';
+import {
+  ROOT,
+  USERS,
+  DEPARTMENT,
+  FEEDBACK,
+  CHALLENGES,
+  ACCESSCODES,
+  ARTICLE,
+  USER_INFORMATION,
+  COMPANY,
+  CONTACT_DETAILS,
+  VIDEOS,
+} from 'routes/routes';
 
 //icon
-import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo } from 'react-icons/md';
+import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo, MdVideoLibrary } from 'react-icons/md';
 import { HiOutlineUsers, HiOutlineOfficeBuilding } from 'react-icons/hi';
 import { AiOutlineTrophy, AiOutlineHome } from 'react-icons/ai';
 import { RiFeedbackLine, RiContactsLine } from 'react-icons/ri';
@@ -55,6 +67,11 @@ const Sidebar = () => {
       src: <MdOutlineArticle />,
       title: intl.formatMessage({ id: 'article' }),
       route: ARTICLE,
+    },
+    {
+      src: <MdVideoLibrary />,
+      title: intl.formatMessage({ id: 'videos' }),
+      route: VIDEOS,
     },
     {
       src: <AiOutlineTrophy />,

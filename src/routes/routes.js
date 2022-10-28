@@ -11,3 +11,4 @@ export const ARTICLE = '/article';
 export const COMPANY = '/company';
 export const USER_INFORMATION = '/userinformation';
 export const CONTACT_DETAILS = '/contactdetails';
+export const VIDEOS = '/videos/clips';
