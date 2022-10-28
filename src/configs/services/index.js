@@ -5,12 +5,12 @@ import { encrypt, decrypt } from 'configs/utils';
 // Default API will be your root
 const TIMEOUT = 20000;
 const HEADERS = {
-  'Api-Version': 'v1',
-  'x-api-key': process.env.REACT_APP_X_API_KEY,
+  'Api-Version': '1.0.0',
+  'x-api-key': 'cwcLz4ywd85KXeRT3menxVJrWCTJjn37HrU2Z5tbN6yYzhtBSA4EEapmXqMDLvgnQah7uyd2feUfRFqQUkSkRQLsPBVp6cQQ4PggN9Ft7fEcaS28656TnGNkwCQTe7y',
   'Accept-Language': language,
-  responseType: 'application/json',
+  // responseType: 'application/json',
   'Content-Type': 'application/json',
-  Accept: 'application/json',
+  // Accept: 'application/json',
 };
 const Authorization = () => window.localStorage.getItem('token');
 const refreshAuthorization = () => window.localStorage.getItem('refreshToken');

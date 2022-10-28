@@ -4,6 +4,7 @@ import * as Yup from 'yup';
 import * as S from './login.styles';
 import { useIntl } from 'react-intl';
 import { useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 
 import { ROOT } from '../../routes/routes';
@@ -20,6 +21,7 @@ const Login = () => {
   const intl = useIntl();
 
   const history = useHistory();
+  const dispatch = useDispatch();
   const loading = useSelector(state => state.auth.loading);
 
   const token = useSelector(state => state.auth.token);
@@ -29,7 +31,7 @@ const Login = () => {
   const loginRedirection = () => history.push(ROOT);
 
   const initialValues = {
-    userId: '',
+    email: '',
     password: '',
   };
   const validationSchema = Yup.object({
@@ -41,10 +43,10 @@ const Login = () => {
       .min(8, intl.formatMessage({ id: 'valid_pwd_length' })),
   });
 
-  const onFormSubmit = (values, { resetForm }) => {
+  const onFormSubmit = (initialValues, { resetForm }) => {
     dispatch(
       AuthActions.signInRequest({
-        formValues: { email: values.email, password: values.password },
+        formValues: { email: initialValues.email, password: initialValues.password },
         func: loginRedirection,
       })
     );
