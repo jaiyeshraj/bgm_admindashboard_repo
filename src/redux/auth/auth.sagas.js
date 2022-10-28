@@ -4,6 +4,7 @@ import ApiCollections from 'configs/services/apiCollections';
 
 import AuthActionTypes from 'redux/auth/auth.types';
 import * as AuthActions from './auth.actions';
+import Swal from 'sweetalert2';
 import { decrypt } from 'configs/utils';
 /*************************************************/
 
@@ -11,6 +12,7 @@ export function* signIn({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     const response = yield call(ApiCollections.login, payload.formValues);
+    console.log(response, 'loginnn');
     yield put(AuthActions.signInSuccess(response.data.token));
     localStorage.setItem('token', response.data.token);
     payload.func();
@@ -25,10 +27,7 @@ export function* signIn({ payload }) {
       });
     }
   } catch (error) {
-    // const decryptedValue = JSON.parse(decrypt(error.response.data));
-    // yield put(AuthActions.signInFailure(decryptedValue.message));
     yield put(AuthActions.signInFailure(error));
-
     yield put(AuthActions.loadingStop());
   }
 }
