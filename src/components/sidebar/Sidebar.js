@@ -8,13 +8,25 @@ import { useHistory } from 'react-router-dom';
 import LogoOne from 'assets/images/logo.svg';
 
 //route
-import { ROOT, USERS, DEPARTMENT, FEEDBACK, CHALLENGES, ACCESSCODES, ARTICLE, USER_INFORMATION, COMPANY } from 'routes/routes';
+import {
+  ROOT,
+  USERS,
+  DEPARTMENT,
+  FEEDBACK,
+  CHALLENGES,
+  ACCESSCODES,
+  ARTICLE,
+  USER_INFORMATION,
+  COMPANY,
+  CONTACT_DETAILS,
+  VIDEOS,
+} from 'routes/routes';
 
 //icon
-import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo } from 'react-icons/md';
+import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo, MdVideoLibrary } from 'react-icons/md';
 import { HiOutlineUsers, HiOutlineOfficeBuilding } from 'react-icons/hi';
 import { AiOutlineTrophy, AiOutlineHome } from 'react-icons/ai';
-import { RiFeedbackLine } from 'react-icons/ri';
+import { RiFeedbackLine, RiContactsLine } from 'react-icons/ri';
 import { TbLockAccess } from 'react-icons/tb';
 
 //redux
@@ -57,6 +69,11 @@ const Sidebar = () => {
       route: ARTICLE,
     },
     {
+      src: <MdVideoLibrary />,
+      title: intl.formatMessage({ id: 'videos' }),
+      route: VIDEOS,
+    },
+    {
       src: <AiOutlineTrophy />,
       title: intl.formatMessage({ id: 'challenges' }),
       route: CHALLENGES,
@@ -65,6 +82,11 @@ const Sidebar = () => {
       src: <MdOutlineInfo />,
       title: intl.formatMessage({ id: 'user_info' }),
       route: USER_INFORMATION,
+    },
+    {
+      src: <RiContactsLine />,
+      title: intl.formatMessage({ id: 'contact_details' }),
+      route: CONTACT_DETAILS,
     },
     {
       src: <RiFeedbackLine />,

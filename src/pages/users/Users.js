@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './users.styles';
+import Pagination from '@material-ui/lab/Pagination';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -12,6 +13,7 @@ const Users = () => {
   const intl = useIntl();
 
   const names = ['User Name', 'Email Address', 'Gender', 'Verified', 'Actions'];
+  const [page, setPage] = useState(1);
 
   const rows = [
     {
@@ -49,6 +51,10 @@ const Users = () => {
     },
   ];
 
+  const changePage = (_selected, value) => {
+    setPage(value);
+  };
+
   return (
     <Layout heading={intl.formatMessage({ id: 'users' })}>
       <S.table className="table">
@@ -82,6 +88,9 @@ const Users = () => {
           ))}
         </tbody>
       </S.table>
+      <S.Pagination>
+        <Pagination onChange={changePage} page={page} variant="outlined" shape="rounded" />
+      </S.Pagination>
     </Layout>
   );
 };

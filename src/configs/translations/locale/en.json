@@ -22,6 +22,8 @@
   "challenges": "Challenges",
   "users": "Users",
   "company": "Company",
+  "contact_details":"Contact Details",
+  "videos":"Videos/Clips",
   "button.logout": "Logout",
   "logout_warning": "Are you sure want to logout?",
   "reply":"Reply",

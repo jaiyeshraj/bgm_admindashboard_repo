@@ -5,12 +5,11 @@ import { encrypt, decrypt } from 'configs/utils';
 // Default API will be your root
 const TIMEOUT = 20000;
 const HEADERS = {
-  'Api-Version': 'v1',
+  'Api-Version': '1.0.0',
+  'x-app-version': '1.0.0',
   'x-api-key': process.env.REACT_APP_X_API_KEY,
   'Accept-Language': language,
-  responseType: 'application/json',
   'Content-Type': 'application/json',
-  Accept: 'application/json',
 };
 const Authorization = () => window.localStorage.getItem('token');
 const refreshAuthorization = () => window.localStorage.getItem('refreshToken');
@@ -75,29 +74,27 @@ class ApiService {
   }
 
   get(path) {
-    return this.client.get(path).then(response => JSON.parse(decrypt(response.data)));
+    return this.client.get(path).then(response => response.data);
   }
 
   post(path, payload) {
-    return this.client.post(path, encrypt(JSON.stringify(payload))).then(response => JSON.parse(decrypt(response.data)));
+    return this.client.post(path, JSON.stringify(payload)).then(response => response.data);
   }
 
   imgPost(path, payload) {
-    return this.client.post(path, payload).then(response => JSON.parse(decrypt(response.data)));
+    return this.client.post(path, payload).then(response => response.data);
   }
 
   put(path, payload) {
-    return this.client.put(path, encrypt(JSON.stringify(payload))).then(response => JSON.parse(decrypt(response.data)));
+    return this.client.put(path, JSON.stringify(payload)).then(response => response.data);
   }
 
   patch(path, payload) {
-    return this.client.patch(path, encrypt(JSON.stringify(payload))).then(response => JSON.parse(decrypt(response.data)));
+    return this.client.patch(path, JSON.stringify(payload)).then(response => response.data);
   }
 
   delete(path, payload) {
-    return this.client
-      .delete(path, payload ? { data: encrypt(JSON.stringify(payload)) } : { data: encrypt(JSON.stringify({})) })
-      .then(response => JSON.parse(decrypt(response.data)));
+    return this.client.delete(path, { data: payload }).then(response => response.data);
   }
 }
 
