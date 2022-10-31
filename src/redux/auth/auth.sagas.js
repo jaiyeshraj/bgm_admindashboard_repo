@@ -18,12 +18,13 @@ export function* signIn({ payload }) {
     payload.func();
     yield put(AuthActions.loadingStop());
     if (response && response.success) {
-      Swal.fire('Welcome!', response.message, 'success');
+      Swal.fire('Welcome!', 'You have successfully logged in!', 'success');
     } else {
       Swal.fire({
         icon: 'error',
         title: 'Login Failed',
-        text: response.error,
+        allowOutsideClick: false,
+        text: response.message,
       });
     }
   } catch (error) {

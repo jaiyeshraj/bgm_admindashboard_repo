@@ -12,10 +12,11 @@ const FILE_BASE_URL = () => {
   else if (process.env.REACT_APP_ENV === 'production') return process.env.REACT_APP_FILES_PRODUCTION_BASE_URL;
 };
 
-const client = new ApiService({ baseURL: BASE_URL() });
+const client = new ApiService({ baseURL: BASE_URL(), apiCall: 'normalCall' });
 const ApiCollections = {
   // *********** Auth Module ********
   login: params => client.post('login', params),
+  logout: params => client.post('logout', params),
 };
 
 export { FILE_BASE_URL };

@@ -9,9 +9,7 @@ const HEADERS = {
   'x-app-version': '1.0.0',
   'x-api-key': 'cwcLz4ywd85KXeRT3menxVJrWCTJjn37HrU2Z5tbN6yYzhtBSA4EEapmXqMDLvgnQah7uyd2feUfRFqQUkSkRQLsPBVp6cQQ4PggN9Ft7fEcaS28656TnGNkwCQTe7y',
   'Accept-Language': language,
-  // responseType: 'application/json',
   'Content-Type': 'application/json',
-  // Accept: 'application/json',
 };
 const Authorization = () => window.localStorage.getItem('token');
 const refreshAuthorization = () => window.localStorage.getItem('refreshToken');

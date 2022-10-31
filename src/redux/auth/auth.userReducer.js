@@ -25,7 +25,7 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       };
     case AuthActionTypes.SIGN_OUT_SUCCESS:
       return {
-        trainer_token: null,
+        // trainer_token: null,
         token: null,
         ...INITIAL_STATE,
       };
