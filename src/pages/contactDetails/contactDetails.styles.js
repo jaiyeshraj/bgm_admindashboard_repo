@@ -15,3 +15,16 @@ export const TextContainer = styled.div`
   font-size: 17px;
   line-height: 24px;
 `;
+
+export const button = styled.button`
+  background-color: #0990a6;
+  color: white;
+  height: 40px;
+  border-radius: 5px;
+  font-family: 'Inter';
+`;
+export const buttonContainer = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  margin: 30px;
+`;

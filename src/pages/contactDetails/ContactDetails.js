@@ -15,6 +15,10 @@ const ContactDetails = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'contact_details' })}>
+      <S.buttonContainer>
+        <S.button onClick={() => history.push()}>Add Contacts</S.button>
+      </S.buttonContainer>
+
       <S.MainContactContainer>
         <S.LogoContainer>
           <img src={Mail} alt="Mail Logo"></img>
