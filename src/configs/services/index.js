@@ -7,7 +7,7 @@ const TIMEOUT = 20000;
 const HEADERS = {
   'Api-Version': '1.0.0',
   'x-app-version': '1.0.0',
-  'x-api-key': 'cwcLz4ywd85KXeRT3menxVJrWCTJjn37HrU2Z5tbN6yYzhtBSA4EEapmXqMDLvgnQah7uyd2feUfRFqQUkSkRQLsPBVp6cQQ4PggN9Ft7fEcaS28656TnGNkwCQTe7y',
+  'x-api-key': process.env.REACT_APP_X_API_KEY,
   'Accept-Language': language,
   'Content-Type': 'application/json',
 };
