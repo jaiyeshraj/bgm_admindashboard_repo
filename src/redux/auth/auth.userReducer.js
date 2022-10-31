@@ -23,12 +23,6 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         trainer_token: action.payload,
       };
-    case AuthActionTypes.SIGN_OUT_SUCCESS:
-      return {
-        // trainer_token: null,
-        token: null,
-        ...INITIAL_STATE,
-      };
     case AuthActionTypes.LOADING_START:
       return {
         ...state,

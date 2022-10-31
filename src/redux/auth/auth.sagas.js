@@ -5,7 +5,7 @@ import ApiCollections from 'configs/services/apiCollections';
 import AuthActionTypes from 'redux/auth/auth.types';
 import * as AuthActions from './auth.actions';
 import Swal from 'sweetalert2';
-import { decrypt } from 'configs/utils';
+
 /*************************************************/
 
 export function* signIn({ payload }) {
@@ -13,8 +13,8 @@ export function* signIn({ payload }) {
   try {
     const response = yield call(ApiCollections.login, payload.formValues);
     console.log(response, 'loginnn');
-    yield put(AuthActions.signInSuccess(response.data.token));
-    localStorage.setItem('token', response.data.token);
+    yield put(AuthActions.signInSuccess(response.data));
+    localStorage.setItem('token', response.data.accessToken);
     payload.func();
     yield put(AuthActions.loadingStop());
     if (response && response.success) {
@@ -35,19 +35,7 @@ export function* signIn({ payload }) {
 
 /*************************************************/
 
-export function* signOut() {
-  try {
-    localStorage.clear();
-    yield put(AuthActions.signOutSuccess());
-  } catch (error) {
-    yield put(AuthActions.signOutFailure('SignOut Failed'));
-  }
-}
-
-/*************************************************/
-
 export function* authSagas() {
-  yield all([yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn), yield takeLatest(AuthActionTypes.SIGN_OUT_REQUEST, signOut)]);
+  yield all([yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn)]);
 }
-
 /*************************************************/

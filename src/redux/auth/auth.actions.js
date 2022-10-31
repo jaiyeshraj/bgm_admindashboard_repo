@@ -31,22 +31,6 @@ export const signInFailure = error => ({
   payload: error,
 });
 
-// Sign Out
-export const signOutRequest = () => ({
-  type: AuthActionTypes.SIGN_OUT_REQUEST,
-});
-
-export const signOutSuccess = () => {
-  return {
-    type: AuthActionTypes.SIGN_OUT_SUCCESS,
-  };
-};
-
-export const signOutFailure = error => ({
-  type: AuthActionTypes.SIGN_OUT_FAILURE,
-  payload: error,
-});
-
 // Toggle
 export const setToggle = () => ({
   type: AuthActionTypes.SET_TOGGLE,
