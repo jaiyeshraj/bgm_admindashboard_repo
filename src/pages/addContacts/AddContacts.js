@@ -7,7 +7,6 @@ import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
-// import Input from 'components/formComponents/input/Input';
 
 const AddContacts = () => {
   const intl = useIntl();
