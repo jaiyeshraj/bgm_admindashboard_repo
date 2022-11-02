@@ -12,3 +12,5 @@ export const COMPANY = '/company';
 export const USER_INFORMATION = '/userinformation';
 export const CONTACT_DETAILS = '/contactdetails';
 export const VIDEOS = '/videos/clips';
+export const ADD_CONTACT = '/addcontacts';
+export const ADD_COMPANY = '/addcompany';

@@ -4,6 +4,13 @@
   "button.reset":"Reset",
   "placeholder.userId": "User/email",
   "ph.userName": "Enter User Name",
+  "ph.email": "Enter Email",
+  "ph.phone": "Enter Contact Number",
+  "ph.website": "Enter Website",
+  "label.website": "Website",
+  "label.phone": "Phone Number",
+  "label.email": "Email",
+  "heading.contact": "Contact Details",
   "ph.CompanyName": "Enter Company Name",
   "ph.department": "Enter Department",
   "ph.desc": "Enter Description",
@@ -36,5 +43,6 @@
   "article": "Article",
   "contact_details":"Contact Details",
   "videos":"Videos/Clips",
+  "Add_contact": "Add Contact Details",
   "department": "Department"
 }

@@ -1,9 +1,16 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './contactDetails.styles';
+import { useHistory } from 'react-router-dom';
+
+//ROUTES
+import { ADD_CONTACT } from '../../routes/routes';
 
 //component
 import Layout from 'components/layout/Layout';
+
+import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
+// import { MdVerified, MdCancel } from 'react-icons/md';
 
 //images
 import Web from 'assets/images/webLogo.svg';
@@ -12,9 +19,58 @@ import Mail from 'assets/images/mailLogo.svg';
 
 const ContactDetails = () => {
   const intl = useIntl();
+  const history = useHistory();
+
+  const names = ['Email Address', 'Phone Number', 'Website', 'Actions'];
+  const rows = [
+    {
+      EmailAddress: '',
+      PhoneNumber: '',
+      Website: '',
+    },
+
+    {
+      EmailAddress: '',
+      PhoneNumber: '',
+      Website: '',
+    },
+  ];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'contact_details' })}>
+      <S.buttonContainer>
+        <S.button onClick={() => history.push(ADD_CONTACT)}>Add Contacts</S.button>
+      </S.buttonContainer>
+
+      <S.table className="table">
+        <thead className="table-th">
+          <S.tr>
+            {names.map(x => (
+              <S.th>{x}</S.th>
+            ))}
+          </S.tr>
+        </thead>
+
+        <tbody className="table-body">
+          {rows.map(x => (
+            <S.tr>
+              <S.td>{x.EmailAddress}</S.td>
+
+              <S.td>{x.PhoneNumber}</S.td>
+
+              <S.td>{x.Website}</S.td>
+
+              <S.td>
+                <S.actionDiv>
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
+                  <AiOutlineDelete size={18} color={'#ff1931'} />
+                </S.actionDiv>
+              </S.td>
+            </S.tr>
+          ))}
+        </tbody>
+      </S.table>
+
       <S.MainContactContainer>
         <S.LogoContainer>
           <img src={Mail} alt="Mail Logo"></img>
