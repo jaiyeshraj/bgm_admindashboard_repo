@@ -12,8 +12,8 @@ const AddCompany = () => {
   const intl = useIntl();
 
   const initialValues = {
-    email: '',
-    phone: '',
+    companyName: '',
+    code: '',
     website: '',
   };
   const validationSchema = Yup.object({
@@ -24,9 +24,9 @@ const AddCompany = () => {
   const onFormSubmit = () => {};
 
   return (
-    <Layout heading={intl.formatMessage({ id: 'Add_contact' })}>
+    <Layout heading={intl.formatMessage({ id: 'Add_company' })}>
       <S.Heading>
-        <TranslationMessage id="heading.contact" />
+        <TranslationMessage id="heading.company" />
       </S.Heading>
       <S.FormContainer>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
@@ -34,50 +34,41 @@ const AddCompany = () => {
             <form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.InputField>
                 <S.LabelDiv>
-                  <TranslationMessage id="label.email" />
+                  <TranslationMessage id="label.company" />
                 </S.LabelDiv>
                 <S.FormInput>
                   <input
                     style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                    type="email"
-                    name="email"
-                    value={values.email}
-                    error={errors.email}
+                    type="text"
+                    name="companyName"
+                    value={values.companyName}
+                    error={errors.companyName}
                     onChange={handleChange}
-                    placeholder={intl.formatMessage({ id: 'ph.email' })}
+                    placeholder={intl.formatMessage({ id: 'ph.company' })}
+                  />
+                </S.FormInput>
+              </S.InputField>
+
+              <S.InputField>
+                <S.LabelDiv>
+                  <TranslationMessage id="label.code" />
+                </S.LabelDiv>
+                <S.FormInput>
+                  <input
+                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    type="text"
+                    name="code"
+                    value={values.code}
+                    error={errors.code}
+                    onChange={handleChange}
+                    placeholder={intl.formatMessage({ id: 'ph.code' })}
                   />
                 </S.FormInput>
               </S.InputField>
               <S.InputField>
-                <S.LabelDiv>
-                  <TranslationMessage id="label.phone" />
-                </S.LabelDiv>
+                <S.LabelDiv>Company logo:</S.LabelDiv>
                 <S.FormInput>
-                  <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                    type="number"
-                    name="phone"
-                    value={values.phone}
-                    error={errors.phone}
-                    onChange={handleChange}
-                    placeholder={intl.formatMessage({ id: 'ph.phone' })}
-                  />
-                </S.FormInput>
-              </S.InputField>
-              <S.InputField>
-                <S.LabelDiv>
-                  <TranslationMessage id="label.website" />
-                </S.LabelDiv>
-                <S.FormInput>
-                  <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                    type="url"
-                    name="website"
-                    value={values.website}
-                    error={errors.website}
-                    onChange={handleChange}
-                    placeholder={intl.formatMessage({ id: 'ph.website' })}
-                  />
+                  <input type="file" id="myFile" name="filename" style={{ position: 'relative', top: '9px' }} />
                 </S.FormInput>
               </S.InputField>
 
