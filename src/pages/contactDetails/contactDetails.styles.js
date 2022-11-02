@@ -30,7 +30,7 @@ export const buttonContainer = styled.div`
 `;
 export const td = styled.td`
   border: 1px solid #dddddd;
-  text-align: left;
+  text-align: center;
   padding: 8px;
   font-size: 16px;
 `;
@@ -44,10 +44,12 @@ export const tr = styled.tr`
 `;
 
 export const th = styled.th`
-  text-align: left;
+  text-align: center;
   border: 1px solid #dddddd;
   padding: 8px;
   font-family: Inter;
+  background-color: #0990a6;
+  color: #fff;
 `;
 
 export const table = styled.table`
