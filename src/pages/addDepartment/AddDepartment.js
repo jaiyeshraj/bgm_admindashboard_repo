@@ -37,7 +37,7 @@ const AddDepartment = () => {
     formData.append('companyId', values.companyId);
     formData.append('departmentCode', values.departmentCode);
     console.log(values.name, values.companyId, 'values.departmentCode');
-    console.log(error, 'errsss');
+    console.log('error', 'errsss');
     dispatch(
       AuthActions.createDepartmentRequest({
         formData,

@@ -38,7 +38,8 @@ export function* signIn({ payload }) {
 export function* createDepartment({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
-    const response = yield call(ApiCollections.createDepartment, payload.data);
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.createDepartment, payload.formData);
     yield put(AuthActions.createDepartmentSuccess(response));
     yield put(AuthActions.loadingStop());
     Swal.fire({

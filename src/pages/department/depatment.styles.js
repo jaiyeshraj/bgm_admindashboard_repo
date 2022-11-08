@@ -44,8 +44,4 @@ export const table = styled.table`
 export const actionDiv = styled.div`
   cursor: pointer;
 `;
-export const ErrorMessage = styled.p`
-  font-size: 12px;
-  color: red;
-  margin-top: 5px;
-`;
+
