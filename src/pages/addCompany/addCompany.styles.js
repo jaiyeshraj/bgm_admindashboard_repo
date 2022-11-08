@@ -29,19 +29,15 @@ export const InputField = styled.div`
 
 export const EditInputContainer = styled.div`
   color: white;
-  margin: 20px 0px;
+  margin: 35px 0px;
 `;
 export const FormContainer = styled.div`
   margin: 20px;
 `;
 export const LabelDiv = styled.div`
-  // position: relative;
   top: 35px;
 `;
 export const FormInput = styled.div`
- 
-
-  // position: relative;
   left: 15%;
   top: 5px;
 }
@@ -77,7 +73,6 @@ export const EditInnerContainer = styled.div`
   background: white;
   padding: 50px;
   border-radius: 1rem;
-  // border: 2px solid var(--primary);
 `;
 
 export const ErrorMessage = styled.p`
@@ -86,7 +81,6 @@ export const ErrorMessage = styled.p`
   margin-top: 5px;
 `;
 export const Form = styled.form`
-  // margin-top: 5rem;
   background: white;
   margin-top: 50px;
 `;

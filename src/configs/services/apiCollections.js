@@ -15,8 +15,8 @@ const FILE_BASE_URL = () => {
 const client = new ApiService({ baseURL: BASE_URL(), apiCall: 'normalCall' });
 const ApiCollections = {
   // *********** Auth Module ********
-  login: params => client.post('login', params),
-  // logout: params => client.post('logout', params),
+  login: params => client.post('auth/login', params),
+  createDepartment: params => client.post(`super-admin/department/save`, params),
 };
 
 export { FILE_BASE_URL };

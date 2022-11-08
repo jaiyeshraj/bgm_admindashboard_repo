@@ -31,6 +31,36 @@ export const signInFailure = error => ({
   payload: error,
 });
 
+// create Department
+export const createDepartmentRequest = payload => ({
+  type: AuthActionTypes.CREATE_DEPARTMENT_REQUEST,
+  payload: payload,
+});
+
+export const createDepartmentSuccess = user => ({
+  type: AuthActionTypes.CREATE_DEPARTMENT_SUCCESS,
+  payload: user,
+});
+
+export const createDepartmentFailure = error => ({
+  type: AuthActionTypes.CREATE_DEPARTMENT_FAILURE,
+  payload: error,
+});
+
+//REFRESH TOKEN
+export const refreshTokenRequest = () => ({
+  type: AuthActionTypes.REFRESH_TOKEN_REQUEST,
+  payload: null,
+});
+export const refreshTokenSuccess = () => ({
+  type: AuthActionTypes.REFRESH_TOKEN_SUCCESS,
+  payload: null,
+});
+export const refreshTokenFailure = () => ({
+  type: AuthActionTypes.REFRESH_TOKEN_FAILURE,
+  payload: null,
+});
+
 // Toggle
 export const setToggle = () => ({
   type: AuthActionTypes.SET_TOGGLE,

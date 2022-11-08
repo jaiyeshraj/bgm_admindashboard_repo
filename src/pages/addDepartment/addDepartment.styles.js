@@ -23,7 +23,7 @@ export const EditInnerContainer = styled.div`
 `;
 export const EditInputContainer = styled.div`
   color: white;
-  margin: 20px 0px;
+  margin: 35px 0px;
 `;
 export const Button = styled.button`
 border: 0;
