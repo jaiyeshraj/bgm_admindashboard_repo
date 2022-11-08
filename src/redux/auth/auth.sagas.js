@@ -35,7 +35,55 @@ export function* signIn({ payload }) {
 
 /*************************************************/
 
+export function* createDepartment({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.createDepartment, payload.formData);
+    yield put(AuthActions.createDepartmentSuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createDepartmentFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/**************************************************/
+export function* refreshToken() {
+  yield put(AuthActions.loadingStart());
+  try {
+    const response = yield call(ApiCollections.refreshToken);
+    yield put(AuthActions.refreshTokenSuccess(response.data));
+    localStorage.setItem('token', response.data.token);
+    window.location.reload();
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    yield put(AuthActions.refreshTokenFailure(error));
+    yield put(AuthActions.loadingStop());
+  }
+}
+
+/*************************************************/
+
 export function* authSagas() {
-  yield all([yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn)]);
+  yield all([
+    yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn),
+    yield takeLatest(AuthActionTypes.CREATE_DEPARTMENT_REQUEST, createDepartment),
+    yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQUEST, refreshToken),
+  ]);
 }
 /*************************************************/

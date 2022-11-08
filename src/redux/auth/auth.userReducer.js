@@ -7,6 +7,7 @@ const INITIAL_STATE = {
   error: '',
   loading: false,
   toggle: false,
+  departmentList: [],
 };
 
 /*************************************************/
@@ -32,6 +33,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         loading: false,
+      };
+    case AuthActionTypes.CREATE_DEPARTMENT_SUCCESS:
+      return {
+        ...state,
+        departmentList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

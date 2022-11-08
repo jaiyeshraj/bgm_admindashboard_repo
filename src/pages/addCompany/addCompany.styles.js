@@ -29,20 +29,58 @@ export const InputField = styled.div`
 
 export const EditInputContainer = styled.div`
   color: white;
-  margin: 20px 0px;
+  margin: 35px 0px;
 `;
 export const FormContainer = styled.div`
   margin: 20px;
 `;
 export const LabelDiv = styled.div`
-  position: relative;
   top: 35px;
 `;
 export const FormInput = styled.div`
- 
-
-  position: relative;
   left: 15%;
   top: 5px;
 }
+`;
+export const UploadContent = styled.div`
+  display: flex;
+  height: 8rem;
+  justify-content: center;
+  border-radius: 10px;
+  align-items: center;
+  position: relative;
+  border: 1px dashed #ced4da;
+  flex-direction: column;
+  width: 20%;
+`;
+
+export const UploadContentImg = styled.img`
+  height: 35px;
+
+  cursor: pointer;
+`;
+export const Head = styled.h1`
+  font-size: 18px;
+  font-family: Inter;
+  font-weight: 100;
+`;
+export const EditInnerContainer = styled.div`
+  // width: 370px;
+  width: 50%;
+  position: relative;
+  top: -80px;
+  height: 550px;
+  background: white;
+  padding: 50px;
+  border-radius: 1rem;
+`;
+
+export const ErrorMessage = styled.p`
+  font-size: 12px;
+  color: red;
+  margin-top: 5px;
+`;
+export const Form = styled.form`
+  background: white;
+  margin-top: 50px;
 `;

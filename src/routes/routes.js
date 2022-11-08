@@ -14,3 +14,4 @@ export const CONTACT_DETAILS = '/contactdetails';
 export const VIDEOS = '/videos/clips';
 export const ADD_CONTACT = '/addcontacts';
 export const ADD_COMPANY = '/addcompany';
+export const ADD_DEPARTMENT = '/addDepartment';
