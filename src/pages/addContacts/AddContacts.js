@@ -17,9 +17,9 @@ const AddContacts = () => {
     website: '',
   };
   const validationSchema = Yup.object({
-    email: Yup.string().required(intl.formatMessage({ id: 'required_userName' })),
-    phone: Yup.string().required(intl.formatMessage({ id: 'required_Company' })),
-    website: Yup.string().required(intl.formatMessage({ id: 'required_department' })),
+    email: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    phone: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    website: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
   const onFormSubmit = () => {};
 
@@ -46,6 +46,7 @@ const AddContacts = () => {
                     onChange={handleChange}
                     placeholder={intl.formatMessage({ id: 'ph.email' })}
                   />
+                  <S.ErrorMessage>{errors.email}</S.ErrorMessage>
                 </S.FormInput>
               </S.InputField>
               <S.InputField>
@@ -62,6 +63,7 @@ const AddContacts = () => {
                     onChange={handleChange}
                     placeholder={intl.formatMessage({ id: 'ph.phone' })}
                   />
+                  <S.ErrorMessage>{errors.phone}</S.ErrorMessage>
                 </S.FormInput>
               </S.InputField>
               <S.InputField>
@@ -78,11 +80,12 @@ const AddContacts = () => {
                     onChange={handleChange}
                     placeholder={intl.formatMessage({ id: 'ph.website' })}
                   />
+                  <S.ErrorMessage>{errors.website}</S.ErrorMessage>
                 </S.FormInput>
               </S.InputField>
 
               <S.FormInput>
-                <S.Button type="submit" onClick={() => history.push(ROOT)}>
+                <S.Button type="submit">
                   <TranslationMessage id="button.save" />
                 </S.Button>
               </S.FormInput>

@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addCompany.styles';
+import { useHistory } from 'react-router-dom';
 
 import UploadImg from 'assets/images/uploadImg.svg';
 
@@ -10,8 +11,12 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 
+//ROUTES
+import { COMPANY } from '../../routes/routes';
+
 const AddCompany = () => {
   const intl = useIntl();
+  const history = useHistory();
 
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
@@ -38,12 +43,10 @@ const AddCompany = () => {
   const initialValues = {
     companyName: '',
     code: '',
-    website: '',
   };
   const validationSchema = Yup.object({
-    email: Yup.string().required(intl.formatMessage({ id: 'required_userName' })),
-    phone: Yup.string().required(intl.formatMessage({ id: 'required_Company' })),
-    website: Yup.string().required(intl.formatMessage({ id: 'required_department' })),
+    companyName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    code: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
   const onFormSubmit = () => {};
 
@@ -69,7 +72,7 @@ const AddCompany = () => {
       <S.FormContainer>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
-            <form noValidate autoComplete="off" onSubmit={handleSubmit}>
+            <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
@@ -80,6 +83,7 @@ const AddCompany = () => {
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.company' })}
                 />
+                <S.ErrorMessage>{errors.companyName}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <input
@@ -91,6 +95,7 @@ const AddCompany = () => {
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.code' })}
                 />
+                <S.ErrorMessage>{errors.code}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.Head>Company Logo</S.Head>
               <S.UploadContent onClick={() => imageUploader.current.click()}>
@@ -98,10 +103,10 @@ const AddCompany = () => {
 
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
-              <S.Button type="submit" onClick={() => history.push(ROOT)}>
+              <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>
-            </form>
+            </S.Form>
           )}
         </Formik>
       </S.FormContainer>

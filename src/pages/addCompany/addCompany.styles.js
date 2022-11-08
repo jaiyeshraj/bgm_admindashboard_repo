@@ -80,35 +80,13 @@ export const EditInnerContainer = styled.div`
   // border: 2px solid var(--primary);
 `;
 
-// export const Buttons = styled.button`
-//   // background-color: #21222d;
-//   // color: white;
-//   // border: none;
-//   // // border-width: 0;
-//   // // border: 0;
-//   // border-radius: 5px;
-//   // // padding: 9px 18px 8px 15px;
-//   // // height: 62px;
-//   // // width: 30%;
-//   // width: fit-content;
-//   // // left: 8px;
-//   // // top: 14px;
-//   // border-radius: 10px;
-//   // font-size: 18px;
-//   // margin-top: 10px;
-//   // padding: 13px;
-//   // height: unset;
-//   border: 0;
-// color: #fff;
-// width: 10%;
-// cursor: pointer;
-// margin-top: 30px;
-// border-radius: 8px;
-// background: #0990A6;
-// padding: 8px 8px;
-// font-size: 16px;
-// font-family: 'Inter';
-// '&:hover': {
-//   background-color: #0990A6;
-// },
-// `;
+export const ErrorMessage = styled.p`
+  font-size: 12px;
+  color: red;
+  margin-top: 5px;
+`;
+export const Form = styled.form`
+  // margin-top: 5rem;
+  background: white;
+  margin-top: 50px;
+`;
