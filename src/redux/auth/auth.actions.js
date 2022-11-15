@@ -47,6 +47,22 @@ export const createDepartmentFailure = error => ({
   payload: error,
 });
 
+// create Company
+export const createCompanyRequest = payload => ({
+  type: AuthActionTypes.CREATE_DEPARTMENT_REQUEST,
+  payload: payload,
+});
+
+export const createCompanySuccess = user => ({
+  type: AuthActionTypes.CREATE_DEPARTMENT_SUCCESS,
+  payload: user,
+});
+
+export const createCompanyFailure = error => ({
+  type: AuthActionTypes.CREATE_DEPARTMENT_FAILURE,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQUEST,

@@ -2,6 +2,7 @@ import React, { useState, useRef } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addCompany.styles';
 import { useHistory } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
 
 import UploadImg from 'assets/images/uploadImg.svg';
 
@@ -10,6 +11,7 @@ import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 //ROUTES
 import { COMPANY } from '../../routes/routes';
@@ -17,12 +19,15 @@ import { COMPANY } from '../../routes/routes';
 const AddCompany = () => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useDispatch();
 
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
 
   const [fileImg, setFileImg] = useState();
+
   const [uploadImg, setUploadImg] = useState([]);
+
   const inputFileRef = useRef(null);
 
   const handleImageUpload = e => {
@@ -40,6 +45,10 @@ const AddCompany = () => {
     }
   };
 
+  const onDocSubmit = () => {
+    document.getElementById('documentSubmit').click();
+  };
+
   const initialValues = {
     companyName: '',
     code: '',
@@ -48,7 +57,22 @@ const AddCompany = () => {
     companyName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     code: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
-  const onFormSubmit = () => {};
+
+  const onFormSubmit = (values, { resetForm }) => {
+    console.log(values, '');
+    const formData = new FormData();
+    formData.append('companyName', values.companyName);
+    formData.append('code', values.code);
+    formData.append('image', uploadImg);
+    console.log(uploadImg, values.companyName, values.code, 'values.description');
+    dispatch(
+      AuthActions.createCompanyRequest({
+        formData,
+      })
+    );
+
+    resetForm();
+  };
 
   const handleClick = () => {
     inputFileRef.current.click();
@@ -101,7 +125,7 @@ const AddCompany = () => {
 
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
-              <S.Button type="submit">
+              <S.Button type="submit" onClick={onDocSubmit}>
                 <TranslationMessage id="button.save" />
               </S.Button>
             </S.Form>

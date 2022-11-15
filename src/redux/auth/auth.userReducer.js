@@ -8,6 +8,7 @@ const INITIAL_STATE = {
   loading: false,
   toggle: false,
   departmentList: [],
+  companyList: [],
 };
 
 /*************************************************/
@@ -38,6 +39,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         departmentList: action.payload,
+      };
+    case AuthActionTypes.CREATE_COMPANY_SUCCESS:
+      return {
+        ...state,
+        companyList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

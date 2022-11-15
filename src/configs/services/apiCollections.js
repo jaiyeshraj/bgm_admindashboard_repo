@@ -17,6 +17,7 @@ const ApiCollections = {
   // *********** Auth Module ********
   login: params => client.post('auth/login', params),
   createDepartment: params => client.imgPost(`super-admin/department/save`, params),
+  createCompany: params => client.imgPost(`super-admin/company/save`, params),
 };
 
 export { FILE_BASE_URL };

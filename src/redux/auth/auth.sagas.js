@@ -62,6 +62,35 @@ export function* createDepartment({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* createCompany({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.createCompany, payload.formData);
+    yield put(AuthActions.createCompanySuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createCompanyFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -83,6 +112,7 @@ export function* authSagas() {
   yield all([
     yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn),
     yield takeLatest(AuthActionTypes.CREATE_DEPARTMENT_REQUEST, createDepartment),
+    yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQUEST, createCompany),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQUEST, refreshToken),
   ]);
 }
