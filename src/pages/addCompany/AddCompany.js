@@ -25,9 +25,7 @@ const AddCompany = () => {
   const imageUploader = React.useRef(null);
 
   const [fileImg, setFileImg] = useState();
-
   const [uploadImg, setUploadImg] = useState([]);
-
   const inputFileRef = useRef(null);
 
   const handleImageUpload = e => {
@@ -74,17 +72,17 @@ const AddCompany = () => {
     resetForm();
   };
 
-  const handleClick = () => {
-    inputFileRef.current.click();
-  };
+  // const handleClick = () => {
+  //   inputFileRef.current.click();
+  // };
 
-  const onSelectFile = e => {
-    if (e.target.files && e.target.files.length > 0) {
-      const reader = new FileReader();
-      reader.addEventListener('load', () => setFileImg(reader.result));
-      reader.readAsDataURL(e.target.files[0]);
-    }
-  };
+  // const onSelectFile = e => {
+  //   if (e.target.files && e.target.files.length > 0) {
+  //     const reader = new FileReader();
+  //     reader.addEventListener('load', () => setFileImg(reader.result));
+  //     reader.readAsDataURL(e.target.files[0]);
+  //   }
+  // };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_company' })}>

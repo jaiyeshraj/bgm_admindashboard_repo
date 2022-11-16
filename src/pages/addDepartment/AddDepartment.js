@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addDepartment.styles';
 import { useDispatch } from 'react-redux';

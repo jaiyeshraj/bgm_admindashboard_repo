@@ -15,6 +15,7 @@
   "label.email": "Email",
   "heading.contact": "Contact Details",
   "heading.company":"Company Details",
+  "heading.video":"Videos Detail",
   "heading.department":"Department Details",
   "ph.desc": "Enter Description",
   "ph.code": "Enter Company Code ",
@@ -38,6 +39,7 @@
   "placeholder.pwd": "Password",
   "dashboard": "Overview",
   "department": "Department",
+ 
   "feedback": "Feedback",
   "challenges": "Challenges",
   "users": "Users",
@@ -58,6 +60,7 @@
   "reply_feedback": "New Message",
   "no": "No",
   "Add_company": "Add Company Details",
+  "Add_Video": "Add Video",
   "Add_Department": "Add Department Details",
 "Add_contact": "Add Contact Details"
 }

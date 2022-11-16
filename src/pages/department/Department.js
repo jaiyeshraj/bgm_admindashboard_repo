@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './depatment.styles';
 import { useHistory } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
+// import * as AuthActions from 'redux/auth/auth.actions';
+import listDepartmentRequest from 'redux/auth/auth.actions';
 
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
@@ -14,21 +17,29 @@ import { ADD_DEPARTMENT } from '../../routes/routes';
 const Department = () => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useDispatch();
+  const getDeptList = useSelector(state => state.auth.getDeptList);
+  console.log(getDeptList, 'dfcszfcsf');
+
+  useEffect(() => {
+    const formData = new FormData();
+    dispatch(AuthActions.listDepartmentRequest());
+  }, []);
 
   const names = ['Department Name', 'Company Id', 'Department Code', 'Actions'];
-  const rows = [
-    {
-      Department: '',
-      CompanyId: '',
-      DepartmentCode: '',
-    },
+  // const rows = [
+  //   {
+  //     Department: '',
+  //     CompanyId: '',
+  //     DepartmentCode: '',
+  //   },
 
-    {
-      Department: '',
-      CompanyId: '',
-      DepartmentCode: '',
-    },
-  ];
+  //   {
+  //     Department: '',
+  //     CompanyId: '',
+  //     DepartmentCode: '',
+  //   },
+  // ];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
@@ -45,13 +56,13 @@ const Department = () => {
         </thead>
 
         <tbody className="table-body">
-          {rows.map(x => (
+          {getDeptList.map(x => (
             <S.tr>
-              <S.td>{x.Department}</S.td>
+              <S.td>{x.name}</S.td>
 
-              <S.td>{x.CompanyId}</S.td>
+              <S.td>{x.companyId}</S.td>
 
-              <S.td>{x.DepartmentCode}</S.td>
+              <S.td>{x.departmentCode}</S.td>
 
               <S.td>
                 <S.actionDiv>

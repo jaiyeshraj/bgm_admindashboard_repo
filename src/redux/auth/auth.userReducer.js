@@ -8,7 +8,9 @@ const INITIAL_STATE = {
   loading: false,
   toggle: false,
   departmentList: [],
+  getDeptList: [],
   companyList: [],
+  contactList: [],
 };
 
 /*************************************************/
@@ -40,10 +42,21 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         departmentList: action.payload,
       };
+    case AuthActionTypes.LIST_DEPARTMENT_SUCCESS:
+      // console.log(...state, 'hdfsajgdsgdfg');
+      return {
+        ...state,
+        getDeptList: action.payload,
+      };
     case AuthActionTypes.CREATE_COMPANY_SUCCESS:
       return {
         ...state,
         companyList: action.payload,
+      };
+    case AuthActionTypes.CREATE_CONTACT_SUCCESS:
+      return {
+        ...state,
+        contactList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

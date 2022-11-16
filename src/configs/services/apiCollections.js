@@ -18,6 +18,8 @@ const ApiCollections = {
   login: params => client.post('auth/login', params),
   createDepartment: params => client.imgPost(`super-admin/department/save`, params),
   createCompany: params => client.imgPost(`super-admin/company/save`, params),
+  listDepartment: params => client.get(`super-admin/department/list?page=1&limit=3`, params),
+  createContact: params => client.imgPost(`super-admin/contact-support/save`, params),
 };
 
 export { FILE_BASE_URL };

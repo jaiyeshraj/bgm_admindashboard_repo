@@ -1,15 +1,20 @@
 import React from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addContacts.styles';
+import { useDispatch } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import { useHistory } from 'react-router-dom';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 const AddContacts = () => {
   const intl = useIntl();
+  const dispatch = useDispatch();
+  const history = useHistory();
 
   const initialValues = {
     email: '',
@@ -21,7 +26,24 @@ const AddContacts = () => {
     phone: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     website: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
-  const onFormSubmit = () => {};
+
+  const onFormSubmit = (values, { resetForm }) => {
+    console.log(values, '');
+    const formData = new FormData();
+    // formData.append('image', uploadImg);
+    formData.append('email', values.email);
+    formData.append('phone', values.phone);
+    formData.append('website', values.website);
+    console.log(values.email, values.phone, 'values.website');
+    console.log('error', 'errsss');
+    dispatch(
+      AuthActions.createContactRequest({
+        formData,
+      })
+    );
+    // history.push('/deparment');
+    resetForm();
+  };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_contact' })}>

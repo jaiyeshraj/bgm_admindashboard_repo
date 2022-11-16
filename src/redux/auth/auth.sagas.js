@@ -64,6 +64,35 @@ export function* createDepartment({ payload }) {
 
 /*************************************************/
 
+export function* listDepartment({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listDepartment, payload.formData);
+    yield put(AuthActions.listDepartmentSuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listDepartmentFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* createCompany({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -91,6 +120,35 @@ export function* createCompany({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* createContact({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.createContact, payload.formData);
+    yield put(AuthActions.createContactSuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createContactFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -113,6 +171,8 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn),
     yield takeLatest(AuthActionTypes.CREATE_DEPARTMENT_REQUEST, createDepartment),
     yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQUEST, createCompany),
+    yield takeLatest(AuthActionTypes.LIST_DEPARTMENT_REQUEST, listDepartment),
+    yield takeLatest(AuthActionTypes.CREATE_CONTACT_REQUEST, createContact),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQUEST, refreshToken),
   ]);
 }
