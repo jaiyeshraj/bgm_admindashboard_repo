@@ -11,6 +11,7 @@ const INITIAL_STATE = {
   getDeptList: [],
   companyList: [],
   contactList: [],
+  getContactList: [],
 };
 
 /*************************************************/
@@ -57,6 +58,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         contactList: action.payload,
+      };
+    case AuthActionTypes.LIST_CONTACT_SUCCESS:
+      return {
+        ...state,
+        getContactList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

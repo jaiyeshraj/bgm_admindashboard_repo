@@ -95,6 +95,22 @@ export const createContactFailure = error => ({
   payload: error,
 });
 
+// list Contact
+export const listContactRequest = payload => ({
+  type: AuthActionTypes.LIST_CONTACT_REQUEST,
+  payload: payload,
+});
+
+export const listContactSuccess = user => ({
+  type: AuthActionTypes.LIST_CONTACT_SUCCESS,
+  payload: user,
+});
+
+export const listContactFailure = error => ({
+  type: AuthActionTypes.LIST_CONTACT_FAILURE,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQUEST,

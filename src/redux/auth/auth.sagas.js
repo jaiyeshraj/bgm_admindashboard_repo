@@ -68,19 +68,10 @@ export function* listDepartment({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.listDepartment, payload.formData);
-    yield put(AuthActions.listDepartmentSuccess(response));
+    const response = yield call(ApiCollections.listDepartment, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.listDepartmentSuccess(response?.data));
     yield put(AuthActions.loadingStop());
-    Swal.fire({
-      icon: 'success',
-      title: '',
-      allowOutsideClick: false,
-      text: response.message,
-    }).then(result => {
-      if (result.isConfirmed) {
-        payload.redirect();
-      }
-    });
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -149,6 +140,26 @@ export function* createContact({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* listContact({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listContact, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.listContactSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listContactFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -173,6 +184,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQUEST, createCompany),
     yield takeLatest(AuthActionTypes.LIST_DEPARTMENT_REQUEST, listDepartment),
     yield takeLatest(AuthActionTypes.CREATE_CONTACT_REQUEST, createContact),
+    yield takeLatest(AuthActionTypes.LIST_CONTACT_REQUEST, listContact),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQUEST, refreshToken),
   ]);
 }

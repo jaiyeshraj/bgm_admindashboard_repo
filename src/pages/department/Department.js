@@ -6,8 +6,7 @@ import { useDispatch, useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
-// import * as AuthActions from 'redux/auth/auth.actions';
-import listDepartmentRequest from 'redux/auth/auth.actions';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
@@ -17,12 +16,12 @@ import { ADD_DEPARTMENT } from '../../routes/routes';
 const Department = () => {
   const intl = useIntl();
   const history = useHistory();
+  const [searchName, setSearchName] = useState(null);
   const dispatch = useDispatch();
   const getDeptList = useSelector(state => state.auth.getDeptList);
   console.log(getDeptList, 'dfcszfcsf');
 
   useEffect(() => {
-    const formData = new FormData();
     dispatch(AuthActions.listDepartmentRequest());
   }, []);
 
@@ -43,6 +42,14 @@ const Department = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
+      <input
+        type="text"
+        value={searchName}
+        name="keyword"
+        placeholder="Search"
+        style={{ marginTop: '14px', padding: '6px', border: '1px solid black', borderRadius: '6px' }}
+        onChange={() => {}}
+      />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_DEPARTMENT)}>Add Department</S.button>
       </S.buttonContainer>
@@ -59,11 +66,8 @@ const Department = () => {
           {getDeptList.map(x => (
             <S.tr>
               <S.td>{x.name}</S.td>
-
               <S.td>{x.companyId}</S.td>
-
               <S.td>{x.departmentCode}</S.td>
-
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
