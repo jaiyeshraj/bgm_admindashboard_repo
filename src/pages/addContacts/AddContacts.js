@@ -40,14 +40,14 @@ const AddContacts = props => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
-    console.log(values, '');
+    console.log(values, 'valuesvalues');
     const formData = new FormData();
     // formData.append('image', uploadImg);
     formData.append('email', values.email);
     formData.append('phone', values.phone);
     formData.append('website', values.website);
     console.log(values.email, values.phone, 'values.website');
-    console.log('error', 'errsss');
+    console.log('error', 'errsss', editData);
     if (editData) {
       dispatch(
         AuthActions.editContactRequest({

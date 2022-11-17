@@ -22,7 +22,7 @@ const ApiCollections = {
   createContact: params => client.imgPost(`super-admin/contact-support/save`, params),
   listContact: params => client.get(`super-admin/contact-support/list`, params),
   getOneContact: params => client.get(`super-admin/contact-support/635a0f6cf1518a3279aadcbd`, params),
-  editContact: params => client.imgPut(`super-admin/contact-support/635a0f6cf1518a3279aadcbd`, params),
+  editContact: params => client.imgPut(`super-admin/contact-support/modify/635a0d71205b0301d7766bb8`, params),
 };
 
 export { FILE_BASE_URL };

@@ -85,6 +85,10 @@ class ApiService {
     return this.client.post(path, payload).then(response => response.data);
   }
 
+  imgPut(path, payload) {
+    return this.client.put(path, payload).then(response => response.data);
+  }
+
   put(path, payload) {
     return this.client.put(path, JSON.stringify(payload)).then(response => response.data);
   }
