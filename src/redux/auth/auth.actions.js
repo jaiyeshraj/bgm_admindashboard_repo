@@ -111,6 +111,38 @@ export const listContactFailure = error => ({
   payload: error,
 });
 
+// getone Contact
+export const getOneContactRequest = payload => ({
+  type: AuthActionTypes.GETONE_CONTACT_REQUEST,
+  payload: payload,
+});
+
+export const getOneContactSuccess = user => ({
+  type: AuthActionTypes.GETONE_CONTACT_SUCCESS,
+  payload: user,
+});
+
+export const getOneContactFailure = error => ({
+  type: AuthActionTypes.GETONE_CONTACT_FAILURE,
+  payload: error,
+});
+
+// edit Contact
+export const editContactRequest = payload => ({
+  type: AuthActionTypes.GETONE_CONTACT_REQUEST,
+  payload: payload,
+});
+
+export const editContactSuccess = user => ({
+  type: AuthActionTypes.GETONE_CONTACT_SUCCESS,
+  payload: user,
+});
+
+export const editContactFailure = error => ({
+  type: AuthActionTypes.GETONE_CONTACT_FAILURE,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQUEST,

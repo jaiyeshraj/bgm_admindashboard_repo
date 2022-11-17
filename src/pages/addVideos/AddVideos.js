@@ -4,7 +4,7 @@ import * as S from './addVideos.styles';
 import { useHistory } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 
-import UploadImg from 'assets/images/uploadImg.svg';
+import UploadVideo from 'assets/images/videoIcon.png';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -18,25 +18,25 @@ const AddVideos = () => {
   const history = useHistory();
   const dispatch = useDispatch();
 
-  const uploadedImage = React.useRef(null);
-  const imageUploader = React.useRef(null);
+  const uploadedVideo = React.useRef(null);
+  const videoUploader = React.useRef(null);
 
-  const [fileImg, setFileImg] = useState();
-  const [uploadImg, setUploadImg] = useState([]);
+  const [fileVideo, setFileVideo] = useState();
+  const [uploadVideo, setUploadVideo] = useState([]);
   const inputFileRef = useRef(null);
 
-  const handleImageUpload = e => {
+  const handleVideoUpload = e => {
     const [file] = e.target.files;
 
     if (file) {
       const reader = new FileReader();
-      const { current } = uploadedImage;
+      const { current } = uploadedVideo;
       current.file = file;
       reader.onload = e => {
         current.src = e.target.result;
       };
       reader.readAsDataURL(file);
-      setUploadImg(file);
+      setUploadVideo(file);
     }
   };
 
@@ -117,10 +117,9 @@ const AddVideos = () => {
                 <S.ErrorMessage>{errors.code}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.Head>Upload Video</S.Head>
-              <S.UploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadedImage} alt="image" src={UploadImg} />
-
-                <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
+              <S.UploadContent onClick={() => videoUploader.current.click()}>
+                <S.UploadContentVideo ref={uploadedVideo} alt="video" src={UploadVideo} />
+                <input hidden type="file" name="video" accept="video/*" onChange={handleVideoUpload} ref={videoUploader} />
               </S.UploadContent>
               <S.Button type="submit" onClick={onDocSubmit}>
                 <TranslationMessage id="button.save" />

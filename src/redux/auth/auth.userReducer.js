@@ -12,6 +12,8 @@ const INITIAL_STATE = {
   companyList: [],
   contactList: [],
   getContactList: [],
+  getOneContact: [],
+  editContact: [],
 };
 
 /*************************************************/
@@ -44,7 +46,6 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         departmentList: action.payload,
       };
     case AuthActionTypes.LIST_DEPARTMENT_SUCCESS:
-      // console.log(...state, 'hdfsajgdsgdfg');
       return {
         ...state,
         getDeptList: action.payload,
@@ -63,6 +64,16 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         getContactList: action.payload,
+      };
+    case AuthActionTypes.GETONE_CONTACT_SUCCESS:
+      return {
+        ...state,
+        getOneContact: action.payload,
+      };
+    case AuthActionTypes.EDIT_CONTACT_SUCCESS:
+      return {
+        ...state,
+        editContact: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

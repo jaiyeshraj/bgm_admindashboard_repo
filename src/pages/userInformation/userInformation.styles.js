@@ -34,7 +34,6 @@ export const LabelDiv = styled.div`
   top: 35px;
 `;
 export const FormInput = styled.div`
- 
 
   position: relative;
   left: 15%;

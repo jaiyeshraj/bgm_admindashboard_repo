@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './addCompany.styles';
 import { useHistory } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
+import { SketchPicker } from 'react-color';
 
 import UploadImg from 'assets/images/uploadImg.svg';
 
@@ -20,13 +21,18 @@ const AddCompany = () => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
+  const [background, setBackground] = useState('#fff');
 
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
 
-  const [fileImg, setFileImg] = useState();
+  // const [fileImg, setFileImg] = useState();
   const [uploadImg, setUploadImg] = useState([]);
-  const inputFileRef = useRef(null);
+  // const inputFileRef = useRef(null);
+
+  const handleChangeComplete = color => {
+    setBackground({ background: color.hex });
+  };
 
   const handleImageUpload = e => {
     const [file] = e.target.files;
@@ -123,6 +129,10 @@ const AddCompany = () => {
 
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
+              <S.EditInputContainer>
+                <S.Head style={{ color: '#000' }}>Choose Color Code</S.Head>
+                <SketchPicker color={background} onChangeComplete={handleChangeComplete} />
+              </S.EditInputContainer>
               <S.Button type="submit" onClick={onDocSubmit}>
                 <TranslationMessage id="button.save" />
               </S.Button>

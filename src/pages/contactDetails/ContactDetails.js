@@ -26,6 +26,10 @@ const ContactDetails = () => {
   const getContactList = useSelector(state => state.auth.getContactList);
   console.log(getContactList, 'dfcszfcsf');
 
+  const editContact = editData => {
+    history.push({ pathname: ADD_CONTACT, state: editData });
+  };
+
   useEffect(() => {
     dispatch(AuthActions.listContactRequest());
   }, []);
@@ -58,7 +62,7 @@ const ContactDetails = () => {
 
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editContact(x)} />
                   <AiOutlineDelete size={18} color={'#ff1931'} />
                 </S.actionDiv>
               </S.td>
@@ -66,31 +70,6 @@ const ContactDetails = () => {
           ))}
         </tbody>
       </S.table>
-
-      {/* <S.MainContactContainer>
-        <S.LogoContainer>
-          <img src={Mail} alt="Mail Logo"></img>
-        </S.LogoContainer>
-        <S.TextContainer>
-          <h3>Kontakt@bgm-by.drhierl.de</h3>
-        </S.TextContainer>
-      </S.MainContactContainer>
-      <S.MainContactContainer>
-        <S.LogoContainer>
-          <img src={Phone} alt="Contact Logo"></img>
-        </S.LogoContainer>
-        <S.TextContainer>
-          <h3>+49 9421/568380</h3>
-        </S.TextContainer>
-      </S.MainContactContainer>
-      <S.MainContactContainer>
-        <S.LogoContainer>
-          <img src={Web} alt="Website Logo"></img>
-        </S.LogoContainer>
-        <S.TextContainer>
-          <h3>www.bgm-by.drhierl.de</h3>
-        </S.TextContainer>
-      </S.MainContactContainer> */}
     </Layout>
   );
 };

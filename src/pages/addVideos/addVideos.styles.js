@@ -54,9 +54,9 @@ export const UploadContent = styled.div`
   width: 20%;
 `;
 
-export const UploadContentImg = styled.img`
+export const UploadContentVideo = styled.img`
   height: 35px;
-
+  opacity: 0.4;
   cursor: pointer;
 `;
 export const Head = styled.h1`

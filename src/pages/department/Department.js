@@ -19,26 +19,13 @@ const Department = () => {
   const [searchName, setSearchName] = useState(null);
   const dispatch = useDispatch();
   const getDeptList = useSelector(state => state.auth.getDeptList);
-  console.log(getDeptList, 'dfcszfcsf');
+  console.log(getDeptList, 'getDeptList');
 
   useEffect(() => {
     dispatch(AuthActions.listDepartmentRequest());
   }, []);
 
   const names = ['Department Name', 'Company Id', 'Department Code', 'Actions'];
-  // const rows = [
-  //   {
-  //     Department: '',
-  //     CompanyId: '',
-  //     DepartmentCode: '',
-  //   },
-
-  //   {
-  //     Department: '',
-  //     CompanyId: '',
-  //     DepartmentCode: '',
-  //   },
-  // ];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
@@ -63,7 +50,7 @@ const Department = () => {
         </thead>
 
         <tbody className="table-body">
-          {getDeptList.map(x => (
+          {/* {getDeptList?.map(x => (
             <S.tr>
               <S.td>{x.name}</S.td>
               <S.td>{x.companyId}</S.td>
@@ -75,7 +62,7 @@ const Department = () => {
                 </S.actionDiv>
               </S.td>
             </S.tr>
-          ))}
+          ))} */}
         </tbody>
       </S.table>
     </Layout>
