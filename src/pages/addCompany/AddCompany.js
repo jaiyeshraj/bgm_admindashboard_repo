@@ -21,17 +21,17 @@ const AddCompany = () => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
-  const [background, setBackground] = useState('#fff');
+  const [background, setBackground] = useState('');
+  console.log(background, 'hexxxx');
 
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
 
-  // const [fileImg, setFileImg] = useState();
   const [uploadImg, setUploadImg] = useState([]);
-  // const inputFileRef = useRef(null);
 
   const handleChangeComplete = color => {
-    setBackground({ background: color.hex });
+    console.log(color, 'hexxxx');
+    setBackground(color.hex);
   };
 
   const handleImageUpload = e => {
@@ -68,7 +68,8 @@ const AddCompany = () => {
     formData.append('companyName', values.companyName);
     formData.append('code', values.code);
     formData.append('image', uploadImg);
-    console.log(uploadImg, values.companyName, values.code, 'values.description');
+    formData.append('color', color);
+    console.log(uploadImg, values.companyName, values.code, color, 'sdfsuhfcusacfuahc');
     dispatch(
       AuthActions.createCompanyRequest({
         formData,
@@ -77,18 +78,6 @@ const AddCompany = () => {
 
     resetForm();
   };
-
-  // const handleClick = () => {
-  //   inputFileRef.current.click();
-  // };
-
-  // const onSelectFile = e => {
-  //   if (e.target.files && e.target.files.length > 0) {
-  //     const reader = new FileReader();
-  //     reader.addEventListener('load', () => setFileImg(reader.result));
-  //     reader.readAsDataURL(e.target.files[0]);
-  //   }
-  // };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_company' })}>
