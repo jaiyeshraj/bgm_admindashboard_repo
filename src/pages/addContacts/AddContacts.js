@@ -1,27 +1,69 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addContacts.styles';
+import { useDispatch, useSelector } from 'react-redux';
+import { SketchPicker } from 'react-color';
 
 //component
 import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import { useHistory } from 'react-router-dom';
+import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddContacts = () => {
+const AddContacts = props => {
   const intl = useIntl();
+  const dispatch = useDispatch();
+  const history = useHistory();
+
+  const getOneContact = useSelector(state => state.auth.getOneContact);
+  console.log('getOneContact:', getOneContact);
+
+  console.log(props?.location, 'propss');
+  const editData = props?.location?.state;
+  console.log('editData :', editData);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneContactRequest());
+  }, []);
 
   const initialValues = {
-    email: '',
-    phone: '',
-    website: '',
+    email: editData ? editData?.email : '',
+    phone: editData ? editData?.phone : '',
+    website: editData ? editData?.website : '',
   };
   const validationSchema = Yup.object({
     email: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     phone: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     website: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
-  const onFormSubmit = () => {};
+
+  const onFormSubmit = (values, { resetForm }) => {
+    console.log(values, '');
+    const formData = new FormData();
+    // formData.append('image', uploadImg);
+    formData.append('email', values.email);
+    formData.append('phone', values.phone);
+    formData.append('website', values.website);
+    console.log(values.email, values.phone, 'values.website');
+    console.log('error', 'errsss');
+    if (editData) {
+      dispatch(
+        AuthActions.editContactRequest({
+          formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createContactRequest({
+          formData,
+        })
+      );
+    }
+    // history.push('/deparment');
+    resetForm();
+  };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_contact' })}>
@@ -56,7 +98,7 @@ const AddContacts = () => {
                 <S.FormInput>
                   <input
                     style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                    type="number"
+                    type="text"
                     name="phone"
                     value={values.phone}
                     error={errors.phone}

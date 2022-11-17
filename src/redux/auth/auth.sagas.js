@@ -62,6 +62,144 @@ export function* createDepartment({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* listDepartment({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listDepartment, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.listDepartmentSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listDepartmentFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* createCompany({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.createCompany, payload.formData);
+    yield put(AuthActions.createCompanySuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createCompanyFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* createContact({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.createContact, payload.formData);
+    yield put(AuthActions.createContactSuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createContactFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* listContact({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listContact, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.listContactSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listContactFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* getOneContact({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneContact, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneContactSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneContactFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editContact({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editContact, payload.formData);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editContactSuccess(response));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editContactFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -83,6 +221,12 @@ export function* authSagas() {
   yield all([
     yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn),
     yield takeLatest(AuthActionTypes.CREATE_DEPARTMENT_REQUEST, createDepartment),
+    yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQUEST, createCompany),
+    yield takeLatest(AuthActionTypes.LIST_DEPARTMENT_REQUEST, listDepartment),
+    yield takeLatest(AuthActionTypes.CREATE_CONTACT_REQUEST, createContact),
+    yield takeLatest(AuthActionTypes.LIST_CONTACT_REQUEST, listContact),
+    yield takeLatest(AuthActionTypes.GETONE_CONTACT_REQUEST, getOneContact),
+    yield takeLatest(AuthActionTypes.EDIT_CONTACT_REQUEST, editContact),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQUEST, refreshToken),
   ]);
 }

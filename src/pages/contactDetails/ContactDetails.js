@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './contactDetails.styles';
 import { useHistory } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 
 //ROUTES
 import { ADD_CONTACT } from '../../routes/routes';
 
 //component
 import Layout from 'components/layout/Layout';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 // import { MdVerified, MdCancel } from 'react-icons/md';
@@ -20,21 +22,19 @@ import Mail from 'assets/images/mailLogo.svg';
 const ContactDetails = () => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useDispatch();
+  const getContactList = useSelector(state => state.auth.getContactList);
+  console.log(getContactList, 'dfcszfcsf');
+
+  const editContact = editData => {
+    history.push({ pathname: ADD_CONTACT, state: editData });
+  };
+
+  useEffect(() => {
+    dispatch(AuthActions.listContactRequest());
+  }, []);
 
   const names = ['Email Address', 'Phone Number', 'Website', 'Actions'];
-  const rows = [
-    {
-      EmailAddress: '',
-      PhoneNumber: '',
-      Website: '',
-    },
-
-    {
-      EmailAddress: '',
-      PhoneNumber: '',
-      Website: '',
-    },
-  ];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'contact_details' })}>
@@ -52,17 +52,17 @@ const ContactDetails = () => {
         </thead>
 
         <tbody className="table-body">
-          {rows.map(x => (
+          {getContactList.map(x => (
             <S.tr>
-              <S.td>{x.EmailAddress}</S.td>
+              <S.td>{x.email}</S.td>
 
-              <S.td>{x.PhoneNumber}</S.td>
+              <S.td>{x.phone}</S.td>
 
-              <S.td>{x.Website}</S.td>
+              <S.td>{x.website}</S.td>
 
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editContact(x)} />
                   <AiOutlineDelete size={18} color={'#ff1931'} />
                 </S.actionDiv>
               </S.td>
@@ -70,31 +70,6 @@ const ContactDetails = () => {
           ))}
         </tbody>
       </S.table>
-
-      <S.MainContactContainer>
-        <S.LogoContainer>
-          <img src={Mail} alt="Mail Logo"></img>
-        </S.LogoContainer>
-        <S.TextContainer>
-          <h3>Kontakt@bgm-by.drhierl.de</h3>
-        </S.TextContainer>
-      </S.MainContactContainer>
-      <S.MainContactContainer>
-        <S.LogoContainer>
-          <img src={Phone} alt="Contact Logo"></img>
-        </S.LogoContainer>
-        <S.TextContainer>
-          <h3>+49 9421/568380</h3>
-        </S.TextContainer>
-      </S.MainContactContainer>
-      <S.MainContactContainer>
-        <S.LogoContainer>
-          <img src={Web} alt="Website Logo"></img>
-        </S.LogoContainer>
-        <S.TextContainer>
-          <h3>www.bgm-by.drhierl.de</h3>
-        </S.TextContainer>
-      </S.MainContactContainer>
     </Layout>
   );
 };

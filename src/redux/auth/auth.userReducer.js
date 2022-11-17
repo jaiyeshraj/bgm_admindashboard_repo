@@ -8,6 +8,12 @@ const INITIAL_STATE = {
   loading: false,
   toggle: false,
   departmentList: [],
+  getDeptList: [],
+  companyList: [],
+  contactList: [],
+  getContactList: [],
+  getOneContact: [],
+  editContact: [],
 };
 
 /*************************************************/
@@ -38,6 +44,36 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         departmentList: action.payload,
+      };
+    case AuthActionTypes.LIST_DEPARTMENT_SUCCESS:
+      return {
+        ...state,
+        getDeptList: action.payload,
+      };
+    case AuthActionTypes.CREATE_COMPANY_SUCCESS:
+      return {
+        ...state,
+        companyList: action.payload,
+      };
+    case AuthActionTypes.CREATE_CONTACT_SUCCESS:
+      return {
+        ...state,
+        contactList: action.payload,
+      };
+    case AuthActionTypes.LIST_CONTACT_SUCCESS:
+      return {
+        ...state,
+        getContactList: action.payload,
+      };
+    case AuthActionTypes.GETONE_CONTACT_SUCCESS:
+      return {
+        ...state,
+        getOneContact: action.payload,
+      };
+    case AuthActionTypes.EDIT_CONTACT_SUCCESS:
+      return {
+        ...state,
+        editContact: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

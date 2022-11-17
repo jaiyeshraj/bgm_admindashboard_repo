@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addCompany.styles';
 import { useHistory } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { SketchPicker } from 'react-color';
 
 import UploadImg from 'assets/images/uploadImg.svg';
 
@@ -10,6 +12,7 @@ import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 //ROUTES
 import { COMPANY } from '../../routes/routes';
@@ -17,13 +20,19 @@ import { COMPANY } from '../../routes/routes';
 const AddCompany = () => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useDispatch();
+  const [background, setBackground] = useState('');
+  console.log(background, 'hexxxx');
 
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
 
-  const [fileImg, setFileImg] = useState();
   const [uploadImg, setUploadImg] = useState([]);
-  const inputFileRef = useRef(null);
+
+  const handleChangeComplete = color => {
+    console.log(color, 'hexxxx');
+    setBackground(color.hex);
+  };
 
   const handleImageUpload = e => {
     const [file] = e.target.files;
@@ -40,6 +49,10 @@ const AddCompany = () => {
     }
   };
 
+  const onDocSubmit = () => {
+    document.getElementById('documentSubmit').click();
+  };
+
   const initialValues = {
     companyName: '',
     code: '',
@@ -48,18 +61,22 @@ const AddCompany = () => {
     companyName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     code: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
-  const onFormSubmit = () => {};
 
-  const handleClick = () => {
-    inputFileRef.current.click();
-  };
+  const onFormSubmit = (values, { resetForm }) => {
+    console.log(values, '');
+    const formData = new FormData();
+    formData.append('companyName', values.companyName);
+    formData.append('code', values.code);
+    formData.append('image', uploadImg);
+    formData.append('color', color);
+    console.log(uploadImg, values.companyName, values.code, color, 'sdfsuhfcusacfuahc');
+    dispatch(
+      AuthActions.createCompanyRequest({
+        formData,
+      })
+    );
 
-  const onSelectFile = e => {
-    if (e.target.files && e.target.files.length > 0) {
-      const reader = new FileReader();
-      reader.addEventListener('load', () => setFileImg(reader.result));
-      reader.readAsDataURL(e.target.files[0]);
-    }
+    resetForm();
   };
 
   return (
@@ -101,7 +118,11 @@ const AddCompany = () => {
 
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
-              <S.Button type="submit">
+              <S.EditInputContainer>
+                <S.Head style={{ color: '#000' }}>Choose Color Code</S.Head>
+                <SketchPicker color={background} onChangeComplete={handleChangeComplete} />
+              </S.EditInputContainer>
+              <S.Button type="submit" onClick={onDocSubmit}>
                 <TranslationMessage id="button.save" />
               </S.Button>
             </S.Form>

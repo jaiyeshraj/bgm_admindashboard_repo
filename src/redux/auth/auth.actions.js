@@ -47,6 +47,102 @@ export const createDepartmentFailure = error => ({
   payload: error,
 });
 
+// list Department
+export const listDepartmentRequest = payload => ({
+  type: AuthActionTypes.LIST_DEPARTMENT_REQUEST,
+  payload: payload,
+});
+
+export const listDepartmentSuccess = user => ({
+  type: AuthActionTypes.LIST_DEPARTMENT_SUCCESS,
+  payload: user,
+});
+
+export const listDepartmentFailure = error => ({
+  type: AuthActionTypes.LIST_DEPARTMENT_FAILURE,
+  payload: error,
+});
+
+// create Company
+export const createCompanyRequest = payload => ({
+  type: AuthActionTypes.CREATE_DEPARTMENT_REQUEST,
+  payload: payload,
+});
+
+export const createCompanySuccess = user => ({
+  type: AuthActionTypes.CREATE_DEPARTMENT_SUCCESS,
+  payload: user,
+});
+
+export const createCompanyFailure = error => ({
+  type: AuthActionTypes.CREATE_DEPARTMENT_FAILURE,
+  payload: error,
+});
+
+// create contact
+export const createContactRequest = payload => ({
+  type: AuthActionTypes.CREATE_CONTACT_REQUEST,
+  payload: payload,
+});
+
+export const createContactSuccess = user => ({
+  type: AuthActionTypes.CREATE_CONTACT_SUCCESS,
+  payload: user,
+});
+
+export const createContactFailure = error => ({
+  type: AuthActionTypes.CREATE_CONTACT_FAILURE,
+  payload: error,
+});
+
+// list Contact
+export const listContactRequest = payload => ({
+  type: AuthActionTypes.LIST_CONTACT_REQUEST,
+  payload: payload,
+});
+
+export const listContactSuccess = user => ({
+  type: AuthActionTypes.LIST_CONTACT_SUCCESS,
+  payload: user,
+});
+
+export const listContactFailure = error => ({
+  type: AuthActionTypes.LIST_CONTACT_FAILURE,
+  payload: error,
+});
+
+// getone Contact
+export const getOneContactRequest = payload => ({
+  type: AuthActionTypes.GETONE_CONTACT_REQUEST,
+  payload: payload,
+});
+
+export const getOneContactSuccess = user => ({
+  type: AuthActionTypes.GETONE_CONTACT_SUCCESS,
+  payload: user,
+});
+
+export const getOneContactFailure = error => ({
+  type: AuthActionTypes.GETONE_CONTACT_FAILURE,
+  payload: error,
+});
+
+// edit Contact
+export const editContactRequest = payload => ({
+  type: AuthActionTypes.GETONE_CONTACT_REQUEST,
+  payload: payload,
+});
+
+export const editContactSuccess = user => ({
+  type: AuthActionTypes.GETONE_CONTACT_SUCCESS,
+  payload: user,
+});
+
+export const editContactFailure = error => ({
+  type: AuthActionTypes.GETONE_CONTACT_FAILURE,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQUEST,

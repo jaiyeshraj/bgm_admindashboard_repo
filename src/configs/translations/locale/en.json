@@ -15,7 +15,9 @@
   "label.email": "Email",
   "heading.contact": "Contact Details",
   "heading.company":"Company Details",
+  "heading.video":"Videos Detail",
   "heading.department":"Department Details",
+  "heading.access":"Create Access Code",
   "ph.desc": "Enter Description",
   "ph.code": "Enter Company Code ",
   "ph.CompanyName": "Enter Company Name",
@@ -38,6 +40,7 @@
   "placeholder.pwd": "Password",
   "dashboard": "Overview",
   "department": "Department",
+ 
   "feedback": "Feedback",
   "challenges": "Challenges",
   "users": "Users",
@@ -50,7 +53,7 @@
   "yes": "Yes",
   "message": "Message",
   "send": "Send",
-  "accesscodes": "AccessCodes",
+  "accesscodes": "Access Codes",
   "article": "Article",
   "user_info": "User Information",
   "welcome_login":"Content Management System",
@@ -58,6 +61,7 @@
   "reply_feedback": "New Message",
   "no": "No",
   "Add_company": "Add Company Details",
+  "Add_Video": "Add Video",
   "Add_Department": "Add Department Details",
 "Add_contact": "Add Contact Details"
 }
