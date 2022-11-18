@@ -139,14 +139,7 @@ const AddAdmin = props => {
                   <S.Title>
                     <TranslationMessage id="drop_companyId" />
                   </S.Title>
-                  <Multiselect
-                    singleSelect
-                    isObject={false}
-                    options={dropdowns}
-                    onSelect={setSelectCategory}
-                    selectedValues={[selectCategory]}
-                    style={{ color: 'black', backgroundColor: '#000' }}
-                  />
+                  <Multiselect singleSelect isObject={false} options={dropdowns} onSelect={setSelectCategory} selectedValues={[selectCategory]} />
                 </Grid>
               </S.dropInputContainer>
               <S.Button type="submit">

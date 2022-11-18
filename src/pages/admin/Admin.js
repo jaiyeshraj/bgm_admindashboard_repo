@@ -44,15 +44,15 @@ const Admin = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'admin' })}>
-      <input
-        type="text"
-        value={searchName}
-        name="keyword"
-        placeholder="Search"
-        style={{ marginTop: '14px', padding: '6px', border: '1px solid black', borderRadius: '6px' }}
-        onChange={() => {}}
-      />
       <S.buttonContainer>
+        <input
+          type="text"
+          value={searchName}
+          name="keyword"
+          placeholder="Search"
+          style={{ marginTop: '14px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          onChange={() => {}}
+        />
         <S.button onClick={() => history.push(ADD_ADMIN)}>Create Admin</S.button>
       </S.buttonContainer>
       <S.table className="table">
