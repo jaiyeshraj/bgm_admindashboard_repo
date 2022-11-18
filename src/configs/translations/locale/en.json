@@ -10,6 +10,7 @@
   "ph.password": "Enter Password",
   "ph.phone": "Enter Contact Number",
   "ph.company": "Enter Company Name",
+  "ph.Accesscode": "Enter total number of code required",
   "ph.website": "Enter Website",
   "label.website": "Website",
   "label.phone": "Phone Number",
@@ -46,6 +47,7 @@
   "dashboard": "Overview",
   "department": "Department",
   "drop_companyId": "Select Company Id",
+  "drop_deptId": "Select Department Id",
   "feedback": "Feedback",
   "challenges": "Challenges",
   "users": "Users",
@@ -70,5 +72,6 @@
   "Add_Video": "Add Video",
   "Add_Department": "Add Department Details",
   "Add_Admin": "Add Admin Details",
+  "code_required":"Total Codes Required",
 "Add_contact": "Add Contact Details"
 }

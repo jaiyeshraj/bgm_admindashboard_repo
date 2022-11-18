@@ -50,7 +50,7 @@ const AddAdmin = props => {
   const onFormSubmit = (values, { resetForm }) => {
     console.log(values, '');
     const formData = new FormData();
-    // formData.append('image', uploadImg);
+
     formData.append('email', values.email);
     formData.append('phone', values.phone);
     formData.append('website', values.website);
@@ -69,7 +69,7 @@ const AddAdmin = props => {
         })
       );
     }
-    // history.push('/deparment');
+
     resetForm();
   };
 
@@ -82,9 +82,6 @@ const AddAdmin = props => {
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
-              {/* <S.LabelDiv>
-                  <TranslationMessage id="label.phone" />
-                </S.LabelDiv> */}
               <S.EditInputContainer>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}

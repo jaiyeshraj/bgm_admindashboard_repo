@@ -7,6 +7,7 @@
   "ph.email": "Enter Email",
   "ph.firstName": "Enter First Name",
   "ph.password": "Enter Password",
+  "ph.Accesscode": "Enter total number of code required",
   "ph.lastName": "Enter Last Name",
   "ph.colorCode": "Select Color Code",
   "ph.phone": "Enter Contact Number",
@@ -70,5 +71,7 @@
   "Add_Department": "Add Department Details",
   "Add_Admin": "Add Admin Details",
   "drop_companyId": "Select Company Id",
+  "drop_deptId": "Select Department Id",
+  "code_required":"Total Codes Required",
   "department": "Department"
 }

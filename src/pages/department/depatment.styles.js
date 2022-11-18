@@ -1,11 +1,5 @@
 import styled from 'styled-components';
 
-// export const buttonContainer = styled.div`
-//   display: flex;
-//   justify-content: flex-end;
-//   margin: 30px;
-// `;
-
 export const buttonContainer = styled.div`
   display: flex;
   justify-content: space-between;
