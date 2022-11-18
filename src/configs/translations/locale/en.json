@@ -5,6 +5,9 @@
   "placeholder.userId": "User/email",
   "ph.userName": "Enter User Name",
   "ph.email": "Enter Email",
+  "ph.firstName": "Enter First Name",
+  "ph.lastName": "Enter Last Name",
+  "ph.password": "Enter Password",
   "ph.phone": "Enter Contact Number",
   "ph.company": "Enter Company Name",
   "ph.website": "Enter Website",
@@ -15,6 +18,7 @@
   "label.email": "Email",
   "heading.contact": "Contact Details",
   "heading.company":"Company Details",
+  "heading.admin":"Admin Details",
   "heading.video":"Videos Detail",
   "heading.department":"Department Details",
   "heading.access":"Create Access Code",
@@ -41,7 +45,7 @@
   "placeholder.pwd": "Password",
   "dashboard": "Overview",
   "department": "Department",
- 
+  "drop_companyId": "Select Company Id",
   "feedback": "Feedback",
   "challenges": "Challenges",
   "users": "Users",
@@ -65,5 +69,6 @@
   "Add_company": "Add Company Details",
   "Add_Video": "Add Video",
   "Add_Department": "Add Department Details",
+  "Add_Admin": "Add Admin Details",
 "Add_contact": "Add Contact Details"
 }

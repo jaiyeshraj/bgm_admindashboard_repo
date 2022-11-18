@@ -11,7 +11,7 @@ import * as AuthActions from 'redux/auth/auth.actions';
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
 //ROUTES
-import { ADD_DEPARTMENT } from '../../routes/routes';
+import { ADD_ADMIN } from '../../routes/routes';
 
 const Admin = () => {
   const intl = useIntl();
@@ -53,7 +53,7 @@ const Admin = () => {
         onChange={() => {}}
       />
       <S.buttonContainer>
-        <S.button onClick={() => history.push(ADD_DEPARTMENT)}>Create Admin</S.button>
+        <S.button onClick={() => history.push(ADD_ADMIN)}>Create Admin</S.button>
       </S.buttonContainer>
       <S.table className="table">
         <thead className="table-th">

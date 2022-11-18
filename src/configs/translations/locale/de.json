@@ -5,6 +5,9 @@
   "placeholder.userId": "User/email",
   "ph.userName": "Enter User Name",
   "ph.email": "Enter Email",
+  "ph.firstName": "Enter First Name",
+  "ph.password": "Enter Password",
+  "ph.lastName": "Enter Last Name",
   "ph.colorCode": "Select Color Code",
   "ph.phone": "Enter Contact Number",
   "ph.website": "Enter Website",
@@ -18,6 +21,7 @@
   "heading.department":"Department Details",
   "heading.video":"Videos Detail",
   "heading.company":"Company Details",
+  "heading.admin":"Admin Details",
   "heading.access":"Create Access Code",
   "ph.CompanyName": "Enter Company Name",
   "ph.department": "Enter Department",
@@ -64,5 +68,7 @@
   "Add_company": "Add Company Details",
   "Add_Video": "Add Video",
   "Add_Department": "Add Department Details",
+  "Add_Admin": "Add Admin Details",
+  "drop_companyId": "Select Company Id",
   "department": "Department"
 }

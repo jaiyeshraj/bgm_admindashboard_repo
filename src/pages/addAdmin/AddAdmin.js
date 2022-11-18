@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addAdmin.styles';
 import { useDispatch, useSelector } from 'react-redux';
-import { SketchPicker } from 'react-color';
+import { Grid } from '@material-ui/core';
+import Multiselect from 'multiselect-react-dropdown';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -24,19 +25,26 @@ const AddAdmin = props => {
   const editData = props?.location?.state;
   console.log('editData :', editData);
 
+  // const dropdowns = [intl.formatMessage({ id: 'HCL ' }), intl.formatMessage({ id: 'Samsung' }), intl.formatMessage({ id: 'Airbus' })];
+
+  const dropdowns = ['HCL ', 'samsung'];
+  const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
+
   useEffect(() => {
     dispatch(AuthActions.getOneContactRequest());
   }, []);
 
   const initialValues = {
+    firstName: editData ? editData?.firstName : '',
+    lastName: editData ? editData?.lastName : '',
     email: editData ? editData?.email : '',
-    phone: editData ? editData?.phone : '',
-    website: editData ? editData?.website : '',
+    password: editData ? editData?.password : '',
   };
   const validationSchema = Yup.object({
+    firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     email: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    phone: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    website: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    password: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
@@ -66,72 +74,85 @@ const AddAdmin = props => {
   };
 
   return (
-    <Layout heading={intl.formatMessage({ id: 'Add_contact' })}>
+    <Layout heading={intl.formatMessage({ id: 'Add_Admin' })}>
       <S.Heading>
-        <TranslationMessage id="heading.contact" />
+        <TranslationMessage id="heading.admin" />
       </S.Heading>
       <S.FormContainer>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
-            <form noValidate autoComplete="off" onSubmit={handleSubmit}>
-              <S.InputField>
-                <S.LabelDiv>
-                  <TranslationMessage id="label.email" />
-                </S.LabelDiv>
-                <S.FormInput>
-                  <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                    type="email"
-                    name="email"
-                    value={values.email}
-                    error={errors.email}
-                    onChange={handleChange}
-                    placeholder={intl.formatMessage({ id: 'ph.email' })}
-                  />
-                  <S.ErrorMessage>{errors.email}</S.ErrorMessage>
-                </S.FormInput>
-              </S.InputField>
-              <S.InputField>
-                <S.LabelDiv>
+            <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
+              {/* <S.LabelDiv>
                   <TranslationMessage id="label.phone" />
-                </S.LabelDiv>
-                <S.FormInput>
-                  <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                    type="text"
-                    name="phone"
-                    value={values.phone}
-                    error={errors.phone}
-                    onChange={handleChange}
-                    placeholder={intl.formatMessage({ id: 'ph.phone' })}
-                  />
-                  <S.ErrorMessage>{errors.phone}</S.ErrorMessage>
-                </S.FormInput>
-              </S.InputField>
-              <S.InputField>
-                <S.LabelDiv>
-                  <TranslationMessage id="label.website" />
-                </S.LabelDiv>
-                <S.FormInput>
-                  <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                    type="url"
-                    name="website"
-                    value={values.website}
-                    error={errors.website}
-                    onChange={handleChange}
-                    placeholder={intl.formatMessage({ id: 'ph.website' })}
-                  />
-                  <S.ErrorMessage>{errors.website}</S.ErrorMessage>
-                </S.FormInput>
-              </S.InputField>
+                </S.LabelDiv> */}
+              <S.EditInputContainer>
+                <input
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  type="text"
+                  name="firstName"
+                  value={values.firstName}
+                  error={errors.firstName}
+                  onChange={handleChange}
+                  placeholder={intl.formatMessage({ id: 'ph.firstName' })}
+                />
+                <S.ErrorMessage>{errors.firstName}</S.ErrorMessage>
+              </S.EditInputContainer>
+              <S.EditInputContainer>
+                <input
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  type="url"
+                  name="lastName"
+                  value={values.lastName}
+                  error={errors.lastName}
+                  onChange={handleChange}
+                  placeholder={intl.formatMessage({ id: 'ph.firstName' })}
+                />
+                <S.ErrorMessage>{errors.lastName}</S.ErrorMessage>
+              </S.EditInputContainer>
+              <S.EditInputContainer>
+                <input
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  type="email"
+                  name="email"
+                  value={values.email}
+                  error={errors.email}
+                  onChange={handleChange}
+                  placeholder={intl.formatMessage({ id: 'ph.email' })}
+                />
+                <S.ErrorMessage>{errors.email}</S.ErrorMessage>
+              </S.EditInputContainer>
+              <S.EditInputContainer>
+                <input
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  type="password"
+                  name="password"
+                  value={values.password}
+                  error={errors.password}
+                  onChange={handleChange}
+                  placeholder={intl.formatMessage({ id: 'ph.password' })}
+                />
+                <S.ErrorMessage>{errors.password}</S.ErrorMessage>
+              </S.EditInputContainer>
 
-              <S.FormInput>
-                <S.Button type="submit">
-                  <TranslationMessage id="button.save" />
-                </S.Button>
-              </S.FormInput>
-            </form>
+              <S.dropInputContainer>
+                <Grid item xs={4}>
+                  <S.Title>
+                    <TranslationMessage id="drop_companyId" />
+                  </S.Title>
+                  <Multiselect
+                    singleSelect
+                    isObject={false}
+                    options={dropdowns}
+                    onSelect={setSelectCategory}
+                    selectedValues={[selectCategory]}
+                    style={{ color: 'black', backgroundColor: '#000' }}
+                  />
+                </Grid>
+              </S.dropInputContainer>
+              <S.Button type="submit">
+                <TranslationMessage id="button.save" />
+              </S.Button>
+            </S.Form>
           )}
         </Formik>
       </S.FormContainer>
