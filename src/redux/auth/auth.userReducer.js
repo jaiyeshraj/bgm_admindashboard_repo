@@ -11,10 +11,12 @@ const INITIAL_STATE = {
   getDeptList: [],
   companyList: [],
   contactList: [],
+  getcompanyList: [],
   getContactList: [],
   getOneContact: [],
   editContact: [],
   deleteContact: [],
+  adminList: [],
 };
 
 /*************************************************/
@@ -57,6 +59,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         companyList: action.payload,
       };
+    case AuthActionTypes.LIST_COMPANY_SUCCESS:
+      return {
+        ...state,
+        getcompanyList: action.payload,
+      };
     case AuthActionTypes.CREATE_CONTACT_SUCCESS:
       return {
         ...state,
@@ -81,6 +88,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         deleteContact: action.payload,
+      };
+    case AuthActionTypes.CREATE_ADMIN_SUCCESS:
+      return {
+        ...state,
+        adminList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

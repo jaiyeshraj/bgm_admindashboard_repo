@@ -18,14 +18,14 @@ definitions:
         script:
           - apt-get install -y zip
           - zip -r production.zip .
-          # - chmod +x ./scripts/start_server.sh
-          # - ./scripts/start_server.sh
-          # - pipe: sonarsource/sonarcloud-scan:1.4.0
-          #   variables:
-          #     SONAR_TOKEN: ${SONAR_TOKEN}
-          # - pipe: sonarsource/sonarcloud-quality-gate:0.1.6
-          #   variables:
-          #     SONAR_TOKEN: ${SONAR_TOKEN}
+          - chmod +x ./scripts/start_server.sh
+          - ./scripts/start_server.sh
+          - pipe: sonarsource/sonarcloud-scan:1.4.0
+            variables:
+              SONAR_TOKEN: ${SONAR_TOKEN}
+          - pipe: sonarsource/sonarcloud-quality-gate:0.1.6
+            variables:
+              SONAR_TOKEN: ${SONAR_TOKEN}
         artifacts:
           - production.zip
     - step: &Deploy-step

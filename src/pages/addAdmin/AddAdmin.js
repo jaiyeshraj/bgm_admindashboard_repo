@@ -16,7 +16,6 @@ import * as AuthActions from 'redux/auth/auth.actions';
 const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
-  const history = useHistory();
 
   const getOneContact = useSelector(state => state.auth.getOneContact);
   console.log('getOneContact:', getOneContact);
@@ -51,10 +50,13 @@ const AddAdmin = props => {
     console.log(values, '');
     const formData = new FormData();
 
+    formData.append('firstName', values.firstName);
+    formData.append('lastName', values.lastName);
     formData.append('email', values.email);
-    formData.append('phone', values.phone);
-    formData.append('website', values.website);
-    console.log(values.email, values.phone, 'values.website');
+    formData.append('password', values.password);
+    formData.append('companyId', 'lkhdglpkdjsgkldfgkslzk');
+
+    console.log(values.firstName, values.firstName, 'values.email', 'values.password');
     console.log('error', 'errsss');
     if (editData) {
       dispatch(
@@ -64,13 +66,13 @@ const AddAdmin = props => {
       );
     } else {
       dispatch(
-        AuthActions.createContactRequest({
+        AuthActions.createAdminRequest({
           formData,
         })
       );
     }
 
-    resetForm();
+    // resetForm();
   };
 
   return (
@@ -97,12 +99,12 @@ const AddAdmin = props => {
               <S.EditInputContainer>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                  type="url"
+                  type="text"
                   name="lastName"
                   value={values.lastName}
                   error={errors.lastName}
                   onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.firstName' })}
+                  placeholder={intl.formatMessage({ id: 'ph.lastName' })}
                 />
                 <S.ErrorMessage>{errors.lastName}</S.ErrorMessage>
               </S.EditInputContainer>

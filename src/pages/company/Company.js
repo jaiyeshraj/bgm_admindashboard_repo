@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './company.styles';
+import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
@@ -14,21 +16,13 @@ import { ADD_COMPANY } from '../../routes/routes';
 const Company = () => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useDispatch();
+  const getCompanyList = useSelector(state => state.auth.getCompanyList);
+  const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
 
-  const names = ['Company Name', 'Company Logo', 'Company Code', 'Actions'];
-  const rows = [
-    {
-      companyName: '',
-      companyLogo: '',
-      companyCode: '',
-    },
-
-    {
-      companyName: '',
-      companyLogo: '',
-      companyCode: '',
-    },
-  ];
+  useEffect(() => {
+    dispatch(AuthActions.listCompanyRequest());
+  }, []);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'company' })}>
@@ -45,13 +39,12 @@ const Company = () => {
         </thead>
 
         <tbody className="table-body">
-          {rows.map(x => (
+          {getCompanyList?.map(x => (
             <S.tr>
-              <S.td>{x.companyName}</S.td>
-
-              <S.td>{x.companyLogo}</S.td>
-
+              <S.td>{x.name}</S.td>
+              <S.td>{x.logo}</S.td>
               <S.td>{x.companyCode}</S.td>
+              <S.td>{x.colorCode}</S.td>
 
               <S.td>
                 <S.actionDiv>

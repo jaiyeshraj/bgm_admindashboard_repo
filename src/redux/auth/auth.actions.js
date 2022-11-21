@@ -79,6 +79,22 @@ export const createCompanyFailure = error => ({
   payload: error,
 });
 
+// list Company
+export const listCompanyRequest = payload => ({
+  type: AuthActionTypes.LIST_COMPANY_REQUEST,
+  payload: payload,
+});
+
+export const listCompanySuccess = user => ({
+  type: AuthActionTypes.LIST_COMPANY_SUCCESS,
+  payload: user,
+});
+
+export const listCompanyFailure = error => ({
+  type: AuthActionTypes.LIST_COMPANY_FAILURE,
+  payload: error,
+});
+
 // create contact
 export const createContactRequest = payload => ({
   type: AuthActionTypes.CREATE_CONTACT_REQUEST,
@@ -156,6 +172,22 @@ export const deleteContactSuccess = user => ({
 
 export const deleteContactFailure = error => ({
   type: AuthActionTypes.DELETE_CONTACT_FAILURE,
+  payload: error,
+});
+
+// create admin
+export const createAdminRequest = payload => ({
+  type: AuthActionTypes.CREATE_ADMIN_REQUEST,
+  payload: payload,
+});
+
+export const createAdminSuccess = user => ({
+  type: AuthActionTypes.CREATE_ADMIN_SUCCESS,
+  payload: user,
+});
+
+export const createAdminFailure = error => ({
+  type: AuthActionTypes.CREATE_ADMIN_FAILURE,
   payload: error,
 });
 

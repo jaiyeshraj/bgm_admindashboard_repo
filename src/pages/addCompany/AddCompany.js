@@ -1,7 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addCompany.styles';
-import { useHistory } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { SketchPicker } from 'react-color';
 
@@ -14,12 +13,9 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-//ROUTES
-import { COMPANY } from '../../routes/routes';
-
 const AddCompany = () => {
   const intl = useIntl();
-  const history = useHistory();
+
   const dispatch = useDispatch();
   const [background, setBackground] = useState('');
   console.log(background, 'hexxxx');
@@ -52,12 +48,10 @@ const AddCompany = () => {
   const initialValues = {
     companyName: '',
     code: '',
-    // colorCode: '',
   };
   const validationSchema = Yup.object({
     companyName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     code: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    // colorCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
@@ -117,7 +111,6 @@ const AddCompany = () => {
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '20%', padding: '12px 12px', marginBottom: '12px' }}
                   type="text"
                   name="colorCode"
-                  // error={errors.colorCode}
                   value={background}
                   placeholder={intl.formatMessage({ id: 'ph.colorCode' })}
                   disabled
@@ -125,7 +118,7 @@ const AddCompany = () => {
                 <button type="button" style={{ marginLeft: '12px' }} onClick={() => setShowColor(!showColor)}>
                   {showColor ? 'Close Color' : 'Select Color'}
                 </button>
-                {/* <S.ErrorMessage>{errors.colorCode}</S.ErrorMessage> */}
+
                 {showColor && <SketchPicker color={background} onChangeComplete={handleChangeComplete} />}
               </S.EditInputContainer>
               <S.Button type="submit">

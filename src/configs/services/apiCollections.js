@@ -18,12 +18,14 @@ const ApiCollections = {
   login: params => client.post('auth/login', params),
   createDepartment: params => client.imgPost(`super-admin/department/save`, params),
   createCompany: params => client.imgPost(`super-admin/company/save`, params),
+  listCompany: params => client.imgPost(`super-admin/company/list?page=1&limit=2`, params),
   listDepartment: params => client.imgPost(`super-admin/department/list?page=1&limit=3`, params),
   createContact: params => client.imgPost(`super-admin/contact-support/save`, params),
   listContact: params => client.get(`super-admin/contact-support/list`, params),
   getOneContact: params => client.get(`super-admin/contact-support/${params.id}`, params),
   editContact: params => client.imgPut(`super-admin/contact-support/modify/${params.id}`, params.data),
-  deleteContact: params => client.imgPut(`super-admin/contact-support/remove/${params.id}`),
+  deleteContact: params => client.delete(`super-admin/contact-support/remove/${params.id}`),
+  createAdmin: params => client.imgPost(`super-admin/admin/save`, params),
 };
 
 export { FILE_BASE_URL };

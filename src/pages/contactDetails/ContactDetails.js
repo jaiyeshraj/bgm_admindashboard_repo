@@ -1,10 +1,9 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './contactDetails.styles';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import DeleteModal from 'components/modal/Modal';
-import CustomTable from 'components/customTable/CustomTable';
+import CustomModal from 'components/modal/Modal';
 
 //ROUTES
 import { ADD_CONTACT } from '../../routes/routes';
@@ -14,12 +13,6 @@ import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
-// import { MdVerified, MdCancel } from 'react-icons/md';
-
-//images
-import Web from 'assets/images/webLogo.svg';
-import Phone from 'assets/images/phoneLogo.svg';
-import Mail from 'assets/images/mailLogo.svg';
 
 const ContactDetails = () => {
   const intl = useIntl();
@@ -46,6 +39,7 @@ const ContactDetails = () => {
         id: contactId,
       })
     );
+    setShow(false);
   };
 
   const editContact = editData => {
@@ -60,13 +54,17 @@ const ContactDetails = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'contact_details' })}>
-      {/* <CustomTable tableRowsList={getContactList} deleteItem={deleteItem} /> */}
-      {/* <DeleteModal show={show} handleOk={handleDelete} handleCancel={handleCancel} /> */}
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleOk={handleDelete}
+        handleCancel={handleCancel}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_CONTACT)}>Add Contacts</S.button>
       </S.buttonContainer>
-
-      <S.table className="table" deleteItem={deleteItem}>
+      <S.table className="table">
         <thead className="table-th">
           <S.tr>
             {names?.map(x => (
@@ -89,7 +87,7 @@ const ContactDetails = () => {
                     size={18}
                     color={'#ff1931'}
                     onClick={() => {
-                      handleDelete(x._id);
+                      deleteItem(x._id);
                     }}
                   />
                 </S.actionDiv>
@@ -98,7 +96,6 @@ const ContactDetails = () => {
           ))}
         </tbody>
       </S.table>
-      <DeleteModal show={show} handleOk={handleDelete} handleCancel={handleCancel} />
     </Layout>
   );
 };

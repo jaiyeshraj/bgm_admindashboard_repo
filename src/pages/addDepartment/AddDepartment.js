@@ -20,7 +20,7 @@ const AddDepartment = props => {
 
   const initialValues = {
     name: '',
-    companyId: '',
+
     departmentCode: '',
   };
 
@@ -33,18 +33,17 @@ const AddDepartment = props => {
 
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    companyId: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+
     departmentCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
-  //   const onFormSubmit = () => {};
   const onFormSubmit = (values, { resetForm }) => {
     console.log(values, '');
     const formData = new FormData();
-    // formData.append('image', uploadImg);
     formData.append('name', values.name);
-    formData.append('companyId', values.companyId);
+    formData.append('companyId', 'lkhdglpkdjsgkldfgkslzk');
     formData.append('departmentCode', values.departmentCode);
+
     console.log(values.name, values.companyId, 'values.departmentCode');
     console.log('error', 'errsss');
     dispatch(
@@ -52,7 +51,7 @@ const AddDepartment = props => {
         formData,
       })
     );
-    // history.push('/deparment');
+
     resetForm();
   };
 
@@ -78,18 +77,7 @@ const AddDepartment = props => {
                 />
                 <S.ErrorMessage>{errors.name}</S.ErrorMessage>
               </S.EditInputContainer>
-              <S.EditInputContainer>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                  type="text"
-                  name="companyId"
-                  value={values.companyId}
-                  error={errors.companyId}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.CompanyId' })}
-                />
-                <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>
-              </S.EditInputContainer>
+
               <S.EditInputContainer>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
