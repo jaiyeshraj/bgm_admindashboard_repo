@@ -25,5 +25,5 @@ const ApiCollections = {
   editContact: params => client.imgPut(`super-admin/contact-support/modify/${params.id}`, params),
 };
 
-export { FILE_BASE_URL };
+export { FILE_BASE_URL }; 
 export default ApiCollections;

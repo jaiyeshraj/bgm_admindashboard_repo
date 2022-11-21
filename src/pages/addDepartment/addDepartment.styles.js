@@ -68,5 +68,5 @@ export const Title = styled.h2`
 export const dropInputContainer = styled.div`
   color: black;
   margin: 20px 0px;
-  font-size: '18px';
+
 `;
