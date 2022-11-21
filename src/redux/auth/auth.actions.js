@@ -65,17 +65,17 @@ export const listDepartmentFailure = error => ({
 
 // create Company
 export const createCompanyRequest = payload => ({
-  type: AuthActionTypes.CREATE_DEPARTMENT_REQUEST,
+  type: AuthActionTypes.CREATE_COMPANY_REQUEST,
   payload: payload,
 });
 
 export const createCompanySuccess = user => ({
-  type: AuthActionTypes.CREATE_DEPARTMENT_SUCCESS,
+  type: AuthActionTypes.CREATE_COMPANY_SUCCESS,
   payload: user,
 });
 
 export const createCompanyFailure = error => ({
-  type: AuthActionTypes.CREATE_DEPARTMENT_FAILURE,
+  type: AuthActionTypes.CREATE_COMPANY_FAILURE,
   payload: error,
 });
 
@@ -134,12 +134,28 @@ export const editContactRequest = payload => ({
 });
 
 export const editContactSuccess = user => ({
-  type: AuthActionTypes.GETONE_CONTACT_SUCCESS,
+  type: AuthActionTypes.EDIT_CONTACT_SUCCESS,
   payload: user,
 });
 
 export const editContactFailure = error => ({
-  type: AuthActionTypes.GETONE_CONTACT_FAILURE,
+  type: AuthActionTypes.EDIT_CONTACT_FAILURE,
+  payload: error,
+});
+
+// DELETE Contact
+export const deleteContactRequest = payload => ({
+  type: AuthActionTypes.DELETE_CONTACT_REQUEST,
+  payload: payload,
+});
+
+export const deleteContactSuccess = user => ({
+  type: AuthActionTypes.DELETE_CONTACT_SUCCESS,
+  payload: user,
+});
+
+export const deleteContactFailure = error => ({
+  type: AuthActionTypes.DELETE_CONTACT_FAILURE,
   payload: error,
 });
 

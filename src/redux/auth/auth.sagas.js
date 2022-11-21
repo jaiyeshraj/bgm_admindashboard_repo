@@ -85,6 +85,8 @@ export function* listDepartment({ payload }) {
 /*************************************************/
 
 export function* createCompany({ payload }) {
+  console.log(payload, 'payloadCreate');
+
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
@@ -186,7 +188,7 @@ export function* editContact({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editContact, payload.formData);
+    const response = yield call(ApiCollections.editContact, payload);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editContactSuccess(response?.data));
     yield put(AuthActions.loadingStop());
@@ -201,6 +203,32 @@ export function* editContact({ payload }) {
       yield put(AuthActions.refreshTokenRequest());
     } else {
       yield put(AuthActions.editContactFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* deleteContact({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.deleteContact, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.deleteContactSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.deleteContactFailure(error));
       yield put(AuthActions.loadingStop());
     }
   }
@@ -233,6 +261,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.LIST_CONTACT_REQUEST, listContact),
     yield takeLatest(AuthActionTypes.GETONE_CONTACT_REQUEST, getOneContact),
     yield takeLatest(AuthActionTypes.EDIT_CONTACT_REQUEST, editContact),
+    yield takeLatest(AuthActionTypes.DELETE_CONTACT_REQUEST, deleteContact),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQUEST, refreshToken),
   ]);
 }

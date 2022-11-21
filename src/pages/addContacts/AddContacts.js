@@ -47,7 +47,8 @@ const AddContacts = props => {
     if (editData) {
       dispatch(
         AuthActions.editContactRequest({
-          formData,
+          id: editData?._id,
+          data: formData,
         })
       );
     } else {

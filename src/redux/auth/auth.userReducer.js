@@ -14,6 +14,7 @@ const INITIAL_STATE = {
   getContactList: [],
   getOneContact: [],
   editContact: [],
+  deleteContact: [],
 };
 
 /*************************************************/
@@ -45,6 +46,7 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         departmentList: action.payload,
       };
+
     case AuthActionTypes.LIST_DEPARTMENT_SUCCESS:
       return {
         ...state,
@@ -74,6 +76,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         editContact: action.payload,
+      };
+    case AuthActionTypes.DELETE_CONTACT_SUCCESS:
+      return {
+        ...state,
+        deleteContact: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

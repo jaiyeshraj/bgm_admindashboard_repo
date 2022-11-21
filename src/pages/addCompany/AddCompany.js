@@ -49,8 +49,6 @@ const AddCompany = () => {
     }
   };
 
-  // const onDocSubmit = () => {};
-
   const initialValues = {
     companyName: '',
     code: '',
@@ -63,18 +61,13 @@ const AddCompany = () => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
-    console.log(values, 'value1111');
+    console.log(values, uploadImg, background, 'value1111');
     const formData = new FormData();
-    formData.append('companyName', values.companyName);
-    formData.append('code', values.code);
-    formData.append('image', uploadImg);
-    // formData.append('colorCode', values.colorCode);
-    console.log(uploadImg, values.companyName, values.code, color, 'sdfsuhfcusacfuahc');
-    dispatch(
-      AuthActions.createCompanyRequest({
-        formData,
-      })
-    );
+    formData.append('name', values.companyName);
+    formData.append('companyCode', values.code);
+    formData.append('logo', uploadImg);
+    formData.append('colorCode', background);
+    dispatch(AuthActions.createCompanyRequest({ formData }));
 
     resetForm();
   };
@@ -129,7 +122,7 @@ const AddCompany = () => {
                   placeholder={intl.formatMessage({ id: 'ph.colorCode' })}
                   disabled
                 />
-                <button style={{ marginLeft: '12px' }} onClick={() => setShowColor(!showColor)}>
+                <button type="button" style={{ marginLeft: '12px' }} onClick={() => setShowColor(!showColor)}>
                   {showColor ? 'Close Color' : 'Select Color'}
                 </button>
                 {/* <S.ErrorMessage>{errors.colorCode}</S.ErrorMessage> */}
