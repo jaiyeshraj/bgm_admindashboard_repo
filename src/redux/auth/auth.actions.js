@@ -129,7 +129,7 @@ export const getOneContactFailure = error => ({
 
 // edit Contact
 export const editContactRequest = payload => ({
-  type: AuthActionTypes.GETONE_CONTACT_REQUEST,
+  type: AuthActionTypes.EDIT_CONTACT_REQUEST,
   payload: payload,
 });
 

@@ -16,3 +16,5 @@ export const ADD_CONTACT = '/addcontacts';
 export const ADD_COMPANY = '/addcompany';
 export const ADD_DEPARTMENT = '/addDepartment';
 export const ADD_VIDEOS = '/addvideo';
+export const ADMIN = '/admin';
+export const ADD_ADMIN = '/createadmin';

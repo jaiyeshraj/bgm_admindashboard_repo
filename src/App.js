@@ -11,7 +11,6 @@ import Dashboard from 'pages/dashboard/Dashboard';
 import Users from 'pages/users/Users';
 import Department from 'pages/department/Department';
 import Feedback from 'pages/feedback/Feedback';
-import Challenges from 'pages/challenges/Challenges';
 import AccessCodes from 'pages/accessCodes/AccessCodes';
 import Article from 'pages/article/Article';
 import Company from 'pages/company/Company';
@@ -22,6 +21,8 @@ import AddContacts from 'pages/addContacts/AddContacts';
 import AddCompany from 'pages/addCompany/AddCompany';
 import AddDepartment from 'pages/addDepartment/AddDepartment';
 import AddVideos from 'pages/addVideos/AddVideos';
+import Admin from 'pages/admin/Admin';
+import AddAdmin from 'pages/addAdmin/AddAdmin';
 
 const App = () => {
   return (
@@ -33,7 +34,6 @@ const App = () => {
           <CustomRoute path={routes.USERS} exact component={Users} />
           <CustomRoute path={routes.DEPARTMENT} exact component={Department} />
           <CustomRoute path={routes.FEEDBACK} exact component={Feedback} />
-          <CustomRoute path={routes.CHALLENGES} exact component={Challenges} />
           <CustomRoute path={routes.ACCESSCODES} exact component={AccessCodes} />
           <CustomRoute path={routes.ARTICLE} exact component={Article} />
           <CustomRoute path={routes.COMPANY} exact component={Company} />
@@ -44,6 +44,8 @@ const App = () => {
           <CustomRoute path={routes.ADD_COMPANY} exact component={AddCompany} />
           <CustomRoute path={routes.ADD_DEPARTMENT} exact component={AddDepartment} />
           <CustomRoute path={routes.ADD_VIDEOS} exact component={AddVideos} />
+          <CustomRoute path={routes.ADMIN} exact component={Admin} />
+          <CustomRoute path={routes.ADD_ADMIN} exact component={AddAdmin} />
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>
       </Router>

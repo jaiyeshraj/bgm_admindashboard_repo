@@ -188,8 +188,14 @@ export function* editContact({ payload }) {
     console.log('payload.data', payload);
     const response = yield call(ApiCollections.editContact, payload.formData);
     console.log(response, 'rexxxsss');
-    yield put(AuthActions.editContactSuccess(response));
+    yield put(AuthActions.editContactSuccess(response?.data));
     yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());

@@ -3,6 +3,8 @@ import { useIntl } from 'react-intl';
 import * as S from './addVideos.styles';
 import { useHistory } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
+import DatePicker from 'react-datepicker';
+import 'react-datepicker/dist/react-datepicker.css';
 
 import UploadVideo from 'assets/images/videoIcon.png';
 
@@ -17,6 +19,8 @@ const AddVideos = () => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
+
+  const [startDate, setStartDate] = useState(new Date());
 
   const uploadedVideo = React.useRef(null);
   const videoUploader = React.useRef(null);
@@ -115,6 +119,10 @@ const AddVideos = () => {
                   placeholder={intl.formatMessage({ id: 'ph.code' })}
                 />
                 <S.ErrorMessage>{errors.code}</S.ErrorMessage>
+              </S.EditInputContainer>
+              <S.EditInputContainer>
+                <S.Head style={{ color: '#000' }}>Select Date</S.Head>
+                <DatePicker selected={startDate} onChange={({ date: Date }) => setStartDate(date)} />
               </S.EditInputContainer>
               <S.Head>Upload Video</S.Head>
               <S.UploadContent onClick={() => videoUploader.current.click()}>

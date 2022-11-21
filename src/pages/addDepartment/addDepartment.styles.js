@@ -50,3 +50,23 @@ export const ErrorMessage = styled.p`
   color: red;
   margin-top: 5px;
 `;
+export const Title = styled.h2`
+  margin-bottom: 8px;
+  font-weight: 500;
+
+  font-size: 18px;
+  color: #000;
+  &.firstTitle {
+    margin-top: -10px;
+  }
+  &.title {
+    margin-bottom: -15px;
+  }
+
+  font-family: Inter;
+`;
+export const dropInputContainer = styled.div`
+  color: black;
+  margin: 20px 0px;
+
+`;

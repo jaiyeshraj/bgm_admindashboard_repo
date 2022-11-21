@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addDepartment.styles';
 import { useDispatch } from 'react-redux';
+import { Grid } from '@material-ui/core';
+import Multiselect from 'multiselect-react-dropdown';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -11,7 +13,7 @@ import TranslationMessage from 'configs/translations/TranslationMessage';
 import { useHistory } from 'react-router-dom';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddDepartment = () => {
+const AddDepartment = props => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
@@ -21,6 +23,13 @@ const AddDepartment = () => {
     companyId: '',
     departmentCode: '',
   };
+
+  console.log(props?.location, 'propss');
+  const editData = props?.location?.state;
+  console.log('editData :', editData);
+
+  const dropdowns = ['HCL ', 'samsung'];
+  const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -93,6 +102,14 @@ const AddDepartment = () => {
                 />
                 <S.ErrorMessage>{errors.departmentCode}</S.ErrorMessage>
               </S.EditInputContainer>
+              <S.dropInputContainer>
+                <Grid item xs={4}>
+                  <S.Title>
+                    <TranslationMessage id="drop_companyId" />
+                  </S.Title>
+                  <Multiselect singleSelect isObject={false} options={dropdowns} onSelect={setSelectCategory} selectedValues={[selectCategory]} />
+                </Grid>
+              </S.dropInputContainer>
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>

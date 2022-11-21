@@ -2,20 +2,17 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addContacts.styles';
 import { useDispatch, useSelector } from 'react-redux';
-import { SketchPicker } from 'react-color';
 
 //component
 import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
-import { useHistory } from 'react-router-dom';
 import * as AuthActions from 'redux/auth/auth.actions';
 
 const AddContacts = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
-  const history = useHistory();
 
   const getOneContact = useSelector(state => state.auth.getOneContact);
   console.log('getOneContact:', getOneContact);
@@ -40,14 +37,13 @@ const AddContacts = props => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
-    console.log(values, '');
+    console.log(values, 'valuesvalues');
     const formData = new FormData();
-    // formData.append('image', uploadImg);
     formData.append('email', values.email);
     formData.append('phone', values.phone);
     formData.append('website', values.website);
     console.log(values.email, values.phone, 'values.website');
-    console.log('error', 'errsss');
+    console.log('error', 'errsss', editData);
     if (editData) {
       dispatch(
         AuthActions.editContactRequest({
@@ -61,7 +57,7 @@ const AddContacts = props => {
         })
       );
     }
-    // history.push('/deparment');
+
     resetForm();
   };
 

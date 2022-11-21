@@ -28,7 +28,7 @@ const AddCompany = () => {
   const imageUploader = React.useRef(null);
 
   const [uploadImg, setUploadImg] = useState([]);
-
+  const [showColor, setShowColor] = useState(false);
   const handleChangeComplete = color => {
     console.log(color, 'hexxxx');
     setBackground(color.hex);
@@ -49,26 +49,26 @@ const AddCompany = () => {
     }
   };
 
-  const onDocSubmit = () => {
-    document.getElementById('documentSubmit').click();
-  };
+  // const onDocSubmit = () => {};
 
   const initialValues = {
     companyName: '',
     code: '',
+    // colorCode: '',
   };
   const validationSchema = Yup.object({
     companyName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     code: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    // colorCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
-    console.log(values, '');
+    console.log(values, 'value1111');
     const formData = new FormData();
     formData.append('companyName', values.companyName);
     formData.append('code', values.code);
     formData.append('image', uploadImg);
-    formData.append('color', color);
+    // formData.append('colorCode', values.colorCode);
     console.log(uploadImg, values.companyName, values.code, color, 'sdfsuhfcusacfuahc');
     dispatch(
       AuthActions.createCompanyRequest({
@@ -120,9 +120,22 @@ const AddCompany = () => {
               </S.UploadContent>
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Choose Color Code</S.Head>
-                <SketchPicker color={background} onChangeComplete={handleChangeComplete} />
+                <input
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '20%', padding: '12px 12px', marginBottom: '12px' }}
+                  type="text"
+                  name="colorCode"
+                  // error={errors.colorCode}
+                  value={background}
+                  placeholder={intl.formatMessage({ id: 'ph.colorCode' })}
+                  disabled
+                />
+                <button style={{ marginLeft: '12px' }} onClick={() => setShowColor(!showColor)}>
+                  {showColor ? 'Close Color' : 'Select Color'}
+                </button>
+                {/* <S.ErrorMessage>{errors.colorCode}</S.ErrorMessage> */}
+                {showColor && <SketchPicker color={background} onChangeComplete={handleChangeComplete} />}
               </S.EditInputContainer>
-              <S.Button type="submit" onClick={onDocSubmit}>
+              <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>
             </S.Form>

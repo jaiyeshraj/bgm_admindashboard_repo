@@ -21,9 +21,9 @@ const ApiCollections = {
   listDepartment: params => client.imgPost(`super-admin/department/list?page=1&limit=3`, params),
   createContact: params => client.imgPost(`super-admin/contact-support/save`, params),
   listContact: params => client.get(`super-admin/contact-support/list`, params),
-  getOneContact: params => client.get(`super-admin/contact-support/635a0f6cf1518a3279aadcbd`, params),
-  editContact: params => client.imgPut(`super-admin/contact-support/635a0f6cf1518a3279aadcbd`, params),
+  getOneContact: params => client.get(`super-admin/contact-support/${params.id}`, params),
+  editContact: params => client.imgPut(`super-admin/contact-support/modify/${params.id}`, params),
 };
 
-export { FILE_BASE_URL };
+export { FILE_BASE_URL }; 
 export default ApiCollections;
