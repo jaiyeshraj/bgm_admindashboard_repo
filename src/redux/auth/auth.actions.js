@@ -79,6 +79,22 @@ export const getOneDepartmentFailure = error => ({
   payload: error,
 });
 
+// edit Department
+export const editDepartmentRequest = payload => ({
+  type: AuthActionTypes.EDIT_DEPT_REQ,
+  payload: payload,
+});
+
+export const editDepartmentSuccess = user => ({
+  type: AuthActionTypes.EDIT_DEPT_SUC,
+  payload: user,
+});
+
+export const editDepartmentFailure = error => ({
+  type: AuthActionTypes.EDIT_DEPT_FAIL,
+  payload: error,
+});
+
 // create Company
 export const createCompanyRequest = payload => ({
   type: AuthActionTypes.CREATE_COMPANY_REQ,
@@ -127,7 +143,7 @@ export const getOneCompanyFailure = error => ({
   payload: error,
 });
 
-// edit Contact
+// edit Company
 export const editCompanyRequest = payload => ({
   type: AuthActionTypes.EDIT_COMPANY_REQ,
   payload: payload,
@@ -143,7 +159,7 @@ export const editCompanyFailure = error => ({
   payload: error,
 });
 
-// DELETE Contact
+// DELETE Company
 export const deleteCompanyRequest = payload => ({
   type: AuthActionTypes.DELETE_COMPANY_REQ,
   payload: payload,

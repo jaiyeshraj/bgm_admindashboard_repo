@@ -19,6 +19,7 @@ const ApiCollections = {
   createDepartment: params => client.imgPost(`super-admin/department/save`, params),
   listDepartment: params => client.get(`super-admin/department/list?page=1&limit=10`, params),
   getOneDepartment: params => client.get(`super-admin/department/${params.id}`, params),
+  editDepartment: params => client.imgPut(`super-admin/department/modify/${params.id}`, params.data),
   createCompany: params => client.imgPost(`super-admin/company/save`, params),
   listCompany: params => client.get(`super-admin/company/list?page=1&limit=10`, params),
   getOneCompany: params => client.get(`super-admin/company/${params.id}`, params),

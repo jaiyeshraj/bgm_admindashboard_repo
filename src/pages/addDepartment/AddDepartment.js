@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addDepartment.styles';
 import { useDispatch, useSelector } from 'react-redux';
@@ -23,6 +23,10 @@ const AddDepartment = props => {
   const editData = props?.location?.state;
   console.log('editData :', editData);
 
+  useEffect(() => {
+    dispatch(AuthActions.getOneDepartmentRequest());
+  }, []);
+
   const initialValues = {
     name: editData ? editData?.name : '',
     departmentCode: editData ? editData?.departmentCode : '',
@@ -45,11 +49,26 @@ const AddDepartment = props => {
     formData.append('departmentCode', values.departmentCode);
     console.log(values.name, values.companyId, 'values.departmentCode');
     console.log('error', 'errsss');
-    dispatch(
-      AuthActions.createDepartmentRequest({
-        formData,
-      })
-    );
+    // dispatch(
+    //   AuthActions.createDepartmentRequest({
+    //     formData,
+    //   })
+    // );
+    if (editData) {
+      console.log('Edit step 2');
+      dispatch(
+        AuthActions.editDepartmentRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createDepartmentRequest({
+          formData,
+        })
+      );
+    }
 
     resetForm();
   };

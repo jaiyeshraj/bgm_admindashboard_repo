@@ -104,6 +104,32 @@ export function* getOneDepartment({ payload }) {
 
 /*************************************************/
 
+export function* editDepartment({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editDepartment, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editDepartmentSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editDepartmentFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* createCompany({ payload }) {
   console.log(payload, 'payloadCreate');
 
@@ -409,6 +435,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.CREATE_DEPT_REQ, createDepartment),
     yield takeLatest(AuthActionTypes.LIST_DEPT_REQ, listDepartment),
     yield takeLatest(AuthActionTypes.GETONE_DEPT_REQ, getOneDepartment),
+    yield takeLatest(AuthActionTypes.EDIT_DEPT_REQ, editDepartment),
     yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQ, createCompany),
     yield takeLatest(AuthActionTypes.LIST_COMPANY_REQ, listCompany),
     yield takeLatest(AuthActionTypes.GETONE_COMPANY_REQ, getOneCompany),
