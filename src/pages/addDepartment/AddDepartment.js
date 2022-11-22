@@ -88,14 +88,14 @@ const AddDepartment = props => {
                 />
                 <S.ErrorMessage>{errors.departmentCode}</S.ErrorMessage>
               </S.EditInputContainer>
-              <S.dropInputContainer>
+              <S.DropInputContainer>
                 <Grid item xs={4}>
-                  <S.Title>
+                  <S.title>
                     <TranslationMessage id="drop_companyId" />
-                  </S.Title>
-                  <Multiselect singleSelect isObject={false} options={dropdowns} onSelect={setSelectCategory} selectedValues={[selectCategory]} />
+                  </S.title>
+                  <Multiselect options={dropdowns} singleSelect isObject={false} selectedValues={[selectCategory]} onSelect={setSelectCategory} />
                 </Grid>
-              </S.dropInputContainer>
+              </S.DropInputContainer>
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>

@@ -130,14 +130,14 @@ const AddAdmin = props => {
                 <S.ErrorMessage>{errors.password}</S.ErrorMessage>
               </S.EditInputContainer>
 
-              <S.dropInputContainer>
+              <S.DropContainer>
                 <Grid item xs={4}>
                   <S.Title>
                     <TranslationMessage id="drop_companyId" />
                   </S.Title>
-                  <Multiselect singleSelect isObject={false} options={dropdowns} onSelect={setSelectCategory} selectedValues={[selectCategory]} />
+                  <Multiselect singleSelect isObject={false} onSelect={setSelectCategory} options={dropdowns} selectedValues={[selectCategory]} />
                 </Grid>
-              </S.dropInputContainer>
+              </S.DropContainer>
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>

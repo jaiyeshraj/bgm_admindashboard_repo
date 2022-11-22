@@ -15,7 +15,6 @@ import { AiOutlineLogout } from 'react-icons/ai';
 //redux
 import { setToggle } from 'redux/auth/auth.actions';
 import { useDispatch, useSelector } from 'react-redux';
-import * as AuthActions from 'redux/auth/auth.actions';
 
 const Topbar = props => {
   const Intl = useIntl();
@@ -27,7 +26,6 @@ const Topbar = props => {
   const handleCancel = () => setShow(false);
 
   const toggle = useSelector(state => state.auth.toggle);
-  const token = useSelector(state => state.auth.token);
 
   const toggleDispatch = () => {
     dispatch(setToggle());

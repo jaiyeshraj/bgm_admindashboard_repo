@@ -50,7 +50,7 @@ export const ErrorMessage = styled.p`
   color: red;
   margin-top: 5px;
 `;
-export const Title = styled.h2`
+export const title = styled.h2`
   margin-bottom: 8px;
   font-weight: 500;
 
@@ -65,8 +65,7 @@ export const Title = styled.h2`
 
   font-family: Inter;
 `;
-export const dropInputContainer = styled.div`
+export const DropInputContainer = styled.div`
   color: black;
   margin: 20px 0px;
-
 `;

@@ -1,6 +1,5 @@
 import axios from 'axios';
 import { language } from 'configs/translations';
-import { encrypt, decrypt } from 'configs/utils';
 
 // Default API will be your root
 const TIMEOUT = 20000;
