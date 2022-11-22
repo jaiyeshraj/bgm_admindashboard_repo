@@ -111,6 +111,38 @@ export const getOneCompanyFailure = error => ({
   payload: error,
 });
 
+// edit Contact
+export const editCompanyRequest = payload => ({
+  type: AuthActionTypes.EDIT_COMPANY_REQ,
+  payload: payload,
+});
+
+export const editCompanySuccess = user => ({
+  type: AuthActionTypes.EDIT_COMPANY_SUC,
+  payload: user,
+});
+
+export const editCompanyFailure = error => ({
+  type: AuthActionTypes.EDIT_COMPANY_FAIL,
+  payload: error,
+});
+
+// DELETE Contact
+export const deleteCompanyRequest = payload => ({
+  type: AuthActionTypes.DELETE_COMPANY_REQ,
+  payload: payload,
+});
+
+export const deleteCompanySuccess = user => ({
+  type: AuthActionTypes.DELETE_COMPANY_SUC,
+  payload: user,
+});
+
+export const deleteCompanyFailure = error => ({
+  type: AuthActionTypes.DELETE_COMPANY_FAIL,
+  payload: error,
+});
+
 // create contact
 export const createContactRequest = payload => ({
   type: AuthActionTypes.CREATE_CONTACT_REQ,

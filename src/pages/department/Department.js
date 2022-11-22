@@ -5,6 +5,7 @@ import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
 import Multiselect from 'multiselect-react-dropdown';
+import Pagination from '@material-ui/lab/Pagination';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -20,6 +21,11 @@ const Department = props => {
   const dispatch = useDispatch();
   const getDeptList = useSelector(state => state.auth.getDeptList);
   console.log(getDeptList, 'getDeptList');
+  const [page, setPage] = useState(1);
+
+  const changePage = (_selected, value) => {
+    setPage(value);
+  };
 
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
@@ -65,6 +71,9 @@ const Department = props => {
 
         <tbody className="table-body"></tbody>
       </S.table>
+      <S.Pagination>
+        <Pagination onChange={changePage} page={page} variant="outlined" shape="rounded" />
+      </S.Pagination>
     </Layout>
   );
 };

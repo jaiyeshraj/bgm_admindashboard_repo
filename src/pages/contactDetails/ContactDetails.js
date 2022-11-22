@@ -33,10 +33,24 @@ const ContactDetails = () => {
     setShow(true);
   };
 
+  // const handleDelete = () => {
+  //   dispatch(
+  //     AuthActions.deleteContactRequest({
+  //       id: contactId,
+  //     })
+  //   );
+  //   setShow(false);
+  // };
+
   const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listContactRequest());
+    };
+
     dispatch(
       AuthActions.deleteContactRequest({
         id: contactId,
+        functionStateUpdate,
       })
     );
     setShow(false);

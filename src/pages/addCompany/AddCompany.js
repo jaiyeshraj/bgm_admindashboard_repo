@@ -58,22 +58,37 @@ const AddCompany = props => {
   };
 
   const initialValues = {
-    companyName: editData ? editData?.companyName : '',
-    code: editData ? editData?.code : '',
+    name: editData ? editData?.name : '',
+    companyCode: editData ? editData?.companyCode : '',
   };
   const validationSchema = Yup.object({
-    companyName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    code: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    companyCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
     console.log(values, uploadImg, background, 'value1111');
     const formData = new FormData();
-    formData.append('name', values.companyName);
-    formData.append('companyCode', values.code);
+    formData.append('name', values.name);
+    formData.append('companyCode', values.companyCode);
     formData.append('logo', uploadImg);
     formData.append('colorCode', background);
-    dispatch(AuthActions.createCompanyRequest({ formData }));
+    console.log(editData, 'Edit step 1');
+    if (editData) {
+      console.log('Edit step 2');
+      dispatch(
+        AuthActions.editCompanyRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createCompanyRequest({
+          formData,
+        })
+      );
+    }
 
     resetForm();
   };
@@ -91,25 +106,25 @@ const AddCompany = props => {
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"
-                  name="companyName"
-                  value={values.companyName}
-                  error={errors.companyName}
+                  name="name"
+                  value={values.name}
+                  error={errors.name}
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.company' })}
                 />
-                <S.ErrorMessage>{errors.companyName}</S.ErrorMessage>
+                <S.ErrorMessage>{errors.name}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"
-                  name="code"
-                  value={values.code}
-                  error={errors.code}
+                  name="companyCode"
+                  value={values.companyCode}
+                  error={errors.companyCode}
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.code' })}
                 />
-                <S.ErrorMessage>{errors.code}</S.ErrorMessage>
+                <S.ErrorMessage>{errors.companyCode}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.Head>Company Logo</S.Head>
               <S.UploadContent onClick={() => imageUploader.current.click()}>

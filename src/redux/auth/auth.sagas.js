@@ -155,6 +155,64 @@ export function* getOneCompany({ payload }) {
 
 /*************************************************/
 
+export function* editCompany({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editCompany, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editCompanySuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editCompanyFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* deleteCompany({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.deleteCompany, payload.data);
+
+    if (response && response.success) {
+      payload.functionStateUpdate();
+    }
+
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.deleteCompanySuccess(response?.data));
+
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.deleteCompanyFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* createContact({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -255,6 +313,9 @@ export function* deleteContact({ payload }) {
   try {
     console.log('payload.data', payload);
     const response = yield call(ApiCollections.deleteContact, payload);
+    if (response && response.success) {
+      payload.functionStateUpdate();
+    }
     console.log(response, 'rexxxsss');
     yield put(AuthActions.deleteContactSuccess(response?.data));
     yield put(AuthActions.loadingStop());
@@ -329,6 +390,8 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQ, createCompany),
     yield takeLatest(AuthActionTypes.LIST_COMPANY_REQ, listCompany),
     yield takeLatest(AuthActionTypes.GETONE_COMPANY_REQ, getOneCompany),
+    yield takeLatest(AuthActionTypes.EDIT_COMPANY_REQ, editCompany),
+    yield takeLatest(AuthActionTypes.DELETE_COMPANY_REQ, deleteCompany),
     yield takeLatest(AuthActionTypes.LIST_DEPT_REQ, listDepartment),
     yield takeLatest(AuthActionTypes.CREATE_CONTACT_REQ, createContact),
     yield takeLatest(AuthActionTypes.LIST_CONTACT_REQ, listContact),
