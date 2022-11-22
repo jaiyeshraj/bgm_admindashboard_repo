@@ -9,6 +9,7 @@ const INITIAL_STATE = {
   toggle: false,
   departmentList: [],
   getDeptList: [],
+  getOneDepartment: [],
   companyList: [],
   contactList: [],
   getCompanyList: [],
@@ -56,6 +57,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         getDeptList: action.payload,
+      };
+    case AuthActionTypes.GETONE_DEPT_SUC:
+      return {
+        ...state,
+        getOneDepartment: action.payload,
       };
     case AuthActionTypes.CREATE_COMPANY_SUC:
       return {

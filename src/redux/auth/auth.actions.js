@@ -63,6 +63,22 @@ export const listDepartmentFailure = error => ({
   payload: error,
 });
 
+// getone Department
+export const getOneDepartmentRequest = payload => ({
+  type: AuthActionTypes.GETONE_DEPT_REQ,
+  payload: payload,
+});
+
+export const getOneDepartmentSuccess = user => ({
+  type: AuthActionTypes.GETONE_DEPT_SUC,
+  payload: user,
+});
+
+export const getOneDepartmentFailure = error => ({
+  type: AuthActionTypes.GTONE_DEPT_FAIL,
+  payload: error,
+});
+
 // create Company
 export const createCompanyRequest = payload => ({
   type: AuthActionTypes.CREATE_COMPANY_REQ,

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addDepartment.styles';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
 import Multiselect from 'multiselect-react-dropdown';
 
@@ -16,22 +16,24 @@ const AddDepartment = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  const initialValues = {
-    name: '',
-
-    departmentCode: '',
-  };
+  const getOneDepartment = useSelector(state => state.auth.getOneDepartment);
+  console.log('getOneDepartment', getOneDepartment);
 
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
   console.log('editData :', editData);
+
+  const initialValues = {
+    name: editData ? editData?.name : '',
+    departmentCode: editData ? editData?.departmentCode : '',
+    companyId: editData ? editData?.companyId : '',
+  };
 
   const dropdowns = ['HCL ', 'samsung'];
   const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-
     departmentCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
@@ -41,7 +43,6 @@ const AddDepartment = props => {
     formData.append('name', values.name);
     formData.append('companyId', 'lkhdglpkdjsgkldfgkslzk');
     formData.append('departmentCode', values.departmentCode);
-
     console.log(values.name, values.companyId, 'values.departmentCode');
     console.log('error', 'errsss');
     dispatch(
