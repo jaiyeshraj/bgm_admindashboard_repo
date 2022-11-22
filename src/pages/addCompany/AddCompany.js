@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addCompany.styles';
 import { useDispatch } from 'react-redux';
@@ -37,7 +37,7 @@ const AddCompany = () => {
       const reader = new FileReader();
       const { current } = uploadedImage;
       current.file = file;
-      reader.onload = e => {
+      reader.onload = () => {
         current.src = e.target.result;
       };
       reader.readAsDataURL(file);

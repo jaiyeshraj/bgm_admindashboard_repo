@@ -30,7 +30,7 @@ const CustomTable = ({ tableStyle, columnHeadingsList, tableRowsList, columnWidt
             })}
           </TableRow>
         </TableHead>
-        {/* <TableBody>
+        <TableBody>
           {tableRowsList?.map(tableRow => {
             return (
               <TableRow key={tableRow.id}>
@@ -53,7 +53,7 @@ const CustomTable = ({ tableStyle, columnHeadingsList, tableRowsList, columnWidt
               </TableRow>
             );
           })}
-        </TableBody> */}
+        </TableBody>
       </Table>
     </TableContainer>
   );

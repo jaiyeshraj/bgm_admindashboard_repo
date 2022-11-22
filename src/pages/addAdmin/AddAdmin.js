@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addAdmin.styles';
 import { useDispatch, useSelector } from 'react-redux';
@@ -10,7 +10,6 @@ import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
-import { useHistory } from 'react-router-dom';
 import * as AuthActions from 'redux/auth/auth.actions';
 
 const AddAdmin = props => {
@@ -23,8 +22,6 @@ const AddAdmin = props => {
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
   console.log('editData :', editData);
-
-  // const dropdowns = [intl.formatMessage({ id: 'HCL ' }), intl.formatMessage({ id: 'Samsung' }), intl.formatMessage({ id: 'Airbus' })];
 
   const dropdowns = ['HCL ', 'samsung'];
   const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
@@ -72,7 +69,7 @@ const AddAdmin = props => {
       );
     }
 
-    // resetForm();
+    resetForm();
   };
 
   return (

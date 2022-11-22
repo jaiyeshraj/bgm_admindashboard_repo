@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addDepartment.styles';
 import { useDispatch } from 'react-redux';
@@ -10,12 +10,10 @@ import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
-import { useHistory } from 'react-router-dom';
 import * as AuthActions from 'redux/auth/auth.actions';
 
 const AddDepartment = props => {
   const intl = useIntl();
-  const history = useHistory();
   const dispatch = useDispatch();
 
   const initialValues = {
