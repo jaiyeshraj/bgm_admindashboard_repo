@@ -85,6 +85,8 @@ export function* listDepartment({ payload }) {
 /*************************************************/
 
 export function* createCompany({ payload }) {
+  console.log(payload, 'payloadCreate');
+
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
@@ -106,6 +108,26 @@ export function* createCompany({ payload }) {
       yield put(AuthActions.refreshTokenRequest());
     } else {
       yield put(AuthActions.createCompanyFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* listCompany({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listCompany, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.listCompanySuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listCompanyFailure(error));
       yield put(AuthActions.loadingStop());
     }
   }
@@ -186,7 +208,7 @@ export function* editContact({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editContact, payload.formData);
+    const response = yield call(ApiCollections.editContact, payload);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editContactSuccess(response?.data));
     yield put(AuthActions.loadingStop());
@@ -201,6 +223,63 @@ export function* editContact({ payload }) {
       yield put(AuthActions.refreshTokenRequest());
     } else {
       yield put(AuthActions.editContactFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* deleteContact({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.deleteContact, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.deleteContactSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.deleteContactFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* createAdmin({ payload }) {
+  console.log(payload, 'payloadCreate');
+
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.createAdmin, payload.formData);
+    yield put(AuthActions.createAdminSuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createAdminFailure(error));
       yield put(AuthActions.loadingStop());
     }
   }
@@ -226,14 +305,17 @@ export function* refreshToken() {
 export function* authSagas() {
   yield all([
     yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn),
-    yield takeLatest(AuthActionTypes.CREATE_DEPARTMENT_REQUEST, createDepartment),
-    yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQUEST, createCompany),
-    yield takeLatest(AuthActionTypes.LIST_DEPARTMENT_REQUEST, listDepartment),
-    yield takeLatest(AuthActionTypes.CREATE_CONTACT_REQUEST, createContact),
-    yield takeLatest(AuthActionTypes.LIST_CONTACT_REQUEST, listContact),
-    yield takeLatest(AuthActionTypes.GETONE_CONTACT_REQUEST, getOneContact),
-    yield takeLatest(AuthActionTypes.EDIT_CONTACT_REQUEST, editContact),
-    yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQUEST, refreshToken),
+    yield takeLatest(AuthActionTypes.CREATE_DEPT_REQ, createDepartment),
+    yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQ, createCompany),
+    yield takeLatest(AuthActionTypes.LIST_COMPANY_REQ, listCompany),
+    yield takeLatest(AuthActionTypes.LIST_DEPT_REQ, listDepartment),
+    yield takeLatest(AuthActionTypes.CREATE_CONTACT_REQ, createContact),
+    yield takeLatest(AuthActionTypes.LIST_CONTACT_REQ, listContact),
+    yield takeLatest(AuthActionTypes.GETONE_CONTACT_REQ, getOneContact),
+    yield takeLatest(AuthActionTypes.EDIT_CONTACT_REQ, editContact),
+    yield takeLatest(AuthActionTypes.DELETE_CONTACT_REQ, deleteContact),
+    yield takeLatest(AuthActionTypes.CREATE_ADMIN_REQ, createAdmin),
+    yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }
 /*************************************************/

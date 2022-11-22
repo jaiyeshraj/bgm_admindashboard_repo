@@ -9,7 +9,7 @@ import authReducer from 'redux/auth/auth.userReducer';
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: ['auth'],
+  whitelist: [''],
 };
 
 const rootReducer = combineReducers({

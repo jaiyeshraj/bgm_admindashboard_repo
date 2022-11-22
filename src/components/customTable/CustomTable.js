@@ -14,7 +14,7 @@ const CustomTable = ({ tableStyle, columnHeadingsList, tableRowsList, columnWidt
       <Table className={tableStyle ? tableStyle : ''} aria-label="simple table" stickyHeader>
         <TableHead>
           <TableRow>
-            {columnHeadingsList.map((columnHeading, index) => {
+            {columnHeadingsList?.map((columnHeading, index) => {
               return (
                 <TableCell
                   key={columnHeading.id}
@@ -31,10 +31,10 @@ const CustomTable = ({ tableStyle, columnHeadingsList, tableRowsList, columnWidt
           </TableRow>
         </TableHead>
         <TableBody>
-          {tableRowsList.map(tableRow => {
+          {tableRowsList?.map(tableRow => {
             return (
               <TableRow key={tableRow.id}>
-                {tableRow.tableCellsList.map((tableCell, index) => {
+                {tableRow.tableCellsList?.map((tableCell, index) => {
                   return (
                     <TableCell
                       component="th"

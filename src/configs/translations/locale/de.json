@@ -50,6 +50,7 @@
   "company": "Company",
   "button.logout": "Logout",
   "logout_warning": "Are you sure want to logout?",
+  "delete_warning": "Are you sure want to Delete?",
   "yes": "Yes",
   "no": "No",
   "feedback": "Feedback",
