@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './admin.styles';
 import { useHistory } from 'react-router-dom';
