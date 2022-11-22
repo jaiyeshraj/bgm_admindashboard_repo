@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './depatment.styles';
 import { useHistory } from 'react-router-dom';
@@ -11,15 +11,12 @@ import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 
-import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
-
 //ROUTES
 import { ADD_DEPARTMENT } from '../../routes/routes';
 
 const Department = props => {
   const intl = useIntl();
   const history = useHistory();
-  const [searchName, setSearchName] = useState(null);
   const dispatch = useDispatch();
   const getDeptList = useSelector(state => state.auth.getDeptList);
   console.log(getDeptList, 'getDeptList');
@@ -42,7 +39,7 @@ const Department = props => {
       <S.buttonContainer>
         <input
           type="text"
-          value={searchName}
+          value=""
           name="keyword"
           placeholder="Search"
           style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
@@ -66,21 +63,7 @@ const Department = props => {
           </S.tr>
         </thead>
 
-        <tbody className="table-body">
-          {/* {getDeptList?.map(x => (
-            <S.tr>
-              <S.td>{x.name}</S.td>
-              <S.td>{x.companyId}</S.td>
-              <S.td>{x.departmentCode}</S.td>
-              <S.td>
-                <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
-                  <AiOutlineDelete size={18} color={'#ff1931'} />
-                </S.actionDiv>
-              </S.td>
-            </S.tr>
-          ))} */}
-        </tbody>
+        <tbody className="table-body"></tbody>
       </S.table>
     </Layout>
   );

@@ -71,7 +71,7 @@ export const Title = styled.h2`
 
   font-family: Inter;
 `;
-export const dropInputContainer = styled.div`
+export const DropContainer = styled.div`
   color: black;
   margin: 20px 0px;
 `;

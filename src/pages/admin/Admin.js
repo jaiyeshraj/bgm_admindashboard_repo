@@ -1,12 +1,11 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './admin.styles';
 import { useHistory } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
-import * as AuthActions from 'redux/auth/auth.actions';
 
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
@@ -16,14 +15,9 @@ import { ADD_ADMIN } from '../../routes/routes';
 const Admin = () => {
   const intl = useIntl();
   const history = useHistory();
-  const [searchName, setSearchName] = useState(null);
-  const dispatch = useDispatch();
+
   const getDeptList = useSelector(state => state.auth.getDeptList);
   console.log(getDeptList, 'getDeptList');
-
-  //   useEffect(() => {
-  //     dispatch(AuthActions.listDepartmentRequest());
-  //   }, []);
 
   const names = ['company Name', 'Frist Name', 'Last Name', 'Email Address', 'Actions'];
   const rows = [
@@ -47,7 +41,7 @@ const Admin = () => {
       <S.buttonContainer>
         <input
           type="text"
-          value={searchName}
+          value=""
           name="keyword"
           placeholder="Search"
           style={{ marginTop: '14px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}

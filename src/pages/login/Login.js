@@ -3,8 +3,7 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import * as S from './login.styles';
 import { useIntl } from 'react-intl';
-import { useSelector } from 'react-redux';
-import { useDispatch } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 
 import { ROOT } from '../../routes/routes';
@@ -44,11 +43,10 @@ const Login = () => {
       .min(8, intl.formatMessage({ id: 'valid_pwd_length' })),
   });
 
-  const onFormSubmit = (initialValues, { resetForm }) => {
-    console.log(initialValues, 'initial valiues');
+  const onFormSubmit = (values, { resetForm }) => {
     dispatch(
       AuthActions.signInRequest({
-        formValues: { email: initialValues.email, password: initialValues.password },
+        formValues: { email: values.email, password: values.password },
         func: loginRedirection,
       })
     );
