@@ -135,6 +135,26 @@ export function* listCompany({ payload }) {
 
 /*************************************************/
 
+export function* getOneCompany({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneCompany, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneCompanySuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneCompanyFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* createContact({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -308,6 +328,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.CREATE_DEPT_REQ, createDepartment),
     yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQ, createCompany),
     yield takeLatest(AuthActionTypes.LIST_COMPANY_REQ, listCompany),
+    yield takeLatest(AuthActionTypes.GETONE_COMPANY_REQ, getOneCompany),
     yield takeLatest(AuthActionTypes.LIST_DEPT_REQ, listDepartment),
     yield takeLatest(AuthActionTypes.CREATE_CONTACT_REQ, createContact),
     yield takeLatest(AuthActionTypes.LIST_CONTACT_REQ, listContact),

@@ -11,7 +11,8 @@ const INITIAL_STATE = {
   getDeptList: [],
   companyList: [],
   contactList: [],
-  getcompanyList: [],
+  getCompanyList: [],
+  getOneCompany: [],
   getContactList: [],
   getOneContact: [],
   editContact: [],
@@ -62,7 +63,12 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
     case AuthActionTypes.LIST_COMPANY_SUC:
       return {
         ...state,
-        getcompanyList: action.payload,
+        getCompanyList: action.payload,
+      };
+    case AuthActionTypes.GETONE_COMPANY_SUC:
+      return {
+        ...state,
+        getOneCompany: action.payload,
       };
     case AuthActionTypes.CREATE_CONTACT_SUC:
       return {

@@ -18,7 +18,7 @@ const ApiCollections = {
   login: params => client.post('auth/login', params),
   createDepartment: params => client.imgPost(`super-admin/department/save`, params),
   createCompany: params => client.imgPost(`super-admin/company/save`, params),
-  listCompany: params => client.imgPost(`super-admin/company/list?page=1&limit=2`, params),
+  listCompany: params => client.get(`super-admin/company/list?page=1&limit=2`, params),
   listDepartment: params => client.imgPost(`super-admin/department/list?page=1&limit=3`, params),
   createContact: params => client.imgPost(`super-admin/contact-support/save`, params),
   listContact: params => client.get(`super-admin/contact-support/list`, params),

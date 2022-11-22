@@ -95,6 +95,22 @@ export const listCompanyFailure = error => ({
   payload: error,
 });
 
+// getone Company
+export const getOneCompanyRequest = payload => ({
+  type: AuthActionTypes.GETONE_COMPANY_REQ,
+  payload: payload,
+});
+
+export const getOneCompanySuccess = user => ({
+  type: AuthActionTypes.GETONE_COMPANY_SUC,
+  payload: user,
+});
+
+export const getOneCompanyFailure = error => ({
+  type: AuthActionTypes.GTONE_COMPANY_FAIL,
+  payload: error,
+});
+
 // create contact
 export const createContactRequest = payload => ({
   type: AuthActionTypes.CREATE_CONTACT_REQ,

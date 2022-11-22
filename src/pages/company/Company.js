@@ -18,7 +18,12 @@ const Company = () => {
   const history = useHistory();
   const dispatch = useDispatch();
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
+  console.log('getCompanyList', getCompanyList);
   const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
+
+  const editCompany = editData => {
+    history.push({ pathname: ADD_COMPANY, state: editData });
+  };
 
   useEffect(() => {
     dispatch(AuthActions.listCompanyRequest());
@@ -48,7 +53,7 @@ const Company = () => {
 
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editCompany(x)} />
                   <AiOutlineDelete size={18} color={'#ff1931'} />
                 </S.actionDiv>
               </S.td>

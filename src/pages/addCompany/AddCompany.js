@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addCompany.styles';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { SketchPicker } from 'react-color';
+import { getImageUrl } from '../../configs/utils';
 
 import UploadImg from 'assets/images/uploadImg.svg';
 
@@ -13,11 +14,22 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddCompany = () => {
+const AddCompany = props => {
   const intl = useIntl();
-
   const dispatch = useDispatch();
-  const [background, setBackground] = useState('');
+
+  const getOneCompany = useSelector(state => state.auth.getOneCompany);
+  console.log('getOneCompany', getOneCompany);
+
+  console.log(props?.location, 'propss');
+  const editData = props?.location?.state;
+  console.log('editData :', editData);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneCompanyRequest());
+  }, []);
+
+  const [background, setBackground] = useState(editData ? editData?.colorCode : '');
   console.log(background, 'hexxxx');
 
   const uploadedImage = React.useRef(null);
@@ -37,8 +49,8 @@ const AddCompany = () => {
       const reader = new FileReader();
       const { current } = uploadedImage;
       current.file = file;
-      reader.onload = () => {
-        current.src = e.target.result;
+      reader.onload = event => {
+        current.src = event.target.result;
       };
       reader.readAsDataURL(file);
       setUploadImg(file);
@@ -46,8 +58,8 @@ const AddCompany = () => {
   };
 
   const initialValues = {
-    companyName: '',
-    code: '',
+    companyName: editData ? editData?.companyName : '',
+    code: editData ? editData?.code : '',
   };
   const validationSchema = Yup.object({
     companyName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -101,7 +113,7 @@ const AddCompany = () => {
               </S.EditInputContainer>
               <S.Head>Company Logo</S.Head>
               <S.UploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadedImage} alt="image" src={UploadImg} />
+                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : uploadImg} />
 
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
