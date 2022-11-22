@@ -43,53 +43,53 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         loading: false,
       };
-    case AuthActionTypes.CREATE_DEPARTMENT_SUCCESS:
+    case AuthActionTypes.CREATE_DEPT_SUC:
       return {
         ...state,
         departmentList: action.payload,
       };
 
-    case AuthActionTypes.LIST_DEPARTMENT_SUCCESS:
+    case AuthActionTypes.LIST_DEPT_SUC:
       return {
         ...state,
         getDeptList: action.payload,
       };
-    case AuthActionTypes.CREATE_COMPANY_SUCCESS:
+    case AuthActionTypes.CREATE_COMPANY_SUC:
       return {
         ...state,
         companyList: action.payload,
       };
-    case AuthActionTypes.LIST_COMPANY_SUCCESS:
+    case AuthActionTypes.LIST_COMPANY_SUC:
       return {
         ...state,
         getcompanyList: action.payload,
       };
-    case AuthActionTypes.CREATE_CONTACT_SUCCESS:
+    case AuthActionTypes.CREATE_CONTACT_SUC:
       return {
         ...state,
         contactList: action.payload,
       };
-    case AuthActionTypes.LIST_CONTACT_SUCCESS:
+    case AuthActionTypes.LIST_CONTACT_SUC:
       return {
         ...state,
         getContactList: action.payload,
       };
-    case AuthActionTypes.GETONE_CONTACT_SUCCESS:
+    case AuthActionTypes.GETONE_CONTACT_SUC:
       return {
         ...state,
         getOneContact: action.payload,
       };
-    case AuthActionTypes.EDIT_CONTACT_SUCCESS:
+    case AuthActionTypes.EDIT_CONTACT_SUC:
       return {
         ...state,
         editContact: action.payload,
       };
-    case AuthActionTypes.DELETE_CONTACT_SUCCESS:
+    case AuthActionTypes.DELETE_CONTACT_SUC:
       return {
         ...state,
         deleteContact: action.payload,
       };
-    case AuthActionTypes.CREATE_ADMIN_SUCCESS:
+    case AuthActionTypes.CREATE_ADMIN_SUC:
       return {
         ...state,
         adminList: action.payload,

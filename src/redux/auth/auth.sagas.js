@@ -305,17 +305,17 @@ export function* refreshToken() {
 export function* authSagas() {
   yield all([
     yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn),
-    yield takeLatest(AuthActionTypes.CREATE_DEPARTMENT_REQUEST, createDepartment),
-    yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQUEST, createCompany),
-    yield takeLatest(AuthActionTypes.LIST_COMPANY_REQUEST, listCompany),
-    yield takeLatest(AuthActionTypes.LIST_DEPARTMENT_REQUEST, listDepartment),
-    yield takeLatest(AuthActionTypes.CREATE_CONTACT_REQUEST, createContact),
-    yield takeLatest(AuthActionTypes.LIST_CONTACT_REQUEST, listContact),
-    yield takeLatest(AuthActionTypes.GETONE_CONTACT_REQUEST, getOneContact),
-    yield takeLatest(AuthActionTypes.EDIT_CONTACT_REQUEST, editContact),
-    yield takeLatest(AuthActionTypes.DELETE_CONTACT_REQUEST, deleteContact),
-    yield takeLatest(AuthActionTypes.CREATE_ADMIN_REQUEST, createAdmin),
-    yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQUEST, refreshToken),
+    yield takeLatest(AuthActionTypes.CREATE_DEPT_REQ, createDepartment),
+    yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQ, createCompany),
+    yield takeLatest(AuthActionTypes.LIST_COMPANY_REQ, listCompany),
+    yield takeLatest(AuthActionTypes.LIST_DEPT_REQ, listDepartment),
+    yield takeLatest(AuthActionTypes.CREATE_CONTACT_REQ, createContact),
+    yield takeLatest(AuthActionTypes.LIST_CONTACT_REQ, listContact),
+    yield takeLatest(AuthActionTypes.GETONE_CONTACT_REQ, getOneContact),
+    yield takeLatest(AuthActionTypes.EDIT_CONTACT_REQ, editContact),
+    yield takeLatest(AuthActionTypes.DELETE_CONTACT_REQ, deleteContact),
+    yield takeLatest(AuthActionTypes.CREATE_ADMIN_REQ, createAdmin),
+    yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }
 /*************************************************/
