@@ -5,8 +5,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { SketchPicker } from 'react-color';
 import { getImageUrl } from '../../configs/utils';
 
-import UploadImg from 'assets/images/uploadImg.svg';
-
 //component
 import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
@@ -99,8 +97,8 @@ const AddCompany = props => {
         <TranslationMessage id="heading.company" />
       </S.Heading>
       <S.FormContainer>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
-          {({ handleSubmit, handleChange, values, errors }) => (
+        <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
+          {({ handleSubmit, handleChange, errors, values }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
                 <input
@@ -108,19 +106,19 @@ const AddCompany = props => {
                   type="text"
                   name="name"
                   value={values.name}
-                  error={errors.name}
                   onChange={handleChange}
+                  error={errors.name}
                   placeholder={intl.formatMessage({ id: 'ph.company' })}
                 />
                 <S.ErrorMessage>{errors.name}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
                   type="text"
                   name="companyCode"
-                  value={values.companyCode}
                   error={errors.companyCode}
+                  value={values.companyCode}
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.code' })}
                 />
@@ -129,7 +127,6 @@ const AddCompany = props => {
               <S.Head>Company Logo</S.Head>
               <S.UploadContent onClick={() => imageUploader.current.click()}>
                 <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : uploadImg} />
-
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
               <S.EditInputContainer>
