@@ -512,6 +512,35 @@ export function* editAdmin({ payload }) {
 
 /*************************************************/
 
+export function* deleteAdmin({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.deleteAdmin, payload.data);
+    if (response && response.success) {
+      payload.functionStateUpdate();
+    }
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.deleteAdminSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.deleteAdminFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* uploadVideo({ payload }) {
   console.log(payload, 'payloadCreate');
 
@@ -570,6 +599,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.LIST_ADMIN_REQ, listAdmin),
     yield takeLatest(AuthActionTypes.GETONE_ADMIN_REQ, getOneAdmin),
     yield takeLatest(AuthActionTypes.EDIT_ADMIN_REQ, editAdmin),
+    yield takeLatest(AuthActionTypes.DELETE_ADMIN_REQ, deleteAdmin),
     yield takeLatest(AuthActionTypes.CREATE_UPVIDEO_REQ, uploadVideo),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);

@@ -335,6 +335,22 @@ export const editAdminFailure = error => ({
   payload: error,
 });
 
+// DELETE ADMIN
+export const deleteAdminRequest = payload => ({
+  type: AuthActionTypes.DELETE_ADMIN_REQ,
+  payload: payload,
+});
+
+export const deleteAdminSuccess = user => ({
+  type: AuthActionTypes.DELETE_ADMIN_SUC,
+  payload: user,
+});
+
+export const deleteAdminFailure = error => ({
+  type: AuthActionTypes.DELETE_ADMIN_FAIL,
+  payload: error,
+});
+
 // upload video
 export const createUploadVideoRequest = payload => ({
   type: AuthActionTypes.CREATE_UPVIDEO_REQ,

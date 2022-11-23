@@ -34,6 +34,7 @@ const ApiCollections = {
   createAdmin: params => client.imgPost(`super-admin/admin/save`, params),
   listAdmin: params => client.get(`super-admin/admin/list?page=1&limit=10`, params),
   getOneAdmin: params => client.get(`super-admin/admin/${params.id}`, params),
+  deleteAdmin: params => client.delete(`super-admin/admin/remove/${params.id}`),
   uploadVideo: params => client.imgPost(`super-admin/video/upload`, params),
 };
 

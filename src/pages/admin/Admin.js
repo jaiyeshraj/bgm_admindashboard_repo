@@ -4,6 +4,7 @@ import * as S from './admin.styles';
 import { useHistory } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import Pagination from '@material-ui/lab/Pagination';
+import CustomModal from 'components/modal/Modal';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -23,13 +24,40 @@ const Admin = () => {
     setPage(value);
   };
 
+  const [show, setShow] = useState(false);
+
   const getAdminList = useSelector(state => state.auth.getAdminList);
   console.log(getAdminList, 'getAdminList');
+
+  const handleCancel = () => setShow(false);
+  const [adminId, setAdminId] = useState('');
+  console.log(adminId, 'adminId');
 
   const names = ['Frist Name', 'Last Name', 'company Id', 'Email Address', 'Actions'];
 
   const editAdmin = editData => {
     history.push({ pathname: ADD_ADMIN, state: editData });
+  };
+
+  const deleteItem = val => {
+    setAdminId(val);
+    setShow(true);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listAdminRequest());
+    };
+
+    dispatch(
+      AuthActions.deleteAdminRequest({
+        data: {
+          id: adminId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
   };
 
   useEffect(() => {
@@ -38,6 +66,13 @@ const Admin = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'admin' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleOk={handleDelete}
+        handleCancel={handleCancel}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
       <S.buttonContainer>
         <input
           type="text"
@@ -68,7 +103,13 @@ const Admin = () => {
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editAdmin(x)} />
-                  <AiOutlineDelete size={18} color={'#ff1931'} />
+                  <AiOutlineDelete
+                    size={18}
+                    color={'#ff1931'}
+                    onClick={() => {
+                      deleteItem(x._id);
+                    }}
+                  />
                 </S.actionDiv>
               </S.td>
             </S.tr>

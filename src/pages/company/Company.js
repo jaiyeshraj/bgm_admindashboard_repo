@@ -18,11 +18,11 @@ const Company = () => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
+  const [page, setPage] = useState(1);
 
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
   console.log('getCompanyList', getCompanyList);
   const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
-  const [page, setPage] = useState(1);
 
   const [show, setShow] = useState(false);
 
@@ -109,7 +109,7 @@ const Company = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

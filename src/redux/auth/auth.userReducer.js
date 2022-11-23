@@ -26,6 +26,7 @@ const INITIAL_STATE = {
   getAdminList: [],
   getOneAdmin: [],
   editAdmin: [],
+  deleteAdmin: [],
   uploadVideo: [],
 };
 
@@ -148,6 +149,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         editAdmin: action.payload,
+      };
+    case AuthActionTypes.DELETE_ADMIN_SUC:
+      return {
+        ...state,
+        deleteAdmin: action.payload,
       };
     case AuthActionTypes.CREATE_UPVIDEO_SUC:
       return {
