@@ -49,11 +49,6 @@ const AddDepartment = props => {
     formData.append('departmentCode', values.departmentCode);
     console.log(values.name, values.companyId, 'values.departmentCode');
     console.log('error', 'errsss');
-    // dispatch(
-    //   AuthActions.createDepartmentRequest({
-    //     formData,
-    //   })
-    // );
     if (editData) {
       console.log('Edit step 2');
       dispatch(

@@ -9,7 +9,6 @@ import Pagination from '@material-ui/lab/Pagination';
 //component
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
-
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
 //ROUTES

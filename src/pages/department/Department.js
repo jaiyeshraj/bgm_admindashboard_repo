@@ -4,6 +4,7 @@ import * as S from './depatment.styles';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
+import CustomModal from 'components/modal/Modal';
 import Multiselect from 'multiselect-react-dropdown';
 import Pagination from '@material-ui/lab/Pagination';
 
@@ -21,12 +22,39 @@ const Department = () => {
   const history = useHistory();
   const dispatch = useDispatch();
 
+  const [show, setShow] = useState(false);
+
+  const handleCancel = () => setShow(false);
+  const [departmentId, setDepartmentId] = useState('');
+  console.log(departmentId, 'departmentId');
+
+  const deleteItem = val => {
+    setDepartmentId(val);
+    setShow(true);
+  };
+
   const getDeptList = useSelector(state => state.auth.getDeptList);
   console.log(getDeptList, 'getDeptList');
   const [page, setPage] = useState(1);
 
   const changePage = (_selected, value) => {
     setPage(value);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listDepartmentRequest());
+    };
+
+    dispatch(
+      AuthActions.deleteDepartmentRequest({
+        data: {
+          id: departmentId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
   };
 
   const dropdowns = ['HCL ', 'samsung'];
@@ -43,6 +71,13 @@ const Department = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleOk={handleDelete}
+        handleCancel={handleCancel}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
       <S.buttonContainer>
         <input
           type="text"
@@ -81,9 +116,9 @@ const Department = () => {
                 <AiOutlineDelete
                   size={18}
                   color={'#ff1931'}
-                  // onClick={() => {
-                  //   deleteItem(x._id);
-                  // }}
+                  onClick={() => {
+                    deleteItem(x._id);
+                  }}
                 />
               </S.actionDiv>
             </S.td>

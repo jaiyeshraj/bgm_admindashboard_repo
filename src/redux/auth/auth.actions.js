@@ -95,6 +95,22 @@ export const editDepartmentFailure = error => ({
   payload: error,
 });
 
+// DELETE Department
+export const deleteDepartmentRequest = payload => ({
+  type: AuthActionTypes.DELETE_DEPT_REQ,
+  payload: payload,
+});
+
+export const deleteDepartmentSuccess = user => ({
+  type: AuthActionTypes.DELETE_DEPT_SUC,
+  payload: user,
+});
+
+export const deleteDepartmentFailure = error => ({
+  type: AuthActionTypes.DELETE_DEPT_FAIL,
+  payload: error,
+});
+
 // create Company
 export const createCompanyRequest = payload => ({
   type: AuthActionTypes.CREATE_COMPANY_REQ,
