@@ -9,9 +9,15 @@ const INITIAL_STATE = {
   toggle: false,
   departmentList: [],
   getDeptList: [],
+  getOneDepartment: [],
+  editDepartment: [],
+  deleteDepartment: [],
   companyList: [],
   contactList: [],
-  getcompanyList: [],
+  getCompanyList: [],
+  editCompany: [],
+  deleteCompany: [],
+  getOneCompany: [],
   getContactList: [],
   getOneContact: [],
   editContact: [],
@@ -54,6 +60,21 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         getDeptList: action.payload,
       };
+    case AuthActionTypes.GETONE_DEPT_SUC:
+      return {
+        ...state,
+        getOneDepartment: action.payload,
+      };
+    case AuthActionTypes.EDIT_DEPT_SUC:
+      return {
+        ...state,
+        editDepartment: action.payload,
+      };
+    case AuthActionTypes.DELETE_DEPT_SUC:
+      return {
+        ...state,
+        deleteDepartment: action.payload,
+      };
     case AuthActionTypes.CREATE_COMPANY_SUC:
       return {
         ...state,
@@ -62,7 +83,22 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
     case AuthActionTypes.LIST_COMPANY_SUC:
       return {
         ...state,
-        getcompanyList: action.payload,
+        getCompanyList: action.payload,
+      };
+    case AuthActionTypes.GETONE_COMPANY_SUC:
+      return {
+        ...state,
+        getOneCompany: action.payload,
+      };
+    case AuthActionTypes.EDIT_COMPANY_SUC:
+      return {
+        ...state,
+        editCompany: action.payload,
+      };
+    case AuthActionTypes.DELETE_COMPANY_SUC:
+      return {
+        ...state,
+        deleteCompany: action.payload,
       };
     case AuthActionTypes.CREATE_CONTACT_SUC:
       return {

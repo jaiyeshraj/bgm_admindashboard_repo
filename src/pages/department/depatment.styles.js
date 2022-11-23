@@ -73,3 +73,6 @@ export const dropInputContainer = styled.div`
   position: absolute;
   top: 43%;
 `;
+export const Pagination = styled.div`
+  margin-top: 20px;
+`;

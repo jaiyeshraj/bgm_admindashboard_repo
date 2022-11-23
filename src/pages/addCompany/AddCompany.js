@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addCompany.styles';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { SketchPicker } from 'react-color';
-
-import UploadImg from 'assets/images/uploadImg.svg';
+import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -13,11 +12,22 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddCompany = () => {
+const AddCompany = props => {
   const intl = useIntl();
-
   const dispatch = useDispatch();
-  const [background, setBackground] = useState('');
+
+  const getOneCompany = useSelector(state => state.auth.getOneCompany);
+  console.log('getOneCompany', getOneCompany);
+
+  console.log(props?.location, 'propss');
+  const editData = props?.location?.state;
+  console.log('editData :', editData);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneCompanyRequest());
+  }, []);
+
+  const [background, setBackground] = useState(editData ? editData?.colorCode : '');
   console.log(background, 'hexxxx');
 
   const uploadedImage = React.useRef(null);
@@ -37,8 +47,8 @@ const AddCompany = () => {
       const reader = new FileReader();
       const { current } = uploadedImage;
       current.file = file;
-      reader.onload = () => {
-        current.src = e.target.result;
+      reader.onload = event => {
+        current.src = event.target.result;
       };
       reader.readAsDataURL(file);
       setUploadImg(file);
@@ -46,22 +56,37 @@ const AddCompany = () => {
   };
 
   const initialValues = {
-    companyName: '',
-    code: '',
+    name: editData ? editData?.name : '',
+    companyCode: editData ? editData?.companyCode : '',
   };
   const validationSchema = Yup.object({
-    companyName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    code: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    companyCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
     console.log(values, uploadImg, background, 'value1111');
     const formData = new FormData();
-    formData.append('name', values.companyName);
-    formData.append('companyCode', values.code);
+    formData.append('name', values.name);
+    formData.append('companyCode', values.companyCode);
     formData.append('logo', uploadImg);
     formData.append('colorCode', background);
-    dispatch(AuthActions.createCompanyRequest({ formData }));
+    console.log(editData, 'Edit step 1');
+    if (editData) {
+      console.log('Edit step 2');
+      dispatch(
+        AuthActions.editCompanyRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createCompanyRequest({
+          formData,
+        })
+      );
+    }
 
     resetForm();
   };
@@ -72,37 +97,36 @@ const AddCompany = () => {
         <TranslationMessage id="heading.company" />
       </S.Heading>
       <S.FormContainer>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
-          {({ handleSubmit, handleChange, values, errors }) => (
+        <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
+          {({ handleSubmit, handleChange, errors, values }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"
-                  name="companyName"
-                  value={values.companyName}
-                  error={errors.companyName}
+                  name="name"
+                  value={values.name}
                   onChange={handleChange}
+                  error={errors.name}
                   placeholder={intl.formatMessage({ id: 'ph.company' })}
                 />
-                <S.ErrorMessage>{errors.companyName}</S.ErrorMessage>
+                <S.ErrorMessage>{errors.name}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
                   type="text"
-                  name="code"
-                  value={values.code}
-                  error={errors.code}
+                  name="companyCode"
+                  error={errors.companyCode}
+                  value={values.companyCode}
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.code' })}
                 />
-                <S.ErrorMessage>{errors.code}</S.ErrorMessage>
+                <S.ErrorMessage>{errors.companyCode}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.Head>Company Logo</S.Head>
               <S.UploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadedImage} alt="image" src={UploadImg} />
-
+                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : uploadImg} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
               <S.EditInputContainer>

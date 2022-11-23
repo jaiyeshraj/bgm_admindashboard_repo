@@ -19,6 +19,7 @@ const AddVideos = () => {
 
   const uploadedVideo = React.useRef(null);
   const videoUploader = React.useRef(null);
+  const [uploadVideo, setUploadVideo] = useState([]);
 
   const handleVideoUpload = e => {
     const [file] = e.target.files;
@@ -48,7 +49,13 @@ const AddVideos = () => {
     date: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
-  const onFormSubmit = () => {};
+  const onFormSubmit = () => {
+    console.log(values, uploadVideo, 'value1111');
+    const formData = new FormData();
+    formData.append('title', values.title);
+    formData.append('date', values.date);
+    formData.append('video', uploadVideo);
+  };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_Video' })}>
@@ -85,7 +92,7 @@ const AddVideos = () => {
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Select Date</S.Head>
-                <DatePicker selected={startDate} onChange={() => setStartDate(date)} />
+                <DatePicker selected={startDate} onChange={date => setStartDate(date)} />
               </S.EditInputContainer>
               <S.Head>Upload Video</S.Head>
               <S.UploadContent onClick={() => videoUploader.current.click()}>

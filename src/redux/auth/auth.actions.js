@@ -63,6 +63,54 @@ export const listDepartmentFailure = error => ({
   payload: error,
 });
 
+// getone Department
+export const getOneDepartmentRequest = payload => ({
+  type: AuthActionTypes.GETONE_DEPT_REQ,
+  payload: payload,
+});
+
+export const getOneDepartmentSuccess = user => ({
+  type: AuthActionTypes.GETONE_DEPT_SUC,
+  payload: user,
+});
+
+export const getOneDepartmentFailure = error => ({
+  type: AuthActionTypes.GTONE_DEPT_FAIL,
+  payload: error,
+});
+
+// edit Department
+export const editDepartmentRequest = payload => ({
+  type: AuthActionTypes.EDIT_DEPT_REQ,
+  payload: payload,
+});
+
+export const editDepartmentSuccess = user => ({
+  type: AuthActionTypes.EDIT_DEPT_SUC,
+  payload: user,
+});
+
+export const editDepartmentFailure = error => ({
+  type: AuthActionTypes.EDIT_DEPT_FAIL,
+  payload: error,
+});
+
+// DELETE Department
+export const deleteDepartmentRequest = payload => ({
+  type: AuthActionTypes.DELETE_DEPT_REQ,
+  payload: payload,
+});
+
+export const deleteDepartmentSuccess = user => ({
+  type: AuthActionTypes.DELETE_DEPT_SUC,
+  payload: user,
+});
+
+export const deleteDepartmentFailure = error => ({
+  type: AuthActionTypes.DELETE_DEPT_FAIL,
+  payload: error,
+});
+
 // create Company
 export const createCompanyRequest = payload => ({
   type: AuthActionTypes.CREATE_COMPANY_REQ,
@@ -92,6 +140,54 @@ export const listCompanySuccess = user => ({
 
 export const listCompanyFailure = error => ({
   type: AuthActionTypes.LIST_COMPANY_FAIL,
+  payload: error,
+});
+
+// getone Company
+export const getOneCompanyRequest = payload => ({
+  type: AuthActionTypes.GETONE_COMPANY_REQ,
+  payload: payload,
+});
+
+export const getOneCompanySuccess = user => ({
+  type: AuthActionTypes.GETONE_COMPANY_SUC,
+  payload: user,
+});
+
+export const getOneCompanyFailure = error => ({
+  type: AuthActionTypes.GTONE_COMPANY_FAIL,
+  payload: error,
+});
+
+// edit Company
+export const editCompanyRequest = payload => ({
+  type: AuthActionTypes.EDIT_COMPANY_REQ,
+  payload: payload,
+});
+
+export const editCompanySuccess = user => ({
+  type: AuthActionTypes.EDIT_COMPANY_SUC,
+  payload: user,
+});
+
+export const editCompanyFailure = error => ({
+  type: AuthActionTypes.EDIT_COMPANY_FAIL,
+  payload: error,
+});
+
+// DELETE Company
+export const deleteCompanyRequest = payload => ({
+  type: AuthActionTypes.DELETE_COMPANY_REQ,
+  payload: payload,
+});
+
+export const deleteCompanySuccess = user => ({
+  type: AuthActionTypes.DELETE_COMPANY_SUC,
+  payload: user,
+});
+
+export const deleteCompanyFailure = error => ({
+  type: AuthActionTypes.DELETE_COMPANY_FAIL,
   payload: error,
 });
 

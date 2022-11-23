@@ -1,13 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './company.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
+import CustomModal from 'components/modal/Modal';
+import Pagination from '@material-ui/lab/Pagination';
 
 //component
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
-
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
 //ROUTES
@@ -17,8 +18,46 @@ const Company = () => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
+
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
+  console.log('getCompanyList', getCompanyList);
   const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
+  const [page, setPage] = useState(1);
+
+  const [show, setShow] = useState(false);
+
+  const handleCancel = () => setShow(false);
+  const [companyId, setCompanyId] = useState('');
+  console.log(companyId, 'companytId');
+
+  const changePage = (_selected, value) => {
+    setPage(value);
+  };
+
+  const deleteItem = val => {
+    setCompanyId(val);
+    setShow(true);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listCompanyRequest());
+    };
+
+    dispatch(
+      AuthActions.deleteCompanyRequest({
+        data: {
+          id: companyId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
+  };
+
+  const editCompany = editData => {
+    history.push({ pathname: ADD_COMPANY, state: editData });
+  };
 
   useEffect(() => {
     dispatch(AuthActions.listCompanyRequest());
@@ -26,6 +65,13 @@ const Company = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'company' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleOk={handleDelete}
+        handleCancel={handleCancel}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_COMPANY)}>Add Company Details</S.button>
       </S.buttonContainer>
@@ -48,14 +94,23 @@ const Company = () => {
 
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
-                  <AiOutlineDelete size={18} color={'#ff1931'} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editCompany(x)} />
+                  <AiOutlineDelete
+                    size={18}
+                    color={'#ff1931'}
+                    onClick={() => {
+                      deleteItem(x._id);
+                    }}
+                  />
                 </S.actionDiv>
               </S.td>
             </S.tr>
           ))}
         </tbody>
       </S.table>
+      <S.Pagination>
+        <Pagination onChange={changePage} page={page} variant="outlined" shape="rounded" />
+      </S.Pagination>
     </Layout>
   );
 };

@@ -4,38 +4,80 @@ import * as S from './depatment.styles';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
+import CustomModal from 'components/modal/Modal';
 import Multiselect from 'multiselect-react-dropdown';
+import Pagination from '@material-ui/lab/Pagination';
 
 //component
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
 //ROUTES
 import { ADD_DEPARTMENT } from '../../routes/routes';
 
-const Department = props => {
+const Department = () => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
+
+  const [show, setShow] = useState(false);
+
+  const handleCancel = () => setShow(false);
+  const [departmentId, setDepartmentId] = useState('');
+  console.log(departmentId, 'departmentId');
+
+  const deleteItem = val => {
+    setDepartmentId(val);
+    setShow(true);
+  };
+
   const getDeptList = useSelector(state => state.auth.getDeptList);
   console.log(getDeptList, 'getDeptList');
+  const [page, setPage] = useState(1);
 
-  console.log(props?.location, 'propss');
-  const editData = props?.location?.state;
-  console.log('editData :', editData);
+  const changePage = (_selected, value) => {
+    setPage(value);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listDepartmentRequest());
+    };
+
+    dispatch(
+      AuthActions.deleteDepartmentRequest({
+        data: {
+          id: departmentId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
+  };
 
   const dropdowns = ['HCL ', 'samsung'];
-  const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   useEffect(() => {
     dispatch(AuthActions.listDepartmentRequest());
   }, []);
 
+  const editDepartment = editData => {
+    history.push({ pathname: ADD_DEPARTMENT, state: editData });
+  };
+
   const names = ['Department Name', 'Company Id', 'Department Code', 'Actions'];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleOk={handleDelete}
+        handleCancel={handleCancel}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
       <S.buttonContainer>
         <input
           type="text"
@@ -49,7 +91,7 @@ const Department = props => {
           <S.Title>
             <TranslationMessage id="drop_companyId" />
           </S.Title>
-          <Multiselect singleSelect isObject={false} options={dropdowns} onSelect={setSelectCategory} selectedValues={[selectCategory]} />
+          <Multiselect singleSelect isObject={false} options={dropdowns} />
         </Grid>
         <S.button onClick={() => history.push(ADD_DEPARTMENT)}>Add Department</S.button>
       </S.buttonContainer>
@@ -62,9 +104,31 @@ const Department = props => {
             ))}
           </S.tr>
         </thead>
+        {getDeptList?.map(x => (
+          <S.tr>
+            <S.td>{x.name}</S.td>
+            <S.td>{x.companyId}</S.td>
+            <S.td>{x.departmentCode}</S.td>
 
+            <S.td>
+              <S.actionDiv>
+                <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editDepartment(x)} />
+                <AiOutlineDelete
+                  size={18}
+                  color={'#ff1931'}
+                  onClick={() => {
+                    deleteItem(x._id);
+                  }}
+                />
+              </S.actionDiv>
+            </S.td>
+          </S.tr>
+        ))}
         <tbody className="table-body"></tbody>
       </S.table>
+      <S.Pagination>
+        <Pagination count={3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+      </S.Pagination>
     </Layout>
   );
 };
