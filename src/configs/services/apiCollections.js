@@ -32,6 +32,9 @@ const ApiCollections = {
   editContact: params => client.imgPut(`super-admin/contact-support/modify/${params.id}`, params.data),
   deleteContact: params => client.delete(`super-admin/contact-support/remove/${params.id}`),
   createAdmin: params => client.imgPost(`super-admin/admin/save`, params),
+  listAdmin: params => client.get(`super-admin/admin/list?page=1&limit=10`, params),
+  getOneAdmin: params => client.get(`super-admin/admin/${params.id}`, params),
+  uploadVideo: params => client.imgPost(`super-admin/video/upload`, params),
 };
 
 export { FILE_BASE_URL };

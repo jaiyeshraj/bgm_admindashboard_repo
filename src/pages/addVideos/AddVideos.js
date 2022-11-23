@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addVideos.styles';
+import { useDispatch } from 'react-redux';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -11,9 +12,11 @@ import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 const AddVideos = () => {
   const intl = useIntl();
+  const dispatch = useDispatch();
 
   const [startDate, setStartDate] = useState(new Date());
 
@@ -23,6 +26,8 @@ const AddVideos = () => {
 
   const handleVideoUpload = e => {
     const [file] = e.target.files;
+
+    console.log('addvideo', file);
 
     if (file) {
       const reader = new FileReader();
@@ -34,15 +39,15 @@ const AddVideos = () => {
       reader.readAsDataURL(file);
       setUploadVideo(file);
     }
+    dispatch(AuthActions.createUploadVideoRequest(file));
   };
 
-  const onDocSubmit = () => {
-    document.getElementById('documentSubmit').click();
-  };
+  // const onDocSubmit = () => {
+  //   document.getElementById('documentSubmit').click();
+  // };
 
   const initialValues = {
     title: '',
-    date: '',
   };
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -74,19 +79,7 @@ const AddVideos = () => {
                   value={values.title}
                   error={errors.title}
                   onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.company' })}
-                />
-                <S.ErrorMessage>{errors.companyName}</S.ErrorMessage>
-              </S.EditInputContainer>
-              <S.EditInputContainer>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                  type="text"
-                  name="date"
-                  value={values.date}
-                  error={errors.date}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.code' })}
+                  placeholder={intl.formatMessage({ id: 'ph.video' })}
                 />
                 <S.ErrorMessage>{errors.code}</S.ErrorMessage>
               </S.EditInputContainer>
@@ -99,7 +92,7 @@ const AddVideos = () => {
                 <S.UploadContentVideo ref={uploadedVideo} alt="video" src={UploadVideo} />
                 <input hidden type="file" name="video" accept="video/*" onChange={handleVideoUpload} ref={videoUploader} />
               </S.UploadContent>
-              <S.Button type="submit" onClick={onDocSubmit}>
+              <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>
             </S.Form>

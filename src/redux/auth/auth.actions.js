@@ -287,6 +287,70 @@ export const createAdminFailure = error => ({
   payload: error,
 });
 
+// list Admin
+export const listAdminRequest = payload => ({
+  type: AuthActionTypes.LIST_ADMIN_REQ,
+  payload: payload,
+});
+
+export const listAdminSuccess = user => ({
+  type: AuthActionTypes.LIST_ADMIN_SUC,
+  payload: user,
+});
+
+export const listAdminFailure = error => ({
+  type: AuthActionTypes.LIST_ADMIN_FAIL,
+  payload: error,
+});
+
+// getone Admin
+export const getOneAdminRequest = payload => ({
+  type: AuthActionTypes.GETONE_ADMIN_REQ,
+  payload: payload,
+});
+
+export const getOneAdminSuccess = user => ({
+  type: AuthActionTypes.GETONE_ADMIN_SUC,
+  payload: user,
+});
+
+export const getOneAdminFailure = error => ({
+  type: AuthActionTypes.GTONE_ADMIN_FAIL,
+  payload: error,
+});
+
+// edit Admin
+export const editAdminRequest = payload => ({
+  type: AuthActionTypes.EDIT_ADMIN_REQ,
+  payload: payload,
+});
+
+export const editAdminSuccess = user => ({
+  type: AuthActionTypes.EDIT_ADMIN_SUC,
+  payload: user,
+});
+
+export const editAdminFailure = error => ({
+  type: AuthActionTypes.EDIT_ADMIN_FAIL,
+  payload: error,
+});
+
+// upload video
+export const createUploadVideoRequest = payload => ({
+  type: AuthActionTypes.CREATE_UPVIDEO_REQ,
+  payload: payload,
+});
+
+export const createUploadVideoSuccess = user => ({
+  type: AuthActionTypes.CREATE_UPVIDEO_SUC,
+  payload: user,
+});
+
+export const createUploadVideoFailure = error => ({
+  type: AuthActionTypes.CREATE_UPVIDEO_FAIL,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQ,

@@ -23,6 +23,10 @@ const INITIAL_STATE = {
   editContact: [],
   deleteContact: [],
   adminList: [],
+  getAdminList: [],
+  getOneAdmin: [],
+  editAdmin: [],
+  uploadVideo: [],
 };
 
 /*************************************************/
@@ -129,6 +133,26 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         adminList: action.payload,
+      };
+    case AuthActionTypes.LIST_ADMIN_SUC:
+      return {
+        ...state,
+        getAdminList: action.payload,
+      };
+    case AuthActionTypes.GETONE_ADMIN_SUC:
+      return {
+        ...state,
+        getOneAdmin: action.payload,
+      };
+    case AuthActionTypes.EDIT_ADMIN_SUC:
+      return {
+        ...state,
+        editAdmin: action.payload,
+      };
+    case AuthActionTypes.CREATE_UPVIDEO_SUC:
+      return {
+        ...state,
+        uploadVideo: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

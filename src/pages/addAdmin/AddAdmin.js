@@ -16,8 +16,8 @@ const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  const getOneContact = useSelector(state => state.auth.getOneContact);
-  console.log('getOneContact:', getOneContact);
+  const getOneAdmin = useSelector(state => state.auth.getOneAdmin);
+  console.log('getOneAdmin', getOneAdmin);
 
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
@@ -27,7 +27,7 @@ const AddAdmin = props => {
   const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   useEffect(() => {
-    dispatch(AuthActions.getOneContactRequest());
+    dispatch(AuthActions.getOneAdminRequest());
   }, []);
 
   const initialValues = {
@@ -57,8 +57,9 @@ const AddAdmin = props => {
     console.log('error', 'errsss');
     if (editData) {
       dispatch(
-        AuthActions.editContactRequest({
-          formData,
+        AuthActions.editAdminRequest({
+          id: editData?._id,
+          data: formData,
         })
       );
     } else {

@@ -444,6 +444,93 @@ export function* createAdmin({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* listAdmin({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listAdmin, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.listAdminSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listAdminFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* getOneAdmin({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneAdmin, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneAdminSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneAdminFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editAdmin({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editAdmin, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editAdminSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editAdminFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* uploadVideo({ payload }) {
+  console.log(payload, 'payloadCreate');
+
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.uploadVideo, payload);
+    yield put(AuthActions.createUploadVideoSuccess(response));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createUploadVideoFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -480,6 +567,10 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.EDIT_CONTACT_REQ, editContact),
     yield takeLatest(AuthActionTypes.DELETE_CONTACT_REQ, deleteContact),
     yield takeLatest(AuthActionTypes.CREATE_ADMIN_REQ, createAdmin),
+    yield takeLatest(AuthActionTypes.LIST_ADMIN_REQ, listAdmin),
+    yield takeLatest(AuthActionTypes.GETONE_ADMIN_REQ, getOneAdmin),
+    yield takeLatest(AuthActionTypes.EDIT_ADMIN_REQ, editAdmin),
+    yield takeLatest(AuthActionTypes.CREATE_UPVIDEO_REQ, uploadVideo),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }
