@@ -40,18 +40,7 @@ export const FormInput = styled.div`
   top: 5px;
 }
 `;
-// export const Title = styled.h2`
-//   font-size: 16px;
-//   font-weight: 500;
-//   margin-bottom: 8px;
-//   &.introTitle {
-//     margin-bottom: -15px;
-//   }
 
-//   &.padding {
-//     padding-top: 10px;
-//   }
-// `;
 export const AddRitual = styled.div`
   background: #004b30;
   color: #fff;
@@ -91,27 +80,6 @@ export const Title = styled.h2`
   }
 `;
 
-// export const Button = styled.button`
-//   border: 0;
-//   color: #000;
-//   font-weight: bold;
-//   font-size: 16px;
-//   margin-top: 30px;
-//   width: 185px;
-//   cursor: pointer;
-//   border-radius: 10px;
-//   padding: 16px;
-//   background: #f2ead2;
-//   transition: : all 0.3s ease 0s;
-//   box-shadow:  0px 8px 15px rgba(0, 0, 0, 0.1);
-//   &:hover {
-//     color: #000;
-//     background: #fff361;
-//     transform: translateY(-7px);
-//     box-shadow: 0px 15px 20px rgb(197 229 46 / 29%);
-//   }
-// `;
-
 export const UploadRitual = styled.div`
   height: 7rem;
   display: flex;
@@ -139,16 +107,6 @@ export const Select = styled.select`
   outline: none;
   margin: 0 auto;
 `;
-
-// export const InputField = styled.div`
-//   display: flex;
-//   margin-left: 12px;
-//   justify-content: center;
-//   flex-direction: column-reverse;
-//   &.InputField {
-//     flex-direction: row;
-//   }
-// `;
 
 export const Title1 = styled.h2`
   font-weight: 500;

@@ -64,7 +64,6 @@ const AddVideos = props => {
     const formData = new FormData();
     formData.append('title', values.title);
     formData.append('date', values.startDate);
-    // formData.append('video', uploadVideo);
     formData.append('video', 'lkhdglpkdjsgkldfgkslzk');
     if (editData) {
       console.log('Edit step 2');

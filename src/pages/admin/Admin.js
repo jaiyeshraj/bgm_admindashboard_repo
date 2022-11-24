@@ -69,17 +69,17 @@ const Admin = () => {
       <CustomModal
         confirmBtn
         show={show}
-        handleOk={handleDelete}
         handleCancel={handleCancel}
+        handleOk={handleDelete}
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
       <S.buttonContainer>
         <input
           type="text"
           value=""
-          name="keyword"
           placeholder="Search"
-          style={{ marginTop: '14px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          name="keyword"
+          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
           onChange={() => {}}
         />
         <S.button onClick={() => history.push(ADD_ADMIN)}>Create Admin</S.button>
@@ -102,7 +102,7 @@ const Admin = () => {
               <S.td>{x.email}</S.td>
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editAdmin(x)} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} color={'#2196f3'} size={18} onClick={() => editAdmin(x)} />
                   <AiOutlineDelete
                     size={18}
                     color={'#ff1931'}

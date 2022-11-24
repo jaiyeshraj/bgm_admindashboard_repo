@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addArticle.styles';
 import DatePicker from 'react-datepicker';
@@ -45,7 +45,7 @@ const AddArticle = () => {
     companyCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
-  const onFormSubmit = (values, { resetForm }) => {};
+  const onFormSubmit = () => {};
 
   return (
     <Layout heading={intl.formatMessage({ id: 'add_article' })}>
@@ -54,16 +54,16 @@ const AddArticle = () => {
       </S.Heading>
       <S.FormContainer>
         <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
-          {({ handleSubmit, handleChange, errors, values }) => (
+          {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', padding: '12px 12px', width: '70%', border: '1px solid grey' }}
                   type="text"
                   name="name"
                   value={values.name}
-                  onChange={handleChange}
                   error={errors.name}
+                  onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.company' })}
                 />
                 <S.ErrorMessage>{errors.name}</S.ErrorMessage>
@@ -73,20 +73,20 @@ const AddArticle = () => {
                   style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
                   type="text"
                   name="companyCode"
-                  error={errors.companyCode}
                   value={values.companyCode}
+                  error={errors.companyCode}
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.code' })}
                 />
                 <S.ErrorMessage>{errors.companyCode}</S.ErrorMessage>
               </S.EditInputContainer>
-              <S.Head>Company Logo</S.Head>
-              <S.UploadContent onClick={() => imageUploader.current.click()}>
+              <S.head>Company Logo</S.head>
+              <S.uploadContent onClick={() => imageUploader.current.click()}>
                 <S.UploadContentImg ref={uploadedImage} alt="image" src={uploadImg} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
-              </S.UploadContent>
+              </S.uploadContent>
               <S.EditInputContainer>
-                <S.Head style={{ color: '#000' }}>Select Date</S.Head>
+                <S.head style={{ color: '#000' }}>Select Date</S.head>
                 <DatePicker selected={startDate} onChange={date => setStartDate(date)} />
               </S.EditInputContainer>
               <S.Button type="submit">

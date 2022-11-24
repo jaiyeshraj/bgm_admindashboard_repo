@@ -23,7 +23,6 @@ const ApiCollections = {
   deleteDepartment: params => client.delete(`super-admin/department/remove/${params.id}`),
   listAllCompany: params => client.get(`super-admin/department/company-list`, params),
   createCompany: params => client.imgPost(`super-admin/company/save`, params),
-  // listCompany: params => client.get(`super-admin/company/list?page=1&limit=10`, params),
   listCompany: params => client.get(`super-admin/company/list?page=${params.skip}&limit=${params.limit}`, params),
   getOneCompany: params => client.get(`super-admin/company/${params.id}`, params),
   editCompany: params => client.imgPut(`super-admin/company/modify/${params.id}`, params.data),
@@ -42,7 +41,7 @@ const ApiCollections = {
   createVideo: params => client.imgPost(`super-admin/video/save`, params),
   listVideo: params => client.get(`super-admin/video/list?page=1&limit=3`, params),
   getOneVideo: params => client.get(`super-admin/video/${params.id}`, params),
-  editAdmin: params => client.imgPut(`super-admin/video/modify/${params.id}`, params.data),
+  editVideo: params => client.imgPut(`super-admin/video/modify/${params.id}`, params.data),
 };
 
 export { FILE_BASE_URL };

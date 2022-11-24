@@ -135,22 +135,6 @@ const AddAdmin = props => {
                 )}
                 {!editData && <S.ErrorMessage>{errors.password}</S.ErrorMessage>}
               </S.EditInputContainer>
-              {/* {!editData && (
-                <S.EditInputContainer>
-                  {!editData && (
-                    <input
-                      style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                      type="password"
-                      name="password"
-                      value={values.password}
-                      error={errors.password}
-                      onChange={handleChange}
-                      placeholder={intl.formatMessage({ id: 'ph.password' })}
-                    />
-                  )}
-                  <S.ErrorMessage>{errors.password}</S.ErrorMessage>
-                </S.EditInputContainer>
-              )} */}
 
               <S.DropContainer>
                 <Grid item xs={4}>

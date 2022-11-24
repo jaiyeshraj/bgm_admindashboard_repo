@@ -102,7 +102,7 @@ const Company = () => {
               <S.td>{x.colorCode}</S.td>
 
               <S.td>
-                <S.actionDiv>
+                <S.ActionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editCompany(x)} />
                   <AiOutlineDelete
                     size={18}
@@ -111,14 +111,14 @@ const Company = () => {
                       deleteItem(x._id);
                     }}
                   />
-                </S.actionDiv>
+                </S.ActionDiv>
               </S.td>
             </S.tr>
           ))}
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={3} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );
