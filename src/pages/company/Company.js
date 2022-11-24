@@ -19,15 +19,6 @@ const Company = () => {
   const history = useHistory();
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
-  const limit = 10;
-
-  const [getallcomp, setgetallcomp] = useState([]);
-
-  useEffect(() => {
-    if (getCompanyList) {
-      setgetallcomp(getCompanyList);
-    }
-  }, [getCompanyList]);
 
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
   console.log('getCompanyList', getCompanyList);
