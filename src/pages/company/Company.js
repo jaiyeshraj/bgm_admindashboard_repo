@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import CustomModal from 'components/modal/Modal';
 import Pagination from '@material-ui/lab/Pagination';
+import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -89,7 +90,8 @@ const Company = () => {
           {getCompanyList?.map(x => (
             <S.tr>
               <S.td>{x.name}</S.td>
-              <S.td>{x.logo}</S.td>
+              {/* <S.td>{x.logo}</S.td> */}
+              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.logo)} alt="companylogo-img" />
               <S.td>{x.companyCode}</S.td>
               <S.td>{x.colorCode}</S.td>
 

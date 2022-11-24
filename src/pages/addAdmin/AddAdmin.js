@@ -23,8 +23,11 @@ const AddAdmin = props => {
   const editData = props?.location?.state;
   console.log('editData :', editData);
 
-  const dropdowns = ['HCL ', 'samsung'];
-  const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
+  const [companyIds, setCompanyIds] = useState('');
+  console.log('companyIds', companyIds);
+
+  // const dropdowns = ['HCL ', 'samsung'];
+  // const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   useEffect(() => {
     dispatch(AuthActions.getOneAdminRequest());
@@ -36,6 +39,14 @@ const AddAdmin = props => {
     email: editData ? editData?.email : '',
     password: editData ? editData?.password : '',
   };
+
+  const allCompanyList = useSelector(state => state.auth.allCompanyList);
+  console.log(allCompanyList, 'allCompanyList');
+
+  useEffect(() => {
+    dispatch(AuthActions.listAllCompanyRequest());
+  }, []);
+
   const validationSchema = Yup.object({
     firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -54,7 +65,7 @@ const AddAdmin = props => {
       formData.append('password', values.password);
     }
 
-    formData.append('companyId', 'lkhdglpkdjsgkldfgkslzk');
+    formData.append('companyId', companyIds);
 
     console.log(values.firstName, values.firstName, 'values.email', 'values.password');
     console.log('error', 'errsss');
@@ -141,7 +152,20 @@ const AddAdmin = props => {
                   <S.Title>
                     <TranslationMessage id="drop_companyId" />
                   </S.Title>
-                  <Multiselect singleSelect isObject={false} onSelect={setSelectCategory} options={dropdowns} selectedValues={[selectCategory]} />
+                  <select
+                    name="companyId"
+                    onChange={e => {
+                      console.log(e.target.value);
+                      setCompanyIds(e.target.value);
+                    }}
+                    style={{ padding: '8px', borderRadius: '6px' }}
+                  >
+                    <option value="">Select company</option>
+                    {allCompanyList?.map(opt => (
+                      <option value={opt?._id}>{opt?.name}</option>
+                    ))}
+                  </select>
+                  {/* <Multiselect singleSelect isObject={false} onSelect={setSelectCategory} options={dropdowns} selectedValues={[selectCategory]} /> */}
                 </Grid>
               </S.DropContainer>
               <S.Button type="submit">
