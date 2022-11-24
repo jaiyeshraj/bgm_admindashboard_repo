@@ -111,6 +111,22 @@ export const deleteDepartmentFailure = error => ({
   payload: error,
 });
 
+// LIST ALL COMPANY
+export const listAllCompanyRequest = payload => ({
+  type: AuthActionTypes.LIST_AllCOMP_REQ,
+  payload: payload,
+});
+
+export const listAllCompanySuccess = user => ({
+  type: AuthActionTypes.LIST_AllCOMP_SUC,
+  payload: user,
+});
+
+export const listAllCompanyFailure = error => ({
+  type: AuthActionTypes.LIST_AllCOMP_FAIL,
+  payload: error,
+});
+
 // create Company
 export const createCompanyRequest = payload => ({
   type: AuthActionTypes.CREATE_COMPANY_REQ,
@@ -284,6 +300,150 @@ export const createAdminSuccess = user => ({
 
 export const createAdminFailure = error => ({
   type: AuthActionTypes.CREATE_ADMIN_FAIL,
+  payload: error,
+});
+
+// list Admin
+export const listAdminRequest = payload => ({
+  type: AuthActionTypes.LIST_ADMIN_REQ,
+  payload: payload,
+});
+
+export const listAdminSuccess = user => ({
+  type: AuthActionTypes.LIST_ADMIN_SUC,
+  payload: user,
+});
+
+export const listAdminFailure = error => ({
+  type: AuthActionTypes.LIST_ADMIN_FAIL,
+  payload: error,
+});
+
+// getone Admin
+export const getOneAdminRequest = payload => ({
+  type: AuthActionTypes.GETONE_ADMIN_REQ,
+  payload: payload,
+});
+
+export const getOneAdminSuccess = user => ({
+  type: AuthActionTypes.GETONE_ADMIN_SUC,
+  payload: user,
+});
+
+export const getOneAdminFailure = error => ({
+  type: AuthActionTypes.GTONE_ADMIN_FAIL,
+  payload: error,
+});
+
+// edit Admin
+export const editAdminRequest = payload => ({
+  type: AuthActionTypes.EDIT_ADMIN_REQ,
+  payload: payload,
+});
+
+export const editAdminSuccess = user => ({
+  type: AuthActionTypes.EDIT_ADMIN_SUC,
+  payload: user,
+});
+
+export const editAdminFailure = error => ({
+  type: AuthActionTypes.EDIT_ADMIN_FAIL,
+  payload: error,
+});
+
+// DELETE ADMIN
+export const deleteAdminRequest = payload => ({
+  type: AuthActionTypes.DELETE_ADMIN_REQ,
+  payload: payload,
+});
+
+export const deleteAdminSuccess = user => ({
+  type: AuthActionTypes.DELETE_ADMIN_SUC,
+  payload: user,
+});
+
+export const deleteAdminFailure = error => ({
+  type: AuthActionTypes.DELETE_ADMIN_FAIL,
+  payload: error,
+});
+
+// upload video
+export const createUploadVideoRequest = payload => ({
+  type: AuthActionTypes.CREATE_UPVIDEO_REQ,
+  payload: payload,
+});
+
+export const createUploadVideoSuccess = user => ({
+  type: AuthActionTypes.CREATE_UPVIDEO_SUC,
+  payload: user,
+});
+
+export const createUploadVideoFailure = error => ({
+  type: AuthActionTypes.CREATE_UPVIDEO_FAIL,
+  payload: error,
+});
+
+// create Video
+export const createVideoRequest = payload => ({
+  type: AuthActionTypes.CREATE_VIDEO_REQ,
+  payload: payload,
+});
+
+export const createVideoSuccess = user => ({
+  type: AuthActionTypes.CREATE_VIDEO_SUC,
+  payload: user,
+});
+
+export const createVideoFailure = error => ({
+  type: AuthActionTypes.CREATE_VIDEO_FAIL,
+  payload: error,
+});
+
+// list Video
+export const listVideoRequest = payload => ({
+  type: AuthActionTypes.LIST_VIDEO_REQ,
+  payload: payload,
+});
+
+export const listVideoSuccess = user => ({
+  type: AuthActionTypes.LIST_VIDEO_SUC,
+  payload: user,
+});
+
+export const listVideoFailure = error => ({
+  type: AuthActionTypes.LIST_VIDEO_FAIL,
+  payload: error,
+});
+
+// getone Video
+export const getOneVideoRequest = payload => ({
+  type: AuthActionTypes.GETONE_VIDEO_REQ,
+  payload: payload,
+});
+
+export const getOneVideoSuccess = user => ({
+  type: AuthActionTypes.GETONE_VIDEO_SUC,
+  payload: user,
+});
+
+export const getOneVideoFailure = error => ({
+  type: AuthActionTypes.GTONE_VIDEO_FAIL,
+  payload: error,
+});
+
+// edit Video
+export const editVideoRequest = payload => ({
+  type: AuthActionTypes.EDIT_VIDEO_REQ,
+  payload: payload,
+});
+
+export const editVideoSuccess = user => ({
+  type: AuthActionTypes.EDIT_VIDEO_SUC,
+  payload: user,
+});
+
+export const editVideoFailure = error => ({
+  type: AuthActionTypes.EDIT_VIDEO_FAIL,
   payload: error,
 });
 

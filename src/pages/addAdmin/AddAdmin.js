@@ -16,8 +16,8 @@ const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  const getOneContact = useSelector(state => state.auth.getOneContact);
-  console.log('getOneContact:', getOneContact);
+  const getOneAdmin = useSelector(state => state.auth.getOneAdmin);
+  console.log('getOneAdmin', getOneAdmin);
 
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
@@ -27,7 +27,7 @@ const AddAdmin = props => {
   const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   useEffect(() => {
-    dispatch(AuthActions.getOneContactRequest());
+    dispatch(AuthActions.getOneAdminRequest());
   }, []);
 
   const initialValues = {
@@ -50,15 +50,19 @@ const AddAdmin = props => {
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
     formData.append('email', values.email);
-    formData.append('password', values.password);
+    if (!editData) {
+      formData.append('password', values.password);
+    }
+
     formData.append('companyId', 'lkhdglpkdjsgkldfgkslzk');
 
     console.log(values.firstName, values.firstName, 'values.email', 'values.password');
     console.log('error', 'errsss');
     if (editData) {
       dispatch(
-        AuthActions.editContactRequest({
-          formData,
+        AuthActions.editAdminRequest({
+          id: editData?._id,
+          data: formData,
         })
       );
     } else {
@@ -118,16 +122,18 @@ const AddAdmin = props => {
                 <S.ErrorMessage>{errors.email}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                  type="password"
-                  name="password"
-                  value={values.password}
-                  error={errors.password}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.password' })}
-                />
-                <S.ErrorMessage>{errors.password}</S.ErrorMessage>
+                {!editData && (
+                  <input
+                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    type="password"
+                    name="password"
+                    value={values.password}
+                    error={errors.password}
+                    onChange={handleChange}
+                    placeholder={intl.formatMessage({ id: 'ph.password' })}
+                  />
+                )}
+                {!editData && <S.ErrorMessage>{errors.password}</S.ErrorMessage>}
               </S.EditInputContainer>
 
               <S.DropContainer>

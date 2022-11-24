@@ -18,11 +18,12 @@ const Company = () => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
+  const [page, setPage] = useState(1);
+  const limit = 10;
 
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
   console.log('getCompanyList', getCompanyList);
   const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
-  const [page, setPage] = useState(1);
 
   const [show, setShow] = useState(false);
 
@@ -60,7 +61,7 @@ const Company = () => {
   };
 
   useEffect(() => {
-    dispatch(AuthActions.listCompanyRequest());
+    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit }));
   }, []);
 
   return (
@@ -93,7 +94,7 @@ const Company = () => {
               <S.td>{x.colorCode}</S.td>
 
               <S.td>
-                <S.actionDiv>
+                <S.ActionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editCompany(x)} />
                   <AiOutlineDelete
                     size={18}
@@ -102,14 +103,14 @@ const Company = () => {
                       deleteItem(x._id);
                     }}
                   />
-                </S.actionDiv>
+                </S.ActionDiv>
               </S.td>
             </S.tr>
           ))}
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={3} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

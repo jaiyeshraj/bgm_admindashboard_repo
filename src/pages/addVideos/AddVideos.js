@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addVideos.styles';
+import { useDispatch, useSelector } from 'react-redux';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -11,18 +12,31 @@ import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddVideos = () => {
+const AddVideos = props => {
   const intl = useIntl();
+  const dispatch = useDispatch();
 
   const [startDate, setStartDate] = useState(new Date());
+
+  const getOneVideo = useSelector(state => state.auth.getOneVideo);
+  console.log('getOneVideo', getOneVideo);
+
+  console.log(props?.location, 'propss');
+  const editData = props?.location?.state;
+  console.log('editData :', editData);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneVideoRequest());
+  }, []);
 
   const uploadedVideo = React.useRef(null);
   const videoUploader = React.useRef(null);
   const [uploadVideo, setUploadVideo] = useState([]);
 
   const handleVideoUpload = e => {
-    const [file] = e.target.files;
+    const file = e.target.files[0];
 
     if (file) {
       const reader = new FileReader();
@@ -34,15 +48,11 @@ const AddVideos = () => {
       reader.readAsDataURL(file);
       setUploadVideo(file);
     }
-  };
-
-  const onDocSubmit = () => {
-    document.getElementById('documentSubmit').click();
+    dispatch(AuthActions.createUploadVideoRequest(uploadVideo));
   };
 
   const initialValues = {
-    title: '',
-    date: '',
+    title: editData ? editData?.title : '',
   };
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -53,8 +63,25 @@ const AddVideos = () => {
     console.log(values, uploadVideo, 'value1111');
     const formData = new FormData();
     formData.append('title', values.title);
-    formData.append('date', values.date);
-    formData.append('video', uploadVideo);
+    formData.append('date', values.startDate);
+    formData.append('video', 'lkhdglpkdjsgkldfgkslzk');
+    if (editData) {
+      console.log('Edit step 2');
+      dispatch(
+        AuthActions.editVideoRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createVideoRequest({
+          formData,
+        })
+      );
+    }
+
+    resetForm();
   };
 
   return (
@@ -74,19 +101,7 @@ const AddVideos = () => {
                   value={values.title}
                   error={errors.title}
                   onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.company' })}
-                />
-                <S.ErrorMessage>{errors.companyName}</S.ErrorMessage>
-              </S.EditInputContainer>
-              <S.EditInputContainer>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                  type="text"
-                  name="date"
-                  value={values.date}
-                  error={errors.date}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.code' })}
+                  placeholder={intl.formatMessage({ id: 'ph.video' })}
                 />
                 <S.ErrorMessage>{errors.code}</S.ErrorMessage>
               </S.EditInputContainer>
@@ -99,7 +114,7 @@ const AddVideos = () => {
                 <S.UploadContentVideo ref={uploadedVideo} alt="video" src={UploadVideo} />
                 <input hidden type="file" name="video" accept="video/*" onChange={handleVideoUpload} ref={videoUploader} />
               </S.UploadContent>
-              <S.Button type="submit" onClick={onDocSubmit}>
+              <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>
             </S.Form>

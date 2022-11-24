@@ -41,7 +41,7 @@ export const table = styled.table`
   font-family: Inter;
   width: 100%;
 `;
-export const actionDiv = styled.div`
+export const ActionDiv = styled.div`
   cursor: pointer;
 `;
 export const verifiedDiv = styled.div`

@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './admin.styles';
 import { useHistory } from 'react-router-dom';
-import { useSelector } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
+import Pagination from '@material-ui/lab/Pagination';
+import CustomModal from 'components/modal/Modal';
 
 //component
 import Layout from 'components/layout/Layout';
-
+import * as AuthActions from 'redux/auth/auth.actions';
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
 //ROUTES
@@ -15,36 +17,69 @@ import { ADD_ADMIN } from '../../routes/routes';
 const Admin = () => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useDispatch();
+  const [page, setPage] = useState(1);
 
-  const getDeptList = useSelector(state => state.auth.getDeptList);
-  console.log(getDeptList, 'getDeptList');
+  const changePage = (_selected, value) => {
+    setPage(value);
+  };
 
-  const names = ['company Name', 'Frist Name', 'Last Name', 'Email Address', 'Actions'];
-  const rows = [
-    {
-      name: '',
-      companyId: '',
-      departmentCode: '',
-      email: '',
-    },
+  const [show, setShow] = useState(false);
 
-    {
-      name: '',
-      companyId: '',
-      departmentCode: '',
-      email: '',
-    },
-  ];
+  const getAdminList = useSelector(state => state.auth.getAdminList);
+  console.log(getAdminList, 'getAdminList');
+
+  const handleCancel = () => setShow(false);
+  const [adminId, setAdminId] = useState('');
+  console.log(adminId, 'adminId');
+
+  const names = ['Frist Name', 'Last Name', 'company Id', 'Email Address', 'Actions'];
+
+  const editAdmin = editData => {
+    history.push({ pathname: ADD_ADMIN, state: editData });
+  };
+
+  const deleteItem = val => {
+    setAdminId(val);
+    setShow(true);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listAdminRequest());
+    };
+
+    dispatch(
+      AuthActions.deleteAdminRequest({
+        data: {
+          id: adminId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
+  };
+
+  useEffect(() => {
+    dispatch(AuthActions.listAdminRequest());
+  }, []);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'admin' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleCancel={handleCancel}
+        handleOk={handleDelete}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
       <S.buttonContainer>
         <input
           type="text"
           value=""
-          name="keyword"
           placeholder="Search"
-          style={{ marginTop: '14px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          name="keyword"
+          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
           onChange={() => {}}
         />
         <S.button onClick={() => history.push(ADD_ADMIN)}>Create Admin</S.button>
@@ -59,22 +94,31 @@ const Admin = () => {
         </thead>
 
         <tbody className="table-body">
-          {rows.map(x => (
+          {getAdminList.map(x => (
             <S.tr>
-              <S.td>{x.name}</S.td>
+              <S.td>{x.firstName}</S.td>
+              <S.td>{x.lastName}</S.td>
               <S.td>{x.companyId}</S.td>
-              <S.td>{x.departmentCode}</S.td>
               <S.td>{x.email}</S.td>
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
-                  <AiOutlineDelete size={18} color={'#ff1931'} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} color={'#2196f3'} size={18} onClick={() => editAdmin(x)} />
+                  <AiOutlineDelete
+                    size={18}
+                    color={'#ff1931'}
+                    onClick={() => {
+                      deleteItem(x._id);
+                    }}
+                  />
                 </S.actionDiv>
               </S.td>
             </S.tr>
           ))}
         </tbody>
       </S.table>
+      <S.Pagination>
+        <Pagination count={3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+      </S.Pagination>
     </Layout>
   );
 };

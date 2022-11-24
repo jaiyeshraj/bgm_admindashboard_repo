@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addDepartment.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
-import Multiselect from 'multiselect-react-dropdown';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -33,8 +32,12 @@ const AddDepartment = props => {
     companyId: editData ? editData?.companyId : '',
   };
 
-  const dropdowns = ['HCL ', 'samsung'];
-  const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
+  const allCompanyList = useSelector(state => state.auth.allCompanyList);
+  console.log(allCompanyList, 'allCompanyList');
+
+  useEffect(() => {
+    dispatch(AuthActions.listAllCompanyRequest());
+  }, []);
 
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -108,7 +111,17 @@ const AddDepartment = props => {
                   <S.title>
                     <TranslationMessage id="drop_companyId" />
                   </S.title>
-                  <Multiselect options={dropdowns} singleSelect isObject={false} selectedValues={[selectCategory]} onSelect={setSelectCategory} />
+                  <select
+                    name="companyId"
+                    onChange={e => {
+                      console.log(e.target.value);
+                    }}
+                    style={{ padding: '8px', borderRadius: '6px' }}
+                  >
+                    {allCompanyList?.map(opt => (
+                      <option value={opt?._id}>{opt?.name}</option>
+                    ))}
+                  </select>
                 </Grid>
               </S.DropInputContainer>
               <S.Button type="submit">
