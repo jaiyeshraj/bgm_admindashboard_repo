@@ -19,6 +19,7 @@ const Company = () => {
   const history = useHistory();
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
+  const limit = 10;
 
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
   console.log('getCompanyList', getCompanyList);
