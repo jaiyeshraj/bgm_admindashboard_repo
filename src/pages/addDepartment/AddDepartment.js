@@ -36,6 +36,7 @@ const AddDepartment = props => {
   // const dropdowns = ['HCL ', 'samsung'];
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
   console.log(allCompanyList, 'allCompanyList');
+
   const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   useEffect(() => {
@@ -114,13 +115,11 @@ const AddDepartment = props => {
                   <S.title>
                     <TranslationMessage id="drop_companyId" />
                   </S.title>
-                  <Multiselect
-                    options={allCompanyList}
-                    singleSelect
-                    isObject={false}
-                    selectedValues={[selectCategory]}
-                    onSelect={setSelectCategory}
-                  />
+                  <select name="cars" id="cars" onChange={e => console.log(e.target.value)}>
+                    {allCompanyList?.map(opt => (
+                      <option value={opt?._id}>{opt?.name}</option>
+                    ))}
+                  </select>
                 </Grid>
               </S.DropInputContainer>
               <S.Button type="submit">

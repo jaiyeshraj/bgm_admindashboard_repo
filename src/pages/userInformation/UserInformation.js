@@ -16,13 +16,6 @@ const UserInformation = () => {
   const intl = useIntl();
 
   const [introList, setIntroList] = useState([{ intro_question: '', intro_answer: '', id: 0 }]);
-  // const questions = introList.map(item => item.intro_question);
-  // const answers = introList.map(item => item.intro_answer);
-  // const ids = introList?.map(item => item.id);
-  const [exerciseList, setExerciseList] = useState([{ exerciseName: '', count: '' }]);
-  // const [exerciseId, setExerciseId] = useState([]);
-  // const exName = exerciseList.map(item => item.exerciseName);
-  // const exCount = exerciseList.map(item => item.count);
 
   const handleInputChange = (e, index) => {
     const { name, value } = e.target;
@@ -126,21 +119,6 @@ const UserInformation = () => {
                   <input type="file" id="myFile" name="filename" />
                 </S.FormInput>
               </S.InputField>
-
-              {/* <S.InputField>
-                <S.LabelDiv>Description:</S.LabelDiv>
-                <S.FormInput>
-                  <textarea
-                    rows="4"
-                    cols="50"
-                    name="comment"
-                    id="description"
-                    placeholder={intl.formatMessage({ id: 'ph.desc' })}
-                    style={{ width: '40%', padding: '12px 12px', borderRadius: '8px', color: 'grey', fontSize: '14px' }}
-                  />
-                </S.FormInput>
-              </S.InputField> */}
-
               <Grid container spacing={3}>
                 <Grid item xs={12}>
                   <S.Title className="introTitle">

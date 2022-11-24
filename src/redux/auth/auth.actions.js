@@ -415,6 +415,38 @@ export const listVideoFailure = error => ({
   payload: error,
 });
 
+// getone Video
+export const getOneVideoRequest = payload => ({
+  type: AuthActionTypes.GETONE_VIDEO_REQ,
+  payload: payload,
+});
+
+export const getOneVideoSuccess = user => ({
+  type: AuthActionTypes.GETONE_VIDEO_SUC,
+  payload: user,
+});
+
+export const getOneVideoFailure = error => ({
+  type: AuthActionTypes.GTONE_VIDEO_FAIL,
+  payload: error,
+});
+
+// edit Video
+export const editVideoRequest = payload => ({
+  type: AuthActionTypes.EDIT_VIDEO_REQ,
+  payload: payload,
+});
+
+export const editVideoSuccess = user => ({
+  type: AuthActionTypes.EDIT_VIDEO_SUC,
+  payload: user,
+});
+
+export const editVideoFailure = error => ({
+  type: AuthActionTypes.EDIT_VIDEO_FAIL,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQ,

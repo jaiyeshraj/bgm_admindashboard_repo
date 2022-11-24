@@ -631,6 +631,52 @@ export function* listVideo({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* getOneVideo({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneVideo, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneVideoSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneVideoFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editVideo({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editVideo, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editVideoSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editVideoFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -675,6 +721,8 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.CREATE_UPVIDEO_REQ, uploadVideo),
     yield takeLatest(AuthActionTypes.CREATE_VIDEO_REQ, createVideo),
     yield takeLatest(AuthActionTypes.LIST_VIDEO_REQ, listVideo),
+    yield takeLatest(AuthActionTypes.GETONE_VIDEO_REQ, getOneVideo),
+    yield takeLatest(AuthActionTypes.EDIT_VIDEO_REQ, editVideo),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }

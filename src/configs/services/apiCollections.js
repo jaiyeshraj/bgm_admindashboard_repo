@@ -36,10 +36,13 @@ const ApiCollections = {
   createAdmin: params => client.imgPost(`super-admin/admin/save`, params),
   listAdmin: params => client.get(`super-admin/admin/list?page=1&limit=10`, params),
   getOneAdmin: params => client.get(`super-admin/admin/${params.id}`, params),
+  editAdmin: params => client.imgPut(`super-admin/admin/modify/${params.id}`, params.data),
   deleteAdmin: params => client.delete(`super-admin/admin/remove/${params.id}`),
   uploadVideo: params => client.imgPost(`super-admin/video/upload`, params),
   createVideo: params => client.imgPost(`super-admin/video/save`, params),
   listVideo: params => client.get(`super-admin/video/list?page=1&limit=3`, params),
+  getOneVideo: params => client.get(`super-admin/video/${params.id}`, params),
+  editAdmin: params => client.imgPut(`super-admin/video/modify/${params.id}`, params.data),
 };
 
 export { FILE_BASE_URL };

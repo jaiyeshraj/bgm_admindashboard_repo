@@ -44,3 +44,6 @@ export const table = styled.table`
 export const actionDiv = styled.div`
   cursor: pointer;
 `;
+export const Pagination = styled.div`
+  margin-top: 20px;
+`;

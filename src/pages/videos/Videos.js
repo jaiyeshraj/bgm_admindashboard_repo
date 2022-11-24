@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './videos.styles';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import Pagination from '@material-ui/lab/Pagination';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -15,22 +16,22 @@ import { ADD_VIDEOS } from '../../routes/routes';
 
 const Videos = () => {
   const intl = useIntl();
+  const dispatch = useDispatch();
   const history = useHistory();
 
   const names = ['Title', 'Video', 'Date', 'Actions'];
-  const rows = [
-    {
-      title: '',
-      video: '',
-      date: '',
-    },
 
-    {
-      title: '',
-      video: '',
-      date: '',
-    },
-  ];
+  const getVideoList = useSelector(state => state.auth.getVideoList);
+  console.log(getVideoList, 'getVideoList');
+
+  const [page, setPage] = useState(1);
+  const changePage = (_selected, value) => {
+    setPage(value);
+  };
+
+  useEffect(() => {
+    dispatch(AuthActions.listVideoRequest());
+  }, []);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'videos' })}>
@@ -47,12 +48,10 @@ const Videos = () => {
         </thead>
 
         <tbody className="table-body">
-          {rows.map(x => (
+          {getVideoList.map(x => (
             <S.tr>
               <S.td>{x.title}</S.td>
-
               <S.td>{x.video}</S.td>
-
               <S.td>{x.date}</S.td>
 
               <S.td>
@@ -65,6 +64,9 @@ const Videos = () => {
           ))}
         </tbody>
       </S.table>
+      <S.Pagination>
+        <Pagination count={3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+      </S.Pagination>
     </Layout>
   );
 };

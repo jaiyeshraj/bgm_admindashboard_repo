@@ -31,6 +31,8 @@ const INITIAL_STATE = {
   uploadVideo: [],
   listVideo: [],
   getVideoList: [],
+  getOneVideo: [],
+  editVideo: [],
 };
 
 /*************************************************/
@@ -83,7 +85,7 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         deleteDepartment: action.payload,
       };
-    case AuthActionTypes.LIST_ALLCOMP_SUC:
+    case AuthActionTypes.LIST_AllCOMP_SUC:
       return {
         ...state,
         allCompanyList: action.payload,
@@ -177,6 +179,16 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         getVideoList: action.payload,
+      };
+    case AuthActionTypes.GETONE_VIDEO_SUC:
+      return {
+        ...state,
+        getOneVideo: action.payload,
+      };
+    case AuthActionTypes.EDIT_VIDEO_SUC:
+      return {
+        ...state,
+        editVideo: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {
