@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addVideos.styles';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
@@ -14,11 +14,22 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddVideos = () => {
+const AddVideos = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
   const [startDate, setStartDate] = useState(new Date());
+
+  const getOneVideo = useSelector(state => state.auth.getOneVideo);
+  console.log('getOneVideo', getOneVideo);
+
+  console.log(props?.location, 'propss');
+  const editData = props?.location?.state;
+  console.log('editData :', editData);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneVideoRequest());
+  }, []);
 
   const uploadedVideo = React.useRef(null);
   const videoUploader = React.useRef(null);
@@ -27,7 +38,6 @@ const AddVideos = () => {
   const handleVideoUpload = e => {
     const file = e.target.files[0];
 
-  
     if (file) {
       const reader = new FileReader();
       const { current } = uploadedVideo;
@@ -42,7 +52,7 @@ const AddVideos = () => {
   };
 
   const initialValues = {
-    title: '',
+    title: editData ? editData?.title : '',
   };
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -56,11 +66,22 @@ const AddVideos = () => {
     formData.append('date', values.startDate);
     // formData.append('video', uploadVideo);
     formData.append('video', 'lkhdglpkdjsgkldfgkslzk');
-    dispatch(
-      AuthActions.createVideoRequest({
-        formData,
-      })
-    );
+    if (editData) {
+      console.log('Edit step 2');
+      dispatch(
+        AuthActions.editVideoRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createVideoRequest({
+          formData,
+        })
+      );
+    }
+
     resetForm();
   };
 

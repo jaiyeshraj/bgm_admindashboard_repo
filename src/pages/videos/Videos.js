@@ -8,7 +8,6 @@ import Pagination from '@material-ui/lab/Pagination';
 //component
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
-
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 
 //ROUTES
@@ -27,6 +26,10 @@ const Videos = () => {
   const [page, setPage] = useState(1);
   const changePage = (_selected, value) => {
     setPage(value);
+  };
+
+  const editVideo = editData => {
+    history.push({ pathname: ADD_VIDEOS, state: editData });
   };
 
   useEffect(() => {
@@ -56,7 +59,7 @@ const Videos = () => {
 
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editVideo(x)} />
                   <AiOutlineDelete size={18} color={'#ff1931'} />
                 </S.actionDiv>
               </S.td>

@@ -3,7 +3,6 @@ import { useIntl } from 'react-intl';
 import * as S from './addDepartment.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
-import Multiselect from 'multiselect-react-dropdown';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -33,11 +32,8 @@ const AddDepartment = props => {
     companyId: editData ? editData?.companyId : '',
   };
 
-  // const dropdowns = ['HCL ', 'samsung'];
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
   console.log(allCompanyList, 'allCompanyList');
-
-  const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   useEffect(() => {
     dispatch(AuthActions.listAllCompanyRequest());
@@ -115,7 +111,13 @@ const AddDepartment = props => {
                   <S.title>
                     <TranslationMessage id="drop_companyId" />
                   </S.title>
-                  <select name="cars" id="cars" onChange={e => console.log(e.target.value)}>
+                  <select
+                    name="companyId"
+                    onChange={e => {
+                      console.log(e.target.value);
+                    }}
+                    style={{ padding: '8px', borderRadius: '6px' }}
+                  >
                     {allCompanyList?.map(opt => (
                       <option value={opt?._id}>{opt?.name}</option>
                     ))}

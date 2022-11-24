@@ -54,13 +54,12 @@ const AccessCodes = props => {
                   <S.Title>
                     <TranslationMessage id="drop_companyId" />
                   </S.Title>
-                  <Multiselect
-                    singleSelect
-                    isObject={false}
-                    options={allCompanyList}
-                    onSelect={setSelectCategory}
-                    selectedValues={[selectCategory]}
-                  />
+
+                  <select name="cars" id="cars" onChange={e => console.log(e.target.value)} style={{ padding: '8px', borderRadius: '6px' }}>
+                    {allCompanyList?.map(opt => (
+                      <option value={opt?._id}>{opt?.name}</option>
+                    ))}
+                  </select>
                 </Grid>
               </S.dropInputContainer>
               <S.dropInputContainer>
