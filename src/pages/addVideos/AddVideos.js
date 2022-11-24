@@ -25,10 +25,9 @@ const AddVideos = () => {
   const [uploadVideo, setUploadVideo] = useState([]);
 
   const handleVideoUpload = e => {
-    const [file] = e.target.files;
+    const file = e.target.files[0];
 
-    console.log('addvideo', file);
-
+  
     if (file) {
       const reader = new FileReader();
       const { current } = uploadedVideo;
@@ -39,12 +38,8 @@ const AddVideos = () => {
       reader.readAsDataURL(file);
       setUploadVideo(file);
     }
-    dispatch(AuthActions.createUploadVideoRequest(file));
+    dispatch(AuthActions.createUploadVideoRequest(uploadVideo));
   };
-
-  // const onDocSubmit = () => {
-  //   document.getElementById('documentSubmit').click();
-  // };
 
   const initialValues = {
     title: '',
@@ -58,8 +53,15 @@ const AddVideos = () => {
     console.log(values, uploadVideo, 'value1111');
     const formData = new FormData();
     formData.append('title', values.title);
-    formData.append('date', values.date);
-    formData.append('video', uploadVideo);
+    formData.append('date', values.startDate);
+    // formData.append('video', uploadVideo);
+    formData.append('video', 'lkhdglpkdjsgkldfgkslzk');
+    dispatch(
+      AuthActions.createVideoRequest({
+        formData,
+      })
+    );
+    resetForm();
   };
 
   return (

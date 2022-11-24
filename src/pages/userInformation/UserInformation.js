@@ -1,16 +1,47 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './userInformation.styles';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
+import { Grid } from '@material-ui/core';
 
 //component
 import Layout from 'components/layout/Layout';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import { ROOT } from '../../routes/routes';
 
+import TextArea from 'components/formComponents/textArea/TextArea';
+
 const UserInformation = () => {
   const intl = useIntl();
+
+  const [introList, setIntroList] = useState([{ intro_question: '', intro_answer: '', id: 0 }]);
+  // const questions = introList.map(item => item.intro_question);
+  // const answers = introList.map(item => item.intro_answer);
+  // const ids = introList?.map(item => item.id);
+  const [exerciseList, setExerciseList] = useState([{ exerciseName: '', count: '' }]);
+  // const [exerciseId, setExerciseId] = useState([]);
+  // const exName = exerciseList.map(item => item.exerciseName);
+  // const exCount = exerciseList.map(item => item.count);
+
+  const handleInputChange = (e, index) => {
+    const { name, value } = e.target;
+    const list = [...introList];
+    list[index][name] = value;
+    setIntroList(list);
+  };
+
+  const handleRemoveIntro = index => {
+    const list = [...introList];
+    list.splice(index, 1);
+    setIntroList(list);
+    setDisable(false);
+  };
+
+  const handleAddIntro = () => {
+    setIntroList([...introList, { intro_question: '', intro_answer: '', id: 0 }]);
+    setDisable(false);
+  };
 
   const initialValues = {
     userName: '',
@@ -96,7 +127,7 @@ const UserInformation = () => {
                 </S.FormInput>
               </S.InputField>
 
-              <S.InputField>
+              {/* <S.InputField>
                 <S.LabelDiv>Description:</S.LabelDiv>
                 <S.FormInput>
                   <textarea
@@ -108,7 +139,67 @@ const UserInformation = () => {
                     style={{ width: '40%', padding: '12px 12px', borderRadius: '8px', color: 'grey', fontSize: '14px' }}
                   />
                 </S.FormInput>
-              </S.InputField>
+              </S.InputField> */}
+
+              <Grid container spacing={3}>
+                <Grid item xs={12}>
+                  <S.Title className="introTitle">
+                    <TranslationMessage id="chatbot_intro" />
+                    <S.RequireField>*</S.RequireField>
+                  </S.Title>
+                </Grid>
+                {introList.map((x, i) => {
+                  return (
+                    <>
+                      <Grid item xs={4}>
+                        <TextArea
+                          type="text"
+                          placeholder={intl.formatMessage({
+                            id: 'question',
+                          })}
+                          name="intro_question"
+                          value={x.intro_question}
+                          error={errors.intro_question}
+                          onChange={e => {
+                            handleInputChange(e, i);
+                            handleChange(e);
+                            setDisable(false);
+                          }}
+                        />
+                      </Grid>
+                      <Grid item xs={4}>
+                        <TextArea
+                          type="text"
+                          placeholder={intl.formatMessage({
+                            id: 'answer',
+                          })}
+                          name="intro_answer"
+                          value={x.intro_answer}
+                          error={errors.intro_answer}
+                          onChange={e => {
+                            handleInputChange(e, i);
+                            handleChange(e);
+                            setDisable(false);
+                          }}
+                        />
+                      </Grid>
+                      <S.InputField>
+                        {introList.length !== 1 && (
+                          <S.IntroControl className="removeIntro" onClick={() => handleRemoveIntro(i)}>
+                            <TranslationMessage id="remove" />
+                          </S.IntroControl>
+                        )}
+                        {introList.length - 1 === i && (
+                          <S.IntroControl className="addIntro" onClick={handleAddIntro}>
+                            <TranslationMessage id="add" />
+                          </S.IntroControl>
+                        )}
+                      </S.InputField>
+                    </>
+                  );
+                })}
+              </Grid>
+
               <S.FormInput>
                 <S.Button type="submit" onClick={() => history.push(ROOT)}>
                   <TranslationMessage id="button.save" />

@@ -111,6 +111,22 @@ export const deleteDepartmentFailure = error => ({
   payload: error,
 });
 
+// LIST ALL COMPANY
+export const listAllCompanyRequest = payload => ({
+  type: AuthActionTypes.LIST_AllCOMP_REQ,
+  payload: payload,
+});
+
+export const listAllCompanySuccess = user => ({
+  type: AuthActionTypes.LIST_AllCOMP_SUC,
+  payload: user,
+});
+
+export const listAllCompanyFailure = error => ({
+  type: AuthActionTypes.LIST_AllCOMP_FAIL,
+  payload: error,
+});
+
 // create Company
 export const createCompanyRequest = payload => ({
   type: AuthActionTypes.CREATE_COMPANY_REQ,
@@ -364,6 +380,38 @@ export const createUploadVideoSuccess = user => ({
 
 export const createUploadVideoFailure = error => ({
   type: AuthActionTypes.CREATE_UPVIDEO_FAIL,
+  payload: error,
+});
+
+// create Video
+export const createVideoRequest = payload => ({
+  type: AuthActionTypes.CREATE_VIDEO_REQ,
+  payload: payload,
+});
+
+export const createVideoSuccess = user => ({
+  type: AuthActionTypes.CREATE_VIDEO_SUC,
+  payload: user,
+});
+
+export const createVideoFailure = error => ({
+  type: AuthActionTypes.CREATE_VIDEO_FAIL,
+  payload: error,
+});
+
+// list Video
+export const listVideoRequest = payload => ({
+  type: AuthActionTypes.LIST_VIDEO_REQ,
+  payload: payload,
+});
+
+export const listVideoSuccess = user => ({
+  type: AuthActionTypes.LIST_VIDEO_SUC,
+  payload: user,
+});
+
+export const listVideoFailure = error => ({
+  type: AuthActionTypes.LIST_VIDEO_FAIL,
   payload: error,
 });
 

@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './accessCodes.styles';
 import { Grid } from '@material-ui/core';
+import { useDispatch, useSelector } from 'react-redux';
 import Multiselect from 'multiselect-react-dropdown';
 
 //component
@@ -9,16 +10,24 @@ import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 const AccessCodes = props => {
   const intl = useIntl();
+  const dispatch = useDispatch();
 
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
   console.log('editData :', editData);
 
   const dropdowns = ['HCL ', 'samsung'];
+  const allCompanyList = useSelector(state => state.auth.allCompanyList);
+  console.log(allCompanyList, 'allCompanyList');
   const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
+
+  useEffect(() => {
+    dispatch(AuthActions.listAllCompanyRequest());
+  }, []);
 
   const onFormSubmit = () => {};
 
@@ -45,7 +54,13 @@ const AccessCodes = props => {
                   <S.Title>
                     <TranslationMessage id="drop_companyId" />
                   </S.Title>
-                  <Multiselect singleSelect isObject={false} options={dropdowns} onSelect={setSelectCategory} selectedValues={[selectCategory]} />
+                  <Multiselect
+                    singleSelect
+                    isObject={false}
+                    options={allCompanyList}
+                    onSelect={setSelectCategory}
+                    selectedValues={[selectCategory]}
+                  />
                 </Grid>
               </S.dropInputContainer>
               <S.dropInputContainer>

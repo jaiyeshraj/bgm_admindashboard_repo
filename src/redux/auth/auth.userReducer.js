@@ -12,8 +12,9 @@ const INITIAL_STATE = {
   getOneDepartment: [],
   editDepartment: [],
   deleteDepartment: [],
-  companyList: [],
+  allCompanyList: [],
   contactList: [],
+  companyList: [],
   getCompanyList: [],
   editCompany: [],
   deleteCompany: [],
@@ -28,6 +29,8 @@ const INITIAL_STATE = {
   editAdmin: [],
   deleteAdmin: [],
   uploadVideo: [],
+  listVideo: [],
+  getVideoList: [],
 };
 
 /*************************************************/
@@ -79,6 +82,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         deleteDepartment: action.payload,
+      };
+    case AuthActionTypes.LIST_ALLCOMP_SUC:
+      return {
+        ...state,
+        allCompanyList: action.payload,
       };
     case AuthActionTypes.CREATE_COMPANY_SUC:
       return {
@@ -159,6 +167,16 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         uploadVideo: action.payload,
+      };
+    case AuthActionTypes.CREATE_VIDEO_SUC:
+      return {
+        ...state,
+        listVideo: action.payload,
+      };
+    case AuthActionTypes.LIST_VIDEO_SUC:
+      return {
+        ...state,
+        getVideoList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

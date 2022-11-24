@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './videos.styles';
 import { useHistory } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 

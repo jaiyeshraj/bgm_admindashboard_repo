@@ -33,8 +33,14 @@ const AddDepartment = props => {
     companyId: editData ? editData?.companyId : '',
   };
 
-  const dropdowns = ['HCL ', 'samsung'];
+  // const dropdowns = ['HCL ', 'samsung'];
+  const allCompanyList = useSelector(state => state.auth.allCompanyList);
+  console.log(allCompanyList, 'allCompanyList');
   const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
+
+  useEffect(() => {
+    dispatch(AuthActions.listAllCompanyRequest());
+  }, []);
 
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -108,7 +114,13 @@ const AddDepartment = props => {
                   <S.title>
                     <TranslationMessage id="drop_companyId" />
                   </S.title>
-                  <Multiselect options={dropdowns} singleSelect isObject={false} selectedValues={[selectCategory]} onSelect={setSelectCategory} />
+                  <Multiselect
+                    options={allCompanyList}
+                    singleSelect
+                    isObject={false}
+                    selectedValues={[selectCategory]}
+                    onSelect={setSelectCategory}
+                  />
                 </Grid>
               </S.DropInputContainer>
               <S.Button type="submit">
