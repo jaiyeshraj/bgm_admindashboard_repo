@@ -20,13 +20,23 @@ const AccessCodes = props => {
   const editData = props?.location?.state;
   console.log('editData :', editData);
 
+  const [departmentIds, setDepartmentIds] = useState('');
+  console.log('departmentIds', departmentIds);
+
   const dropdowns = ['HCL ', 'samsung'];
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
   console.log(allCompanyList, 'allCompanyList');
   const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
+  const allDepartmentList = useSelector(state => state.auth.allDepartmentList);
+  console.log(allDepartmentList, 'allDepartmentList');
+
   useEffect(() => {
     dispatch(AuthActions.listAllCompanyRequest());
+  }, []);
+
+  useEffect(() => {
+    dispatch(AuthActions.listAllDepartmentRequest());
   }, []);
 
   const onFormSubmit = () => {};
@@ -67,7 +77,21 @@ const AccessCodes = props => {
                   <S.Title>
                     <TranslationMessage id="drop_deptId" />
                   </S.Title>
-                  <Multiselect singleSelect isObject={false} options={dropdowns} onSelect={setSelectCategory} selectedValues={[selectCategory]} />
+                  <select
+                    name="cars"
+                    id="cars"
+                    onChange={e => {
+                      console.log(e.target.value);
+                      setDepartmentIds(e.target.value);
+                    }}
+                    style={{ padding: '8px', borderRadius: '6px' }}
+                  >
+                    <option value="">Select company</option>
+                    {allDepartmentList?.map(opt => (
+                      <option value={opt?._id}>{opt?.name}</option>
+                    ))}
+                  </select>
+                  {/* <Multiselect singleSelect isObject={false} options={dropdowns} onSelect={setSelectCategory} selectedValues={[selectCategory]} /> */}
                 </Grid>
               </S.dropInputContainer>
               <S.EditInputContainer>

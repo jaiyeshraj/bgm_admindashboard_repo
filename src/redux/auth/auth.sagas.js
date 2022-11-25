@@ -162,6 +162,26 @@ export function* deleteDepartment({ payload }) {
 
 /*************************************************/
 
+export function* listAllDepartment({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listAllDepartment, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.listAllDepartmentSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listAllDepartmentFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* listAllCompany({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -677,6 +697,35 @@ export function* editVideo({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* deleteVideo({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.deleteVideo, payload.data);
+    if (response && response.success) {
+      payload.functionStateUpdate();
+    }
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.deleteVideoSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.deleteVideoFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -702,6 +751,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.GETONE_DEPT_REQ, getOneDepartment),
     yield takeLatest(AuthActionTypes.EDIT_DEPT_REQ, editDepartment),
     yield takeLatest(AuthActionTypes.DELETE_DEPT_REQ, deleteDepartment),
+    yield takeLatest(AuthActionTypes.LIST_AllDPT_REQ, listAllDepartment),
     yield takeLatest(AuthActionTypes.LIST_AllCOMP_REQ, listAllCompany),
     yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQ, createCompany),
     yield takeLatest(AuthActionTypes.LIST_COMPANY_REQ, listCompany),
@@ -723,6 +773,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.LIST_VIDEO_REQ, listVideo),
     yield takeLatest(AuthActionTypes.GETONE_VIDEO_REQ, getOneVideo),
     yield takeLatest(AuthActionTypes.EDIT_VIDEO_REQ, editVideo),
+    yield takeLatest(AuthActionTypes.DELETE_VIDEO_REQ, deleteVideo),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }

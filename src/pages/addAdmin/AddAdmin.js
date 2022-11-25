@@ -3,7 +3,6 @@ import { useIntl } from 'react-intl';
 import * as S from './addAdmin.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
-import Multiselect from 'multiselect-react-dropdown';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -16,6 +15,9 @@ const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
+  // const getAdminList = useSelector(state => state.auth.getAdminList);
+  // console.log(getAdminList, 'getAdminList');
+
   const getOneAdmin = useSelector(state => state.auth.getOneAdmin);
   console.log('getOneAdmin', getOneAdmin);
 
@@ -25,9 +27,6 @@ const AddAdmin = props => {
 
   const [companyIds, setCompanyIds] = useState('');
   console.log('companyIds', companyIds);
-
-  // const dropdowns = ['HCL ', 'samsung'];
-  // const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   useEffect(() => {
     dispatch(AuthActions.getOneAdminRequest());
@@ -55,12 +54,13 @@ const AddAdmin = props => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
-    console.log(values, '');
+    console.log(values, 'lkhbkljhlk');
     const formData = new FormData();
 
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
     formData.append('email', values.email);
+
     if (!editData) {
       formData.append('password', values.password);
     }
@@ -162,10 +162,11 @@ const AddAdmin = props => {
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option value={opt?._id}>{opt?.name}</option>
+                      <option selected value={opt?._id}>
+                        {opt?.name}
+                      </option>
                     ))}
                   </select>
-                  {/* <Multiselect singleSelect isObject={false} onSelect={setSelectCategory} options={dropdowns} selectedValues={[selectCategory]} /> */}
                 </Grid>
               </S.DropContainer>
               <S.Button type="submit">

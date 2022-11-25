@@ -111,6 +111,22 @@ export const deleteDepartmentFailure = error => ({
   payload: error,
 });
 
+// LIST ALL DEPARTMENT
+export const listAllDepartmentRequest = payload => ({
+  type: AuthActionTypes.LIST_AllDPT_REQ,
+  payload: payload,
+});
+
+export const listAllDepartmentSuccess = user => ({
+  type: AuthActionTypes.LIST_AllDPT_SUC,
+  payload: user,
+});
+
+export const listAllDepartmentFailure = error => ({
+  type: AuthActionTypes.LIST_AllDPT_FAIL,
+  payload: error,
+});
+
 // LIST ALL COMPANY
 export const listAllCompanyRequest = payload => ({
   type: AuthActionTypes.LIST_AllCOMP_REQ,
@@ -444,6 +460,22 @@ export const editVideoSuccess = user => ({
 
 export const editVideoFailure = error => ({
   type: AuthActionTypes.EDIT_VIDEO_FAIL,
+  payload: error,
+});
+
+// DELETE VIDEO
+export const deleteVideoRequest = payload => ({
+  type: AuthActionTypes.DELETE_VIDEO_REQ,
+  payload: payload,
+});
+
+export const deleteVideoSuccess = user => ({
+  type: AuthActionTypes.DELETE_VIDEO_SUC,
+  payload: user,
+});
+
+export const deleteVideoFailure = error => ({
+  type: AuthActionTypes.DELETE_VIDEO_FAIL,
   payload: error,
 });
 
