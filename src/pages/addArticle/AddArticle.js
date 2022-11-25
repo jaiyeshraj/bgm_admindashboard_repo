@@ -6,12 +6,49 @@ import 'react-datepicker/dist/react-datepicker.css';
 
 //component
 import Layout from 'components/layout/Layout';
-import { Formik } from 'formik';
+import { Formik, setNestedObjectValues } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 
 const AddArticle = () => {
   const intl = useIntl();
+
+  const [val, setVal] = useState([]);
+  const [contentVal, setContentVal] = useState([]);
+
+  const handleAdd = () => {
+    const abc = [...val, []];
+    setVal(abc);
+  };
+
+  const handleContentAdd = () => {
+    const content = [...contentVal, []];
+    setContentVal(content);
+  };
+
+  // const handleContentChange = (onChangevalue, i) => {
+  //   const contentdata = [...contentVal];
+  //   contentdata[i] = onChangevalue.target.value;
+  //   setVal(contentdata);
+  // };
+
+  const handleContentdelete = i => {
+    const deleteContentVal = [...contentVal];
+    deleteContentVal.splice(i, 1);
+    setContentVal(deleteContentVal);
+  };
+
+  const handleTxtChange = (onChangevalue, i) => {
+    const inputdata = [...val];
+    inputdata[i] = onChangevalue.target.value;
+    setVal(inputdata);
+  };
+  const handledelete = i => {
+    const deleteVal = [...val];
+    deleteVal.splice(i, 1);
+    setVal(deleteVal);
+  };
+  console.log(val, 'data');
 
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
@@ -31,7 +68,7 @@ const AddArticle = () => {
         current.src = event.target.result;
       };
       reader.readAsDataURL(file);
-      setUploadImg(file);
+      setUploadImg(...uploadImg, file);
     }
   };
 
@@ -89,6 +126,42 @@ const AddArticle = () => {
                 <S.head style={{ color: '#000' }}>Select Date</S.head>
                 <DatePicker selected={startDate} onChange={date => setStartDate(date)} />
               </S.EditInputContainer>
+
+              <S.editInputContainer>
+                <button onClick={() => handleAdd()}>Text</button>
+                {val.map((data, i) => {
+                  return (
+                    <div>
+                      <input value={data} type="text" onChange={e => handleTxtChange(e, i)} />
+                      <button onClick={() => handledelete(i)}>Remove</button>
+                    </div>
+                  );
+                })}
+              </S.editInputContainer>
+
+              <S.editInputContainer>
+                <button onClick={() => handleContentAdd()}>Content</button>
+                {contentVal.map((data, i) => {
+                  return (
+                    <div>
+                      <S.uploadContent onClick={() => imageUploader.current.click()}>
+                        <S.UploadContentImg ref={uploadedImage} alt="image" src={uploadImg} />
+                        <input
+                          hidden
+                          type="file"
+                          name="image"
+                          value={data}
+                          accept="image/*"
+                          onChange={handleImageUpload}
+                          // onChange={e => handleContentChange(e, i)}
+                          ref={imageUploader}
+                        />
+                      </S.uploadContent>
+                      <button onClick={() => handleContentdelete(i)}>Remove</button>
+                    </div>
+                  );
+                })}
+              </S.editInputContainer>
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>

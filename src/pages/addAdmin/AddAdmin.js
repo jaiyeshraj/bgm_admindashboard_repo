@@ -15,8 +15,8 @@ const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  // const getAdminList = useSelector(state => state.auth.getAdminList);
-  // console.log(getAdminList, 'getAdminList');
+  const getAdminList = useSelector(state => state.auth.getAdminList);
+  console.log(getAdminList, 'getAdminList');
 
   const getOneAdmin = useSelector(state => state.auth.getOneAdmin);
   console.log('getOneAdmin', getOneAdmin);
