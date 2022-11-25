@@ -5,6 +5,7 @@ import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Pagination from '@material-ui/lab/Pagination';
 import CustomModal from 'components/modal/Modal';
+import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -89,7 +90,8 @@ const Videos = () => {
           {getVideoList.map(x => (
             <S.tr>
               <S.td>{x.title}</S.td>
-              <S.td>{x.video}</S.td>
+              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="companylogo-img" />
+              {/* <S.td>{x.image}</S.td> */}
               <S.td>{x.date}</S.td>
 
               <S.td>

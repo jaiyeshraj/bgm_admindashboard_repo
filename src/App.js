@@ -24,6 +24,7 @@ import AddVideos from 'pages/addVideos/AddVideos';
 import Admin from 'pages/admin/Admin';
 import AddAdmin from 'pages/addAdmin/AddAdmin';
 import AddArticle from 'pages/addArticle/AddArticle';
+import AddUser from 'pages/addUser/AddUser';
 
 const App = () => {
   return (
@@ -48,6 +49,7 @@ const App = () => {
           <CustomRoute path={routes.ADMIN} exact component={Admin} />
           <CustomRoute path={routes.ADD_ADMIN} exact component={AddAdmin} />
           <CustomRoute path={routes.ADD_ARTICLE} exact component={AddArticle} />
+          <CustomRoute path={routes.ADD_USER} exact component={AddUser} />
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>
       </Router>

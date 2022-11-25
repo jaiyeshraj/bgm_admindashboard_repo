@@ -19,3 +19,4 @@ export const ADD_VIDEOS = '/addvideo';
 export const ADMIN = '/admin';
 export const ADD_ADMIN = '/createadmin';
 export const ADD_ARTICLE = '/addarticle';
+export const ADD_USER = '/adduser';

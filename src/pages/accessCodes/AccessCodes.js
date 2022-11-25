@@ -23,10 +23,10 @@ const AccessCodes = props => {
   const [departmentIds, setDepartmentIds] = useState('');
   console.log('departmentIds', departmentIds);
 
-  const dropdowns = ['HCL ', 'samsung'];
+  // const dropdowns = ['HCL ', 'samsung'];
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
   console.log(allCompanyList, 'allCompanyList');
-  const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
+  // const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   const allDepartmentList = useSelector(state => state.auth.allDepartmentList);
   console.log(allDepartmentList, 'allDepartmentList');
