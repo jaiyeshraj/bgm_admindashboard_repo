@@ -29,7 +29,7 @@ const INITIAL_STATE = {
   getOneAdmin: [],
   editAdmin: [],
   deleteAdmin: [],
-  uploadVideo: [],
+  uploadListVideo: [],
   listVideo: [],
   getVideoList: [],
   getOneVideo: [],
@@ -177,7 +177,7 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
     case AuthActionTypes.CREATE_UPVIDEO_SUC:
       return {
         ...state,
-        uploadVideo: action.payload,
+        uploadListVideo: action.payload,
       };
     case AuthActionTypes.CREATE_VIDEO_SUC:
       return {

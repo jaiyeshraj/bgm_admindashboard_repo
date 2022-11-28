@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addVideos.styles';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
-import UploadVideo from 'assets/images/videoIcon.png';
+import UploadVideoImage from 'assets/images/videoIcon.png';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -19,6 +19,9 @@ const AddVideos = props => {
   const dispatch = useDispatch();
 
   const [startDate, setStartDate] = useState(new Date());
+
+  const uploadListVideo = useSelector(state => state.auth.uploadListVideo);
+  console.log('uploadListVideo', uploadListVideo);
 
   const editData = props?.location?.state;
 
@@ -42,8 +45,8 @@ const AddVideos = props => {
     const formData = new FormData();
     formData.append('title', values.title);
     formData.append('date', values.startDate);
-    formData.append('video', uploadVideo.path);
-    formData.append('videoDuration', uploadVideo.videoDuration);
+    formData.append('video', uploadListVideo.path);
+    formData.append('videoDuration', uploadListVideo.videoDuration);
     if (editData) {
       console.log('Edit step 2');
       dispatch(
@@ -71,8 +74,8 @@ const AddVideos = props => {
       const reader = new FileReader();
       const { current } = uploadedVideo;
       current.file = file;
-      reader.onload = () => {
-        current.src = e.target.result;
+      reader.onload = evt => {
+        current.src = evt.target.result;
       };
       reader.readAsDataURL(file);
       setUploadVideo(file);
@@ -110,12 +113,18 @@ const AddVideos = props => {
               </S.EditInputContainer>
               <S.Head>Upload Video</S.Head>
               <S.UploadContent onClick={() => videoUploader.current.click()}>
-                <S.UploadContentVideo ref={uploadedVideo} alt="video" src={UploadVideo} />
+                <S.UploadContentVideo alt="image" src={UploadVideoImage} />
+                <S.UploadContentVideoPlayer
+                  style={uploadVideo && uploadVideo.length ? { display: 'block' } : { display: 'none' }}
+                  ref={uploadedVideo}
+                  alt="video"
+                />
                 <input hidden type="file" name="file" onChange={e => onChangefunc(e)} ref={videoUploader} />
               </S.UploadContent>
-              <S.Button type="submit">
+
+              <S.button type="submit">
                 <TranslationMessage id="button.save" />
-              </S.Button>
+              </S.button>
             </S.Form>
           )}
         </Formik>
