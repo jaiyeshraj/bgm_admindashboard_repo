@@ -10,8 +10,8 @@ export const GetToken = () => {
   else return false;
 };
 
-export const getImageUrl = (imagePath, image, imageType) => {
-  return FILE_BASE_URL() + imagePath + '/' + image + '.' + imageType;
+export const getImageUrl = imagePath => {
+  return FILE_BASE_URL() + imagePath;
 };
 
 export const findAge = birthday => {

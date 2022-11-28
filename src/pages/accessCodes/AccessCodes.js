@@ -11,7 +11,7 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-const AccessCodes = props => {
+const AccessCodes = () => {
   const intl = useIntl();
   const dispatch = useDispatch();
 

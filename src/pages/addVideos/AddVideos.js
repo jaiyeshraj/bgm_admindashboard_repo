@@ -20,8 +20,6 @@ const AddVideos = props => {
 
   const [startDate, setStartDate] = useState(new Date());
 
-  const getOneVideo = useSelector(state => state.auth.getOneVideo);
-
   const editData = props?.location?.state;
 
   useEffect(() => {
@@ -67,7 +65,6 @@ const AddVideos = props => {
 
   const onChangefunc = e => {
     let files = e.target.files;
-
     const file = e.target.files[0];
 
     if (file) {
