@@ -588,7 +588,6 @@ export function* uploadVideo({ payload }) {
 
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload.formData);
     const response = yield call(ApiCollections.uploadVideo, payload.formData);
     yield put(AuthActions.createUploadVideoSuccess(response));
     yield put(AuthActions.loadingStop());
@@ -609,7 +608,6 @@ export function* createVideo({ payload }) {
 
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload);
     const response = yield call(ApiCollections.createVideo, payload.formData);
     yield put(AuthActions.createVideoSuccess(response));
     yield put(AuthActions.loadingStop());
@@ -638,9 +636,7 @@ export function* createVideo({ payload }) {
 export function* listVideo({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload);
     const response = yield call(ApiCollections.listVideo, payload);
-    console.log(response, 'rexxxsss');
     yield put(AuthActions.listVideoSuccess(response?.data));
     yield put(AuthActions.loadingStop());
   } catch (error) {
@@ -733,9 +729,7 @@ export function* deleteVideo({ payload }) {
 export function* getAllReport({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload);
     const response = yield call(ApiCollections.getAllReport, payload);
-    console.log(response, 'reporteeee');
     yield put(AuthActions.getAllReportSuccess(response?.data));
     yield put(AuthActions.loadingStop());
   } catch (error) {
@@ -753,7 +747,6 @@ export function* getAllReport({ payload }) {
 export function* createAccess({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload);
     const response = yield call(ApiCollections.createAccess, payload.formData);
     yield put(AuthActions.createAccessSuccess(response));
     yield put(AuthActions.loadingStop());

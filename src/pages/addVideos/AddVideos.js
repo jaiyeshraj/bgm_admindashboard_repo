@@ -21,11 +21,8 @@ const AddVideos = props => {
   const [startDate, setStartDate] = useState(new Date());
 
   const getOneVideo = useSelector(state => state.auth.getOneVideo);
-  console.log('getOneVideo', getOneVideo);
 
-  console.log(props?.location, 'propss');
   const editData = props?.location?.state;
-  console.log('editData :', editData);
 
   useEffect(() => {
     dispatch(AuthActions.getOneVideoRequest());
@@ -44,7 +41,6 @@ const AddVideos = props => {
   });
 
   const onFormSubmit = () => {
-    console.log(values, uploadVideo, 'value1111');
     const formData = new FormData();
     formData.append('title', values.title);
     formData.append('date', values.startDate);
@@ -71,7 +67,7 @@ const AddVideos = props => {
 
   const onChangefunc = e => {
     let files = e.target.files;
-    console.log('data files', files);
+
     const file = e.target.files[0];
 
     if (file) {

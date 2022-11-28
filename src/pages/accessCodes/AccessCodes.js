@@ -15,21 +15,13 @@ const AccessCodes = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  console.log(props?.location, 'propss');
-  const editData = props?.location?.state;
-  console.log('editData :', editData);
-
   const [companyIds, setCompanyIds] = useState('');
-  console.log('companyIds', companyIds);
 
   const [departmentIds, setDepartmentIds] = useState('');
-  console.log('departmentIds', departmentIds);
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
-  console.log(allCompanyList, 'allCompanyList');
 
   const allDepartmentList = useSelector(state => state.auth.allDepartmentList);
-  console.log(allDepartmentList, 'allDepartmentList');
 
   useEffect(() => {
     dispatch(AuthActions.listAllCompanyRequest());
@@ -40,7 +32,6 @@ const AccessCodes = props => {
   }, [companyIds]);
 
   const onFormSubmit = (values, { resetForm }) => {
-    console.log(values, '');
     const formData = new FormData();
     formData.append('length', values.length);
     formData.append('compId', companyIds);

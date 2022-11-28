@@ -14,7 +14,6 @@ const Report = () => {
   const dispatch = useDispatch();
 
   const allReportList = useSelector(state => state.auth.allReportList);
-  console.log(allReportList, 'allReportList');
 
   useEffect(() => {
     dispatch(AuthActions.getAllReportRequest());
