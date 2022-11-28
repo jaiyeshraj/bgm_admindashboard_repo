@@ -10,7 +10,7 @@ import Login from 'pages/login/Login';
 import Dashboard from 'pages/dashboard/Dashboard';
 import Users from 'pages/users/Users';
 import Department from 'pages/department/Department';
-import Feedback from 'pages/feedback/Feedback';
+import Report from 'pages/report/Report';
 import AccessCodes from 'pages/accessCodes/AccessCodes';
 import Article from 'pages/article/Article';
 import Company from 'pages/company/Company';
@@ -35,7 +35,7 @@ const App = () => {
           <CustomRoute path={routes.ROOT} exact component={Dashboard} />
           <CustomRoute path={routes.USERS} exact component={Users} />
           <CustomRoute path={routes.DEPARTMENT} exact component={Department} />
-          <CustomRoute path={routes.FEEDBACK} exact component={Feedback} />
+          <CustomRoute path={routes.REPORT} exact component={Report} />
           <CustomRoute path={routes.ACCESSCODES} exact component={AccessCodes} />
           <CustomRoute path={routes.ARTICLE} exact component={Article} />
           <CustomRoute path={routes.COMPANY} exact component={Company} />

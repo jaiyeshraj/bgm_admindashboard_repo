@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
-import * as S from './feedback.styles';
-import { useHistory } from 'react-router-dom';
+import * as S from './report.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import Pagination from '@material-ui/lab/Pagination';
 
@@ -9,7 +8,7 @@ import Pagination from '@material-ui/lab/Pagination';
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-const Feedback = () => {
+const Report = () => {
   const intl = useIntl();
 
   const dispatch = useDispatch();
@@ -29,7 +28,7 @@ const Feedback = () => {
   const names = ["Sender's Company", "Sender's Department", 'Email', 'Date', 'Subject', 'Message'];
 
   return (
-    <Layout heading={intl.formatMessage({ id: 'feedback' })}>
+    <Layout heading={intl.formatMessage({ id: 'report' })}>
       <S.buttonContainer>
         <input
           type="text"
@@ -68,4 +67,4 @@ const Feedback = () => {
   );
 };
 
-export default Feedback;
+export default Report;
