@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './feedback.styles';
-
+import { useHistory } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import { Grid, Modal } from '@material-ui/core';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
@@ -10,6 +11,7 @@ import * as Yup from 'yup';
 import Layout from 'components/layout/Layout';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import TextArea from 'components/formComponents/textArea/TextArea';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 // icons
 import { BsFillReplyFill } from 'react-icons/bs';
@@ -17,9 +19,17 @@ import { AiOutlineClose } from 'react-icons/ai';
 
 const Feedback = () => {
   const intl = useIntl();
+  const dispatch = useDispatch();
   const initialValues = { message: '' };
   const [open, setOpen] = useState(false);
   const handleClose = () => setOpen(false);
+
+  const allReportList = useSelector(state => state.auth.allReportList);
+  console.log(allReportList, 'allReportList');
+
+  useEffect(() => {
+    dispatch(AuthActions.getAllReportRequest());
+  }, []);
 
   const validationSchema = Yup.object().shape({
     message: Yup.string().test('empty-check', intl.formatMessage({ id: 'empty_spaces' }), msg => msg && msg.trim().length !== 0),
@@ -37,13 +47,18 @@ const Feedback = () => {
           <Grid item lg={4} md={6} sm={6} xs={12}>
             <S.FeedbackCard>
               <S.FeedbackReply>
-                <S.FeedbackUserName>XYZ</S.FeedbackUserName>
+                {allReportList?.map(dt => (
+                  <S.FeedbackUserName>{dt.senderCompany}</S.FeedbackUserName>
+                ))}
+                {/* <S.FeedbackUserName>XYZ</S.FeedbackUserName> */}
                 <S.ReplyButton onClick={() => replyFeedback()}>
                   <BsFillReplyFill />
                   <TranslationMessage id="reply" />
                 </S.ReplyButton>
               </S.FeedbackReply>
-              <S.FeedbackUserEmail>jai@gmail.com</S.FeedbackUserEmail>
+              {allReportList?.map(dt => (
+                <S.FeedbackUserEmail>{dt.email}</S.FeedbackUserEmail>
+              ))}
               <S.FeedbackUserText>adcghghgegda</S.FeedbackUserText>
             </S.FeedbackCard>
           </Grid>

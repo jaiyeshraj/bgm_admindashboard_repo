@@ -20,13 +20,14 @@ const AccessCodes = props => {
   const editData = props?.location?.state;
   console.log('editData :', editData);
 
+  const [companyIds, setCompanyIds] = useState('');
+  console.log('companyIds', companyIds);
+
   const [departmentIds, setDepartmentIds] = useState('');
   console.log('departmentIds', departmentIds);
 
-  // const dropdowns = ['HCL ', 'samsung'];
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
   console.log(allCompanyList, 'allCompanyList');
-  // const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
 
   const allDepartmentList = useSelector(state => state.auth.allDepartmentList);
   console.log(allDepartmentList, 'allDepartmentList');
@@ -36,8 +37,8 @@ const AccessCodes = props => {
   }, []);
 
   useEffect(() => {
-    dispatch(AuthActions.listAllDepartmentRequest());
-  }, []);
+    dispatch(AuthActions.listAllDepartmentRequest({ id: companyIds }));
+  }, [companyIds]);
 
   const onFormSubmit = () => {};
 
@@ -65,7 +66,15 @@ const AccessCodes = props => {
                     <TranslationMessage id="drop_companyId" />
                   </S.Title>
 
-                  <select name="cars" id="cars" onChange={e => console.log(e.target.value)} style={{ padding: '8px', borderRadius: '6px' }}>
+                  <select
+                    name="cars"
+                    id="cars"
+                    onChange={e => {
+                      console.log(e.target.value);
+                      setCompanyIds(e.target.value);
+                    }}
+                    style={{ padding: '8px', borderRadius: '6px' }}
+                  >
                     {allCompanyList?.map(opt => (
                       <option value={opt?._id}>{opt?.name}</option>
                     ))}

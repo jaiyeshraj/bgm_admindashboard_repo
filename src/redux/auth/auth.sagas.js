@@ -163,6 +163,7 @@ export function* deleteDepartment({ payload }) {
 /*************************************************/
 
 export function* listAllDepartment({ payload }) {
+  console.log(payload, 'fryjhedfyjndfx');
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
@@ -183,6 +184,7 @@ export function* listAllDepartment({ payload }) {
 /*************************************************/
 
 export function* listAllCompany({ payload }) {
+  console.log(payload, 'lkjbkjh');
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
@@ -726,6 +728,26 @@ export function* deleteVideo({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* getAllReport({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getAllReport, payload);
+    console.log(response, 'reporteeee');
+    yield put(AuthActions.getAllReportSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getAllReportFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -774,6 +796,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.GETONE_VIDEO_REQ, getOneVideo),
     yield takeLatest(AuthActionTypes.EDIT_VIDEO_REQ, editVideo),
     yield takeLatest(AuthActionTypes.DELETE_VIDEO_REQ, deleteVideo),
+    yield takeLatest(AuthActionTypes.GETALL_REPORT_REQ, getAllReport),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }

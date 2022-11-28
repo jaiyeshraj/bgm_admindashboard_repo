@@ -493,6 +493,22 @@ export const refreshTokenFailure = () => ({
   payload: null,
 });
 
+// getAll Report
+export const getAllReportRequest = payload => ({
+  type: AuthActionTypes.GETALL_REPORT_REQ,
+  payload: payload,
+});
+
+export const getAllReportSuccess = user => ({
+  type: AuthActionTypes.GETALL_REPORT_SUC,
+  payload: user,
+});
+
+export const getAllReportFailure = error => ({
+  type: AuthActionTypes.GETALL_REPORT_FAIL,
+  payload: error,
+});
+
 // Toggle
 export const setToggle = () => ({
   type: AuthActionTypes.SET_TOGGLE,
