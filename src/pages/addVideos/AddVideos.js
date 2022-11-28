@@ -35,22 +35,6 @@ const AddVideos = props => {
   const videoUploader = React.useRef(null);
   const [uploadVideo, setUploadVideo] = useState([]);
 
-  const handleVideoUpload = e => {
-    const file = e.target.files[0];
-
-    if (file) {
-      const reader = new FileReader();
-      const { current } = uploadedVideo;
-      current.file = file;
-      reader.onload = () => {
-        current.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-      setUploadVideo(file);
-    }
-    dispatch(AuthActions.createUploadVideoRequest(uploadVideo));
-  };
-
   const initialValues = {
     title: editData ? editData?.title : '',
   };
@@ -64,7 +48,8 @@ const AddVideos = props => {
     const formData = new FormData();
     formData.append('title', values.title);
     formData.append('date', values.startDate);
-    formData.append('video', 'lkhdglpkdjsgkldfgkslzk');
+    formData.append('video', uploadVideo.path);
+    formData.append('videoDuration', uploadVideo.videoDuration);
     if (editData) {
       console.log('Edit step 2');
       dispatch(
@@ -82,6 +67,27 @@ const AddVideos = props => {
     }
 
     resetForm();
+  };
+
+  const onChangefunc = e => {
+    let files = e.target.files;
+    console.log('data files', files);
+    const file = e.target.files[0];
+
+    if (file) {
+      const reader = new FileReader();
+      const { current } = uploadedVideo;
+      current.file = file;
+      reader.onload = () => {
+        current.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      setUploadVideo(file);
+    }
+    const formData = new FormData();
+    formData.append('file', files[0]);
+    setUploadVideo(files);
+    dispatch(AuthActions.createUploadVideoRequest({ formData }));
   };
 
   return (
@@ -112,7 +118,7 @@ const AddVideos = props => {
               <S.Head>Upload Video</S.Head>
               <S.UploadContent onClick={() => videoUploader.current.click()}>
                 <S.UploadContentVideo ref={uploadedVideo} alt="video" src={UploadVideo} />
-                <input hidden type="file" name="video" accept="video/*" onChange={handleVideoUpload} ref={videoUploader} />
+                <input hidden type="file" name="file" onChange={e => onChangefunc(e)} ref={videoUploader} />
               </S.UploadContent>
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />

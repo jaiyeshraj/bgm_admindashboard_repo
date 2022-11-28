@@ -588,8 +588,8 @@ export function* uploadVideo({ payload }) {
 
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload);
-    const response = yield call(ApiCollections.uploadVideo, payload);
+    console.log('payload.data', payload.formData);
+    const response = yield call(ApiCollections.uploadVideo, payload.formData);
     yield put(AuthActions.createUploadVideoSuccess(response));
     yield put(AuthActions.loadingStop());
   } catch (error) {

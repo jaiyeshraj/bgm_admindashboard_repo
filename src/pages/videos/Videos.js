@@ -91,7 +91,6 @@ const Videos = () => {
             <S.tr>
               <S.td>{x.title}</S.td>
               <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="companylogo-img" />
-              {/* <S.td>{x.image}</S.td> */}
               <S.td>{x.date}</S.td>
 
               <S.td>
