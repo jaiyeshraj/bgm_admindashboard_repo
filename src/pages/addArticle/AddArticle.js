@@ -6,7 +6,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 
 //component
 import Layout from 'components/layout/Layout';
-import { Formik, setNestedObjectValues } from 'formik';
+import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 
@@ -25,12 +25,6 @@ const AddArticle = () => {
     const content = [...contentVal, []];
     setContentVal(content);
   };
-
-  // const handleContentChange = (onChangevalue, i) => {
-  //   const contentdata = [...contentVal];
-  //   contentdata[i] = onChangevalue.target.value;
-  //   setVal(contentdata);
-  // };
 
   const handleContentdelete = i => {
     const deleteContentVal = [...contentVal];

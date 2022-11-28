@@ -94,16 +94,16 @@ const Videos = () => {
               <S.td>{x.date}</S.td>
 
               <S.td>
-                <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editVideo(x)} />
+                <S.ActionDiv>
+                  <AiOutlineEdit color={'#2196f3'} size={18} onClick={() => editVideo(x)} style={{ marginRight: '16px' }} />
                   <AiOutlineDelete
-                    size={18}
                     color={'#ff1931'}
+                    size={18}
                     onClick={() => {
                       deleteItem(x._id);
                     }}
                   />
-                </S.actionDiv>
+                </S.ActionDiv>
               </S.td>
             </S.tr>
           ))}

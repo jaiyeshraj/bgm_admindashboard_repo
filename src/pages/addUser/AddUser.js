@@ -1,16 +1,14 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addUser.styles';
-import { useDispatch, useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
-import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddUsers = () => {
+const AddUser = () => {
   const intl = useIntl();
 
   const initialValues = {
@@ -30,9 +28,6 @@ const AddUsers = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'addUser' })}>
-      {/* <S.Heading>
-        <TranslationMessage id="heading.contact" />
-      </S.Heading> */}
       <S.FormContainer>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
@@ -78,11 +73,11 @@ const AddUsers = () => {
                 </S.LabelDiv>
                 <S.FormInput>
                   <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
                     type="email"
+                    error={errors.email}
                     name="email"
                     value={values.email}
-                    error={errors.email}
                     onChange={handleChange}
                     placeholder={intl.formatMessage({ id: 'ph.email' })}
                   />
@@ -95,10 +90,10 @@ const AddUsers = () => {
                 </S.LabelDiv>
                 <S.FormInput>
                   <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    style={{ borderRadius: '8px', padding: '12px 12px', border: '1px solid grey', width: '70%' }}
                     type="text"
-                    name="accessCode"
                     value={values.accessCode}
+                    name="accessCode"
                     error={errors.accessCode}
                     onChange={handleChange}
                     placeholder={intl.formatMessage({ id: 'ph.accesscode' })}
@@ -129,4 +124,4 @@ const AddUsers = () => {
   );
 };
 
-export default AddUsers;
+export default AddUser;
