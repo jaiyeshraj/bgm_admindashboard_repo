@@ -2,15 +2,20 @@ import React, { useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './users.styles';
 import Pagination from '@material-ui/lab/Pagination';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
+
+//ROUTES
+import { ADD_USER } from '../../routes/routes';
 
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 import { MdVerified, MdCancel } from 'react-icons/md';
 
 const Users = () => {
   const intl = useIntl();
+  const history = useHistory();
 
   const names = ['User Name', 'Email Address', 'Gender', 'Verified', 'Actions'];
   const [page, setPage] = useState(1);
@@ -57,6 +62,17 @@ const Users = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'users' })}>
+      <S.buttonContainer>
+        <input
+          type="text"
+          value=""
+          name="keyword"
+          placeholder="Search"
+          style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          onChange={() => {}}
+        />
+        <S.button onClick={() => history.push(ADD_USER)}>Add User</S.button>
+      </S.buttonContainer>
       <S.table className="table">
         <thead className="table-th">
           <S.tr>

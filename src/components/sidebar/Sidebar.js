@@ -8,7 +8,7 @@ import { useHistory } from 'react-router-dom';
 import LogoOne from 'assets/images/logo.svg';
 
 //route
-import { ROOT, USERS, DEPARTMENT, FEEDBACK, ACCESSCODES, ARTICLE, USER_INFORMATION, COMPANY, CONTACT_DETAILS, VIDEOS, ADMIN } from 'routes/routes';
+import { ROOT, USERS, DEPARTMENT, REPORT, ACCESSCODES, ARTICLE, USER_INFORMATION, COMPANY, CONTACT_DETAILS, VIDEOS, ADMIN } from 'routes/routes';
 
 //icon
 import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo, MdVideoLibrary } from 'react-icons/md';
@@ -78,8 +78,8 @@ const Sidebar = () => {
     },
     {
       src: <RiFeedbackLine />,
-      title: intl.formatMessage({ id: 'feedback' }),
-      route: FEEDBACK,
+      title: intl.formatMessage({ id: 'report' }),
+      route: REPORT,
     },
   ];
 

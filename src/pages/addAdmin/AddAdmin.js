@@ -3,7 +3,6 @@ import { useIntl } from 'react-intl';
 import * as S from './addAdmin.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
-import Multiselect from 'multiselect-react-dropdown';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -16,6 +15,9 @@ const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
+  const getAdminList = useSelector(state => state.auth.getAdminList);
+  console.log(getAdminList, 'getAdminList');
+
   const getOneAdmin = useSelector(state => state.auth.getOneAdmin);
   console.log('getOneAdmin', getOneAdmin);
 
@@ -23,8 +25,8 @@ const AddAdmin = props => {
   const editData = props?.location?.state;
   console.log('editData :', editData);
 
-  const dropdowns = ['HCL ', 'samsung'];
-  const [selectCategory, setSelectCategory] = useState(editData ? [editData?.difficultyLevel] : 'Select');
+  const [companyIds, setCompanyIds] = useState('');
+  console.log('companyIds', companyIds);
 
   useEffect(() => {
     dispatch(AuthActions.getOneAdminRequest());
@@ -36,6 +38,14 @@ const AddAdmin = props => {
     email: editData ? editData?.email : '',
     password: editData ? editData?.password : '',
   };
+
+  const allCompanyList = useSelector(state => state.auth.allCompanyList);
+  console.log(allCompanyList, 'allCompanyList');
+
+  useEffect(() => {
+    dispatch(AuthActions.listAllCompanyRequest());
+  }, []);
+
   const validationSchema = Yup.object({
     firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -44,17 +54,18 @@ const AddAdmin = props => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
-    console.log(values, '');
+    console.log(values, 'lkhbkljhlk');
     const formData = new FormData();
 
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
     formData.append('email', values.email);
+
     if (!editData) {
       formData.append('password', values.password);
     }
 
-    formData.append('companyId', 'lkhdglpkdjsgkldfgkslzk');
+    formData.append('companyId', companyIds);
 
     console.log(values.firstName, values.firstName, 'values.email', 'values.password');
     console.log('error', 'errsss');
@@ -141,7 +152,21 @@ const AddAdmin = props => {
                   <S.Title>
                     <TranslationMessage id="drop_companyId" />
                   </S.Title>
-                  <Multiselect singleSelect isObject={false} onSelect={setSelectCategory} options={dropdowns} selectedValues={[selectCategory]} />
+                  <select
+                    name="companyId"
+                    onChange={e => {
+                      console.log(e.target.value);
+                      setCompanyIds(e.target.value);
+                    }}
+                    style={{ padding: '8px', borderRadius: '6px' }}
+                  >
+                    <option value="">Select company</option>
+                    {allCompanyList?.map(opt => (
+                      <option selected value={opt?._id}>
+                        {opt?.name}
+                      </option>
+                    ))}
+                  </select>
                 </Grid>
               </S.DropContainer>
               <S.Button type="submit">

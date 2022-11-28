@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addDepartment.styles';
 import { useDispatch, useSelector } from 'react-redux';
@@ -14,6 +14,8 @@ import * as AuthActions from 'redux/auth/auth.actions';
 const AddDepartment = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const [companyIds, setCompanyIds] = useState('');
+  console.log('companyIds', companyIds);
 
   const getOneDepartment = useSelector(state => state.auth.getOneDepartment);
   console.log('getOneDepartment', getOneDepartment);
@@ -48,7 +50,7 @@ const AddDepartment = props => {
     console.log(values, '');
     const formData = new FormData();
     formData.append('name', values.name);
-    formData.append('companyId', 'lkhdglpkdjsgkldfgkslzk');
+    formData.append('companyId', companyIds);
     formData.append('departmentCode', values.departmentCode);
     console.log(values.name, values.companyId, 'values.departmentCode');
     console.log('error', 'errsss');
@@ -115,9 +117,11 @@ const AddDepartment = props => {
                     name="companyId"
                     onChange={e => {
                       console.log(e.target.value);
+                      setCompanyIds(e.target.value);
                     }}
                     style={{ padding: '8px', borderRadius: '6px' }}
                   >
+                    <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
                       <option value={opt?._id}>{opt?.name}</option>
                     ))}

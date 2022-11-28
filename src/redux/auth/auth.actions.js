@@ -111,6 +111,22 @@ export const deleteDepartmentFailure = error => ({
   payload: error,
 });
 
+// LIST ALL DEPARTMENT
+export const listAllDepartmentRequest = payload => ({
+  type: AuthActionTypes.LIST_AllDPT_REQ,
+  payload: payload,
+});
+
+export const listAllDepartmentSuccess = user => ({
+  type: AuthActionTypes.LIST_AllDPT_SUC,
+  payload: user,
+});
+
+export const listAllDepartmentFailure = error => ({
+  type: AuthActionTypes.LIST_AllDPT_FAIL,
+  payload: error,
+});
+
 // LIST ALL COMPANY
 export const listAllCompanyRequest = payload => ({
   type: AuthActionTypes.LIST_AllCOMP_REQ,
@@ -447,6 +463,22 @@ export const editVideoFailure = error => ({
   payload: error,
 });
 
+// DELETE VIDEO
+export const deleteVideoRequest = payload => ({
+  type: AuthActionTypes.DELETE_VIDEO_REQ,
+  payload: payload,
+});
+
+export const deleteVideoSuccess = user => ({
+  type: AuthActionTypes.DELETE_VIDEO_SUC,
+  payload: user,
+});
+
+export const deleteVideoFailure = error => ({
+  type: AuthActionTypes.DELETE_VIDEO_FAIL,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQ,
@@ -459,6 +491,38 @@ export const refreshTokenSuccess = () => ({
 export const refreshTokenFailure = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_FAIL,
   payload: null,
+});
+
+// getAll Report
+export const getAllReportRequest = payload => ({
+  type: AuthActionTypes.GETALL_REPORT_REQ,
+  payload: payload,
+});
+
+export const getAllReportSuccess = user => ({
+  type: AuthActionTypes.GETALL_REPORT_SUC,
+  payload: user,
+});
+
+export const getAllReportFailure = error => ({
+  type: AuthActionTypes.GETALL_REPORT_FAIL,
+  payload: error,
+});
+
+// create Access
+export const createAccessRequest = payload => ({
+  type: AuthActionTypes.CREATE_ACCESS_REQ,
+  payload: payload,
+});
+
+export const createAccessSuccess = user => ({
+  type: AuthActionTypes.CREATE_ACCESS_SUC,
+  payload: user,
+});
+
+export const createAccessFailure = error => ({
+  type: AuthActionTypes.CREATE_ACCESS_FAIL,
+  payload: error,
 });
 
 // Toggle

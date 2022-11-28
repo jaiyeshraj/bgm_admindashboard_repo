@@ -46,13 +46,7 @@ const Article = () => {
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
-                  <AiOutlineDelete
-                    size={18}
-                    color={'#ff1931'}
-                    // onClick={() => {
-                    //   deleteItem(x._id);
-                    // }}
-                  />
+                  <AiOutlineDelete size={18} color={'#ff1931'} />
                 </S.actionDiv>
               </S.td>
             </S.tr>

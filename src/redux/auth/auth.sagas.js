@@ -162,7 +162,29 @@ export function* deleteDepartment({ payload }) {
 
 /*************************************************/
 
+export function* listAllDepartment({ payload }) {
+  console.log(payload, 'fryjhedfyjndfx');
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listAllDepartment, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.listAllDepartmentSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listAllDepartmentFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* listAllCompany({ payload }) {
+  console.log(payload, 'lkjbkjh');
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
@@ -566,8 +588,7 @@ export function* uploadVideo({ payload }) {
 
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload);
-    const response = yield call(ApiCollections.uploadVideo, payload);
+    const response = yield call(ApiCollections.uploadVideo, payload.formData);
     yield put(AuthActions.createUploadVideoSuccess(response));
     yield put(AuthActions.loadingStop());
   } catch (error) {
@@ -587,7 +608,6 @@ export function* createVideo({ payload }) {
 
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload);
     const response = yield call(ApiCollections.createVideo, payload.formData);
     yield put(AuthActions.createVideoSuccess(response));
     yield put(AuthActions.loadingStop());
@@ -616,9 +636,7 @@ export function* createVideo({ payload }) {
 export function* listVideo({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload);
     const response = yield call(ApiCollections.listVideo, payload);
-    console.log(response, 'rexxxsss');
     yield put(AuthActions.listVideoSuccess(response?.data));
     yield put(AuthActions.loadingStop());
   } catch (error) {
@@ -677,6 +695,81 @@ export function* editVideo({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* deleteVideo({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.deleteVideo, payload.data);
+    if (response && response.success) {
+      payload.functionStateUpdate();
+    }
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.deleteVideoSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.deleteVideoFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* getAllReport({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    const response = yield call(ApiCollections.getAllReport, payload);
+    yield put(AuthActions.getAllReportSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getAllReportFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* createAccess({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    const response = yield call(ApiCollections.createAccess, payload.formData);
+    yield put(AuthActions.createAccessSuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createAccessFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -702,6 +795,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.GETONE_DEPT_REQ, getOneDepartment),
     yield takeLatest(AuthActionTypes.EDIT_DEPT_REQ, editDepartment),
     yield takeLatest(AuthActionTypes.DELETE_DEPT_REQ, deleteDepartment),
+    yield takeLatest(AuthActionTypes.LIST_AllDPT_REQ, listAllDepartment),
     yield takeLatest(AuthActionTypes.LIST_AllCOMP_REQ, listAllCompany),
     yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQ, createCompany),
     yield takeLatest(AuthActionTypes.LIST_COMPANY_REQ, listCompany),
@@ -723,6 +817,9 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.LIST_VIDEO_REQ, listVideo),
     yield takeLatest(AuthActionTypes.GETONE_VIDEO_REQ, getOneVideo),
     yield takeLatest(AuthActionTypes.EDIT_VIDEO_REQ, editVideo),
+    yield takeLatest(AuthActionTypes.DELETE_VIDEO_REQ, deleteVideo),
+    yield takeLatest(AuthActionTypes.GETALL_REPORT_REQ, getAllReport),
+    yield takeLatest(AuthActionTypes.CREATE_ACCESS_REQ, createAccess),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }

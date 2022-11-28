@@ -98,7 +98,7 @@ const Admin = () => {
             <S.tr>
               <S.td>{x.firstName}</S.td>
               <S.td>{x.lastName}</S.td>
-              <S.td>{x.companyId}</S.td>
+              <S.td>{x._id}</S.td>
               <S.td>{x.email}</S.td>
               <S.td>
                 <S.actionDiv>

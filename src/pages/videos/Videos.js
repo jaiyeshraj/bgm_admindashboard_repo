@@ -4,6 +4,8 @@ import * as S from './videos.styles';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Pagination from '@material-ui/lab/Pagination';
+import CustomModal from 'components/modal/Modal';
+import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -20,12 +22,39 @@ const Videos = () => {
 
   const names = ['Title', 'Video', 'Date', 'Actions'];
 
+  const [show, setShow] = useState(false);
+
   const getVideoList = useSelector(state => state.auth.getVideoList);
   console.log(getVideoList, 'getVideoList');
 
   const [page, setPage] = useState(1);
   const changePage = (_selected, value) => {
     setPage(value);
+  };
+
+  const handleCancel = () => setShow(false);
+  const [videoId, setVideoId] = useState('');
+  console.log(videoId, 'videoId');
+
+  const deleteItem = val => {
+    setVideoId(val);
+    setShow(true);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listVideoRequest());
+    };
+
+    dispatch(
+      AuthActions.deleteVideoRequest({
+        data: {
+          id: videoId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
   };
 
   const editVideo = editData => {
@@ -38,6 +67,13 @@ const Videos = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'videos' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleOk={handleDelete}
+        handleCancel={handleCancel}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_VIDEOS)}>Add Videos</S.button>
       </S.buttonContainer>
@@ -54,14 +90,20 @@ const Videos = () => {
           {getVideoList.map(x => (
             <S.tr>
               <S.td>{x.title}</S.td>
-              <S.td>{x.video}</S.td>
+              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="companylogo-img" />
               <S.td>{x.date}</S.td>
 
               <S.td>
-                <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editVideo(x)} />
-                  <AiOutlineDelete size={18} color={'#ff1931'} />
-                </S.actionDiv>
+                <S.ActionDiv>
+                  <AiOutlineEdit color={'#2196f3'} size={18} onClick={() => editVideo(x)} style={{ marginRight: '16px' }} />
+                  <AiOutlineDelete
+                    color={'#ff1931'}
+                    size={18}
+                    onClick={() => {
+                      deleteItem(x._id);
+                    }}
+                  />
+                </S.ActionDiv>
               </S.td>
             </S.tr>
           ))}

@@ -38,3 +38,16 @@ export const verifiedDiv = styled.div`
 export const Pagination = styled.div`
   margin-top: 20px;
 `;
+export const button = styled.button`
+  background-color: #0990a6;
+  color: white;
+  height: 40px;
+  border-radius: 5px;
+  font-family: 'Inter';
+  margin-top: 46px;
+`;
+export const buttonContainer = styled.div`
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 20px 30px 0px;
+`;

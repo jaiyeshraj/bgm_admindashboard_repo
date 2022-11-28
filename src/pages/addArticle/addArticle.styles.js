@@ -87,3 +87,7 @@ export const Form = styled.form`
   background: white;
   margin-top: 50px;
 `;
+export const editInputContainer = styled.div`
+  color: white;
+  margin: 35px 0px;
+`;
