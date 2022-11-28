@@ -3,7 +3,6 @@ import { useIntl } from 'react-intl';
 import * as S from './accessCodes.styles';
 import { Grid } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
-import Multiselect from 'multiselect-react-dropdown';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -40,14 +39,12 @@ const AccessCodes = props => {
     dispatch(AuthActions.listAllDepartmentRequest({ id: companyIds }));
   }, [companyIds]);
 
-  // const onFormSubmit = () => {};
   const onFormSubmit = (values, { resetForm }) => {
     console.log(values, '');
     const formData = new FormData();
     formData.append('length', values.length);
     formData.append('compId', companyIds);
     formData.append('deptId', departmentIds);
-    console.log(values.length, companyIds, departmentIds, 'fgdsagcigiwudegqwudu');
     console.log('error', 'errsss');
 
     dispatch(
