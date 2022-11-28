@@ -45,6 +45,7 @@ const ApiCollections = {
   editVideo: params => client.imgPut(`super-admin/video/modify/${params.id}`, params.data),
   deleteVideo: params => client.delete(`super-admin/video/remove/${params.id}`),
   getAllReport: params => client.get(`super-admin/contact/feedback/list?page=1&limit=2`, params),
+  createAccess: params => client.imgPost(`super-admin/access-code/save`, params),
 };
 
 export { FILE_BASE_URL };

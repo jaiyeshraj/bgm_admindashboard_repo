@@ -748,6 +748,35 @@ export function* getAllReport({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* createAccess({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.createAccess, payload.formData);
+    yield put(AuthActions.createAccessSuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createAccessFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -797,6 +826,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.EDIT_VIDEO_REQ, editVideo),
     yield takeLatest(AuthActionTypes.DELETE_VIDEO_REQ, deleteVideo),
     yield takeLatest(AuthActionTypes.GETALL_REPORT_REQ, getAllReport),
+    yield takeLatest(AuthActionTypes.CREATE_ACCESS_REQ, createAccess),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }

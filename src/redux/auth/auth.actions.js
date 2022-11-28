@@ -509,6 +509,22 @@ export const getAllReportFailure = error => ({
   payload: error,
 });
 
+// create Access
+export const createAccessRequest = payload => ({
+  type: AuthActionTypes.CREATE_ACCESS_REQ,
+  payload: payload,
+});
+
+export const createAccessSuccess = user => ({
+  type: AuthActionTypes.CREATE_ACCESS_SUC,
+  payload: user,
+});
+
+export const createAccessFailure = error => ({
+  type: AuthActionTypes.CREATE_ACCESS_FAIL,
+  payload: error,
+});
+
 // Toggle
 export const setToggle = () => ({
   type: AuthActionTypes.SET_TOGGLE,

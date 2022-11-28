@@ -36,6 +36,7 @@ const INITIAL_STATE = {
   editVideo: [],
   deleteVideo: [],
   allReportList: [],
+  accessList: [],
 };
 
 /*************************************************/
@@ -207,6 +208,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         allReportList: action.payload,
+      };
+    case AuthActionTypes.CREATE_ACCESS_SUC:
+      return {
+        ...state,
+        accessList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

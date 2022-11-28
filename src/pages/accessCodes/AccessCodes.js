@@ -40,14 +40,33 @@ const AccessCodes = props => {
     dispatch(AuthActions.listAllDepartmentRequest({ id: companyIds }));
   }, [companyIds]);
 
-  const onFormSubmit = () => {};
+  // const onFormSubmit = () => {};
+  const onFormSubmit = (values, { resetForm }) => {
+    console.log(values, '');
+    const formData = new FormData();
+    formData.append('length', values.length);
+    formData.append('compId', companyIds);
+    formData.append('deptId', departmentIds);
+    console.log(values.length, companyIds, departmentIds, 'fgdsagcigiwudegqwudu');
+    console.log('error', 'errsss');
+
+    dispatch(
+      AuthActions.createAccessRequest({
+        formData,
+      })
+    );
+
+    resetForm();
+  };
 
   const initialValues = {
-    count: '',
+    length: '',
+    compId: '',
+    deptId: '',
   };
 
   const validationSchema = Yup.object({
-    count: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    length: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
   return (
@@ -67,13 +86,13 @@ const AccessCodes = props => {
                   </S.Title>
 
                   <select
-                    name="cars"
-                    id="cars"
+                    name="compId"
+                    id="compId"
                     onChange={e => {
                       console.log(e.target.value);
                       setCompanyIds(e.target.value);
                     }}
-                    style={{ padding: '8px', borderRadius: '6px' }}
+                    style={{ padding: '8px', borderRadius: '6px', width: '40%' }}
                   >
                     {allCompanyList?.map(opt => (
                       <option value={opt?._id}>{opt?.name}</option>
@@ -87,20 +106,19 @@ const AccessCodes = props => {
                     <TranslationMessage id="drop_deptId" />
                   </S.Title>
                   <select
-                    name="cars"
-                    id="cars"
+                    name="deptId"
+                    id="deptId"
                     onChange={e => {
                       console.log(e.target.value);
                       setDepartmentIds(e.target.value);
                     }}
-                    style={{ padding: '8px', borderRadius: '6px' }}
+                    style={{ padding: '8px', borderRadius: '6px', width: '40%' }}
                   >
                     <option value="">Select company</option>
                     {allDepartmentList?.map(opt => (
                       <option value={opt?._id}>{opt?.name}</option>
                     ))}
                   </select>
-                  {/* <Multiselect singleSelect isObject={false} options={dropdowns} onSelect={setSelectCategory} selectedValues={[selectCategory]} /> */}
                 </Grid>
               </S.dropInputContainer>
               <S.EditInputContainer>
@@ -108,15 +126,15 @@ const AccessCodes = props => {
                   <TranslationMessage id="code_required" />
                 </S.Title>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '20%', padding: '12px 12px' }}
                   type="number"
-                  name="count"
-                  value={values.count}
-                  error={errors.count}
+                  name="length"
+                  value={values.length}
+                  error={errors.length}
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.Accesscode' })}
                 />
-                <S.ErrorMessage>{errors.count}</S.ErrorMessage>
+                <S.ErrorMessage>{errors.length}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
