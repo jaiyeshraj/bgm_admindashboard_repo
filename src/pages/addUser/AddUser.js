@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addUser.styles';
 import { Grid } from '@material-ui/core';

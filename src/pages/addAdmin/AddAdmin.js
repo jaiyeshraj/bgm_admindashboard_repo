@@ -164,8 +164,8 @@ const AddAdmin = props => {
                     <TranslationMessage id="drop_companyName" />
                   </S.Title>
                   <select
-                    name="companyId"
                     value={companyIds}
+                    name="companyId"
                     onChange={e => {
                       console.log(e.target.value);
                       setCompanyIds(e.target.value);
