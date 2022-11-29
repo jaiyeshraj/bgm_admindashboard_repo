@@ -38,15 +38,17 @@ const AddVideos = props => {
   };
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    date: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    // date: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
-  const onFormSubmit = () => {
+  const onFormSubmit = (values, { resetForm }) => {
+    console.log(values, 'valuesss');
     const formData = new FormData();
+    console.log('uploadListVideo', uploadListVideo);
     formData.append('title', values.title);
-    formData.append('date', values.startDate);
-    formData.append('video', uploadListVideo.path);
-    formData.append('videoDuration', uploadListVideo.videoDuration);
+    formData.append('date', startDate);
+    formData.append('video', uploadListVideo.data.path);
+    formData.append('videoDuration', uploadListVideo.data.videoDuration);
     if (editData) {
       console.log('Edit step 2');
       dispatch(
@@ -105,7 +107,7 @@ const AddVideos = props => {
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.video' })}
                 />
-                <S.ErrorMessage>{errors.code}</S.ErrorMessage>
+                <S.ErrorMessage>{errors.title}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Select Date</S.Head>
@@ -122,9 +124,9 @@ const AddVideos = props => {
                 <input hidden type="file" name="file" onChange={e => onChangefunc(e)} ref={videoUploader} />
               </S.UploadContent>
 
-              <S.button type="submit">
+              <S.Button type="submit">
                 <TranslationMessage id="button.save" />
-              </S.button>
+              </S.Button>
             </S.Form>
           )}
         </Formik>

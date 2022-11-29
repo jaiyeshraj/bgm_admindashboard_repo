@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const button = styled.button`
+export const Button = styled.button`
 border: 0;
 color: #fff;
 width: 10%;
@@ -62,9 +62,9 @@ export const UploadContentVideo = styled.img`
 `;
 
 export const UploadContentVideoPlayer = styled.video`
-  width: 90%;
+  width: 100%;
   cursor: pointer;
-  height: 90%;
+  height: 100%;
 `;
 export const Head = styled.h1`
   font-size: 18px;

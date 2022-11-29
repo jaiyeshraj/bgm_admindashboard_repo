@@ -26,6 +26,16 @@ const Company = () => {
   console.log('getCompanyList', getCompanyList);
   const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
 
+  // const [searchName, setSearchName] = useState('');
+  // const [searchField, setSearchField] = useState('');
+  // const [searchShow, setSearchShow] = useState(false);
+
+  const [searchInput, setSearchInput] = useState('');
+
+  const searchItems = searchValue => {
+    setSearchInput(searchValue);
+  };
+
   const [show, setShow] = useState(false);
 
   const handleCancel = () => setShow(false);
@@ -61,9 +71,13 @@ const Company = () => {
     history.push({ pathname: ADD_COMPANY, state: editData });
   };
 
+  // useEffect(() => {
+  //   dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit }));
+  // }, []);
+
   useEffect(() => {
-    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit }));
-  }, []);
+    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: '' }));
+  }, [page]);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'company' })}>
@@ -73,6 +87,17 @@ const Company = () => {
         handleOk={handleDelete}
         handleCancel={handleCancel}
         heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
+      <input
+        type="text"
+        // value=""
+        // name="keyword"
+        placeholder="Search"
+        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+        onChange={e => {
+          console.log(e.target.value, 'googg');
+          searchItems(e.target.value);
+        }}
       />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_COMPANY)}>Add Company Details</S.button>
@@ -90,7 +115,6 @@ const Company = () => {
           {getCompanyList?.map(x => (
             <S.tr>
               <S.td>{x.name}</S.td>
-              {/* <S.td>{x.logo}</S.td> */}
               <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.logo)} alt="companylogo-img" />
               <S.td>{x.companyCode}</S.td>
               <S.td>{x.colorCode}</S.td>

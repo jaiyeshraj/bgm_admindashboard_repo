@@ -50,7 +50,7 @@
   "placeholder.pwd": "Password",
   "dashboard": "Overview",
   "department": "Department",
-  "drop_companyId": "Select Company Id",
+  "drop_companyName": "Select Company",
   "drop_deptId": "Select Department Id",
   "report": "Report",
   "challenges": "Challenges",

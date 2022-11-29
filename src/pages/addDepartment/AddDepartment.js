@@ -16,7 +16,6 @@ const AddDepartment = props => {
   const dispatch = useDispatch();
   const [companyIds, setCompanyIds] = useState('');
   console.log('companyIds', companyIds);
-  const [editcompanyIds, setEditCompanyIds] = useState('');
 
   const getOneDepartment = useSelector(state => state.auth.getOneDepartment);
   console.log('getOneDepartment', getOneDepartment);
@@ -118,7 +117,7 @@ const AddDepartment = props => {
               <S.DropInputContainer>
                 <Grid item xs={4}>
                   <S.title>
-                    <TranslationMessage id="drop_companyId" />
+                    <TranslationMessage id="drop_companyName" />
                   </S.title>
                   <select
                     name="companyId"
@@ -131,7 +130,7 @@ const AddDepartment = props => {
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option selected={opt?._id === editData.companyId} value={opt?._id}>
+                      <option selected={opt?._id === companyIds} value={opt?._id}>
                         {opt?.name}
                       </option>
                     ))}
