@@ -15,10 +15,7 @@ const AddUser = () => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  const [departmentIds, setDepartmentIds] = useState('');
-
   const DeptUsersList = useSelector(state => state.auth.DeptUsersList);
-  console.log(DeptUsersList, 'DeptUsersList');
 
   useEffect(() => {
     dispatch(AuthActions.ListAllDeptUsersRequest());
@@ -103,7 +100,6 @@ const AddUser = () => {
                     id="deptId"
                     onChange={e => {
                       console.log(e.target.value);
-                      setDepartmentIds(e.target.value);
                     }}
                     style={{ padding: '8px', borderRadius: '6px', width: '50%' }}
                   >

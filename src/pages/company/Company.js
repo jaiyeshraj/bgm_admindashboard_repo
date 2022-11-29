@@ -26,10 +26,6 @@ const Company = () => {
   console.log('getCompanyList', getCompanyList);
   const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
 
-  // const [searchName, setSearchName] = useState('');
-  // const [searchField, setSearchField] = useState('');
-  // const [searchShow, setSearchShow] = useState(false);
-
   const handleChange = e => {
     console.log(e.target.value, 'eeee');
     dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: e.target.value }));
@@ -86,8 +82,6 @@ const Company = () => {
       />
       <input
         type="text"
-        // value=""
-        // name="keyword"
         placeholder="Search"
         style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
         onChange={e => handleChange(e)}
