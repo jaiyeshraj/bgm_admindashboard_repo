@@ -37,6 +37,7 @@ const INITIAL_STATE = {
   deleteVideo: [],
   allReportList: [],
   accessList: [],
+  DeptUsersList: [],
 };
 
 /*************************************************/
@@ -213,6 +214,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         accessList: action.payload,
+      };
+    case AuthActionTypes.LIST_USERDEPT_SUC:
+      return {
+        ...state,
+        DeptUsersList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

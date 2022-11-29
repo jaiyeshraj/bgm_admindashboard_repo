@@ -16,6 +16,7 @@ const AddDepartment = props => {
   const dispatch = useDispatch();
   const [companyIds, setCompanyIds] = useState('');
   console.log('companyIds', companyIds);
+  const [editcompanyIds, setEditCompanyIds] = useState('');
 
   const getOneDepartment = useSelector(state => state.auth.getOneDepartment);
   console.log('getOneDepartment', getOneDepartment);
@@ -23,6 +24,12 @@ const AddDepartment = props => {
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
   console.log('editData :', editData);
+
+  useEffect(() => {
+    if (editData) {
+      setCompanyIds(editData.companyId);
+    }
+  }, [editData]);
 
   useEffect(() => {
     dispatch(AuthActions.getOneDepartmentRequest());
@@ -115,6 +122,7 @@ const AddDepartment = props => {
                   </S.title>
                   <select
                     name="companyId"
+                    value={companyIds}
                     onChange={e => {
                       console.log(e.target.value);
                       setCompanyIds(e.target.value);
@@ -123,7 +131,7 @@ const AddDepartment = props => {
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option value={opt?._id}>{opt?.name}</option>
+                      <option selected={opt?._id === editData.companyId}>{opt?.name}</option>
                     ))}
                   </select>
                 </Grid>

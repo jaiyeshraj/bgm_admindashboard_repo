@@ -51,7 +51,7 @@ export const UploadContent = styled.div`
   position: relative;
   border: 1px dashed #ced4da;
   flex-direction: column;
-  width: 20%;
+  width: 15%;
 `;
 
 export const UploadContentVideo = styled.img`
@@ -62,8 +62,9 @@ export const UploadContentVideo = styled.img`
 `;
 
 export const UploadContentVideoPlayer = styled.video`
-  width: 100%;
+  width: 90%;
   cursor: pointer;
+  height: 90%;
 `;
 export const Head = styled.h1`
   font-size: 18px;
@@ -71,7 +72,6 @@ export const Head = styled.h1`
   font-weight: 100;
 `;
 export const EditInnerContainer = styled.div`
-  // width: 370px;
   width: 50%;
   position: relative;
   top: -80px;

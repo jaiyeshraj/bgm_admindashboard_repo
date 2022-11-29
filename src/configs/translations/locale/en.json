@@ -29,6 +29,7 @@
   "ph.desc": "Enter Description",
   "ph.colorCode": "Select Color Code",
   "ph.code": "Enter Company Code ",
+  "ph.accessCode":"Enter Access Code",
   "ph.CompanyName": "Enter Company Name",
   "ph.DepartmentName": "Enter Department Name",
   "ph.CompanyId": "Enter Company Id",
