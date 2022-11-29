@@ -131,7 +131,9 @@ const AddDepartment = props => {
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option selected={opt?._id === editData.companyId}>{opt?.name}</option>
+                      <option selected={opt?._id === editData.companyId} value={opt?._id}>
+                        {opt?.name}
+                      </option>
                     ))}
                   </select>
                 </Grid>
