@@ -25,6 +25,12 @@ const AddDepartment = props => {
   console.log('editData :', editData);
 
   useEffect(() => {
+    if (editData) {
+      setCompanyIds(editData.companyId);
+    }
+  }, [editData]);
+
+  useEffect(() => {
     dispatch(AuthActions.getOneDepartmentRequest());
   }, []);
 
@@ -108,26 +114,29 @@ const AddDepartment = props => {
                 />
                 <S.ErrorMessage>{errors.departmentCode}</S.ErrorMessage>
               </S.EditInputContainer>
-              <S.DropInputContainer>
+              <S.dropInputContainer>
                 <Grid item xs={4}>
                   <S.title>
-                    <TranslationMessage id="drop_companyId" />
+                    <TranslationMessage id="drop_companyName" />
                   </S.title>
                   <select
                     name="companyId"
+                    value={companyIds}
+                    style={{ padding: '8px', borderRadius: '6px' }}
                     onChange={e => {
                       console.log(e.target.value);
                       setCompanyIds(e.target.value);
                     }}
-                    style={{ padding: '8px', borderRadius: '6px' }}
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option value={opt?._id}>{opt?.name}</option>
+                      <option selected={opt?._id === companyIds} value={opt?._id}>
+                        {opt?.name}
+                      </option>
                     ))}
                   </select>
                 </Grid>
-              </S.DropInputContainer>
+              </S.dropInputContainer>
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>

@@ -32,11 +32,18 @@ const AddAdmin = props => {
     dispatch(AuthActions.getOneAdminRequest());
   }, []);
 
+  useEffect(() => {
+    if (editData) {
+      setCompanyIds(editData.companyId);
+    }
+  }, [editData]);
+
   const initialValues = {
     firstName: editData ? editData?.firstName : '',
     lastName: editData ? editData?.lastName : '',
     email: editData ? editData?.email : '',
     password: editData ? editData?.password : '',
+    companyId: editData ? editData?.companyId : '',
   };
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
@@ -56,10 +63,12 @@ const AddAdmin = props => {
   const onFormSubmit = (values, { resetForm }) => {
     console.log(values, 'lkhbkljhlk');
     const formData = new FormData();
-
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
-    formData.append('email', values.email);
+
+    if (!editData) {
+      formData.append('password', values.email);
+    }
 
     if (!editData) {
       formData.append('password', values.password);
@@ -121,16 +130,18 @@ const AddAdmin = props => {
                 <S.ErrorMessage>{errors.lastName}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
-                  type="email"
-                  name="email"
-                  value={values.email}
-                  error={errors.email}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.email' })}
-                />
-                <S.ErrorMessage>{errors.email}</S.ErrorMessage>
+                {!editData && (
+                  <input
+                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    type="email"
+                    name="email"
+                    value={values.email}
+                    error={errors.email}
+                    onChange={handleChange}
+                    placeholder={intl.formatMessage({ id: 'ph.email' })}
+                  />
+                )}
+                {!editData && <S.ErrorMessage>{errors.email}</S.ErrorMessage>}
               </S.EditInputContainer>
               <S.EditInputContainer>
                 {!editData && (
@@ -150,9 +161,10 @@ const AddAdmin = props => {
               <S.DropContainer>
                 <Grid item xs={4}>
                   <S.Title>
-                    <TranslationMessage id="drop_companyId" />
+                    <TranslationMessage id="drop_companyName" />
                   </S.Title>
                   <select
+                    value={companyIds}
                     name="companyId"
                     onChange={e => {
                       console.log(e.target.value);
@@ -162,7 +174,7 @@ const AddAdmin = props => {
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option selected value={opt?._id}>
+                      <option selected={opt?._id === companyIds} value={opt?._id}>
                         {opt?.name}
                       </option>
                     ))}

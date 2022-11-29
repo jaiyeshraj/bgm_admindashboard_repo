@@ -20,7 +20,7 @@ const Videos = () => {
   const dispatch = useDispatch();
   const history = useHistory();
 
-  const names = ['Title', 'Video', 'Date', 'Actions'];
+  const names = ['First Name', 'Last Name', 'Title', 'Video', 'Date', 'Actions'];
 
   const [show, setShow] = useState(false);
 
@@ -89,6 +89,8 @@ const Videos = () => {
         <tbody className="table-body">
           {getVideoList.map(x => (
             <S.tr>
+              <S.td>{x.uploaderFirstName}</S.td>
+              <S.td>{x.uploaderLastName}</S.td>
               <S.td>{x.title}</S.td>
               <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="companylogo-img" />
               <S.td>{x.date}</S.td>

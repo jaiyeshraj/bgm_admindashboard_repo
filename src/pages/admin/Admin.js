@@ -33,7 +33,7 @@ const Admin = () => {
   const [adminId, setAdminId] = useState('');
   console.log(adminId, 'adminId');
 
-  const names = ['Frist Name', 'Last Name', 'company Id', 'Email Address', 'Actions'];
+  const names = ['Frist Name', 'Last Name', 'company Id', 'Email Address', 'Status', 'Active', 'Date', 'Actions'];
 
   const editAdmin = editData => {
     history.push({ pathname: ADD_ADMIN, state: editData });
@@ -100,6 +100,9 @@ const Admin = () => {
               <S.td>{x.lastName}</S.td>
               <S.td>{x._id}</S.td>
               <S.td>{x.email}</S.td>
+              <S.td>{x.status}</S.td>
+              <S.td>{x.active}</S.td>
+              <S.td>{x.date}</S.td>
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} color={'#2196f3'} size={18} onClick={() => editAdmin(x)} />

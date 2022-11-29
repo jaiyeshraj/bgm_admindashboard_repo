@@ -10,6 +10,7 @@
   "ph.Accesscode": "Enter total number of code required",
   "ph.lastName": "Enter Last Name",
   "ph.colorCode": "Select Color Code",
+  "ph.accessCode":"Enter Access Code",
   "ph.phone": "Enter Contact Number",
   "ph.video": "Enter Video Title",
   "ph.website": "Enter Website",
@@ -76,7 +77,7 @@
   "Add_Video": "Add Video",
   "Add_Department": "Add Department Details",
   "Add_Admin": "Add Admin Details",
-  "drop_companyId": "Select Company Id",
+  "drop_companyName": "Select Company",
   "drop_deptId": "Select Department Id",
   "code_required":"Total Codes Required",
   "department": "Department"

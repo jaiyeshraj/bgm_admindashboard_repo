@@ -26,6 +26,11 @@ const Company = () => {
   console.log('getCompanyList', getCompanyList);
   const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
 
+  const handleChange = e => {
+    console.log(e.target.value, 'eeee');
+    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: e.target.value }));
+  };
+
   const [show, setShow] = useState(false);
 
   const handleCancel = () => setShow(false);
@@ -33,7 +38,8 @@ const Company = () => {
   console.log(companyId, 'companytId');
 
   const changePage = (_selected, value) => {
-    setPage(value);
+    console.log('changePage', value);
+    setPage(Number(value));
   };
 
   const deleteItem = val => {
@@ -62,8 +68,8 @@ const Company = () => {
   };
 
   useEffect(() => {
-    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit }));
-  }, []);
+    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: '' }));
+  }, [page]);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'company' })}>
@@ -73,6 +79,12 @@ const Company = () => {
         handleOk={handleDelete}
         handleCancel={handleCancel}
         heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
+      <input
+        type="text"
+        placeholder="Search"
+        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+        onChange={e => handleChange(e)}
       />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_COMPANY)}>Add Company Details</S.button>
@@ -90,7 +102,6 @@ const Company = () => {
           {getCompanyList?.map(x => (
             <S.tr>
               <S.td>{x.name}</S.td>
-              {/* <S.td>{x.logo}</S.td> */}
               <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.logo)} alt="companylogo-img" />
               <S.td>{x.companyCode}</S.td>
               <S.td>{x.colorCode}</S.td>

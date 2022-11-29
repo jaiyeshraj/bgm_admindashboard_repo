@@ -525,6 +525,22 @@ export const createAccessFailure = error => ({
   payload: error,
 });
 
+// LIST DEPARTMENT ADMIN USERS
+export const ListAllDeptUsersRequest = payload => ({
+  type: AuthActionTypes.LIST_USERDEPT_REQ,
+  payload: payload,
+});
+
+export const ListAllDeptUsersSuccess = user => ({
+  type: AuthActionTypes.LIST_USERDEPT_SUC,
+  payload: user,
+});
+
+export const ListAllDeptUsersFailure = error => ({
+  type: AuthActionTypes.LIST_USERDEPT_FAIL,
+  payload: error,
+});
+
 // Toggle
 export const setToggle = () => ({
   type: AuthActionTypes.SET_TOGGLE,
