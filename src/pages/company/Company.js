@@ -30,10 +30,9 @@ const Company = () => {
   // const [searchField, setSearchField] = useState('');
   // const [searchShow, setSearchShow] = useState(false);
 
-  const [searchInput, setSearchInput] = useState('');
-
-  const searchItems = searchValue => {
-    setSearchInput(searchValue);
+  const handleChange = e => {
+    console.log(e.target.value, 'eeee');
+    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: e.target.value }));
   };
 
   const [show, setShow] = useState(false);
@@ -43,7 +42,8 @@ const Company = () => {
   console.log(companyId, 'companytId');
 
   const changePage = (_selected, value) => {
-    setPage(value);
+    console.log('changePage', value);
+    setPage(Number(value));
   };
 
   const deleteItem = val => {
@@ -71,10 +71,6 @@ const Company = () => {
     history.push({ pathname: ADD_COMPANY, state: editData });
   };
 
-  // useEffect(() => {
-  //   dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit }));
-  // }, []);
-
   useEffect(() => {
     dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: '' }));
   }, [page]);
@@ -94,10 +90,7 @@ const Company = () => {
         // name="keyword"
         placeholder="Search"
         style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
-        onChange={e => {
-          console.log(e.target.value, 'googg');
-          searchItems(e.target.value);
-        }}
+        onChange={e => handleChange(e)}
       />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_COMPANY)}>Add Company Details</S.button>

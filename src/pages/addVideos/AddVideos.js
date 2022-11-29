@@ -38,7 +38,6 @@ const AddVideos = props => {
   };
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    // date: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
