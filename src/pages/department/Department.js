@@ -89,7 +89,7 @@ const Department = () => {
         />
         <Grid item xs={4}>
           <S.Title>
-            <TranslationMessage id="drop_companyId" />
+            <TranslationMessage id="drop_companyName" />
           </S.Title>
           <Multiselect singleSelect isObject={false} options={dropdowns} />
         </Grid>

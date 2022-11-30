@@ -18,6 +18,8 @@ const ApiCollections = {
   login: params => client.post('auth/login', params),
   createDepartment: params => client.imgPost(`super-admin/department/save`, params),
   listDepartment: params => client.get(`super-admin/department/list?page=1&limit=10`, params),
+  // listDepartment: params =>
+  //   client.get(`super-admin/department/list?page=${params.skip}&limit=${params.limit}&companyId=${params.keyword}&dname=${params.keyword}`),
   getOneDepartment: params => client.get(`super-admin/department/${params.id}`, params),
   editDepartment: params => client.imgPut(`super-admin/department/modify/${params.id}`, params.data),
   deleteDepartment: params => client.delete(`super-admin/department/remove/${params.id}`),
@@ -34,7 +36,8 @@ const ApiCollections = {
   editContact: params => client.imgPut(`super-admin/contact-support/modify/${params.id}`, params.data),
   deleteContact: params => client.delete(`super-admin/contact-support/remove/${params.id}`),
   createAdmin: params => client.imgPost(`super-admin/admin/save`, params),
-  listAdmin: params => client.get(`super-admin/admin/list?page=1&limit=10`, params),
+  // listAdmin: params => client.get(`super-admin/admin/list?page=1&limit=10`, params),
+  listAdmin: params => client.get(`super-admin/admin/list?page=${params.skip}&limit=${params.limit}`, params),
   getOneAdmin: params => client.get(`super-admin/admin/${params.id}`, params),
   editAdmin: params => client.imgPut(`super-admin/admin/modify/${params.id}`, params.data),
   deleteAdmin: params => client.delete(`super-admin/admin/remove/${params.id}`),
