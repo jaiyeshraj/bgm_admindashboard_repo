@@ -525,6 +525,22 @@ export const createAccessFailure = error => ({
   payload: error,
 });
 
+// upload Image webinar
+export const UpImageWebRequest = payload => ({
+  type: AuthActionTypes.CREATE_UPIMAGE_REQ,
+  payload: payload,
+});
+
+export const UpImageWebSuccess = user => ({
+  type: AuthActionTypes.CREATE_UPIMAGE_SUC,
+  payload: user,
+});
+
+export const UpImageWebFailure = error => ({
+  type: AuthActionTypes.CREATE_UPIMAGE_FAIL,
+  payload: error,
+});
+
 // LIST DEPARTMENT ADMIN USERS
 export const ListAllDeptUsersRequest = payload => ({
   type: AuthActionTypes.LIST_USERDEPT_REQ,

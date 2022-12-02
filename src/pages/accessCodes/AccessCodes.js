@@ -70,7 +70,7 @@ const AccessCodes = () => {
               <S.dropInputContainer>
                 <Grid item xs={4}>
                   <S.Title>
-                    <TranslationMessage id="drop_companyId" />
+                    <TranslationMessage id="drop_companyName" />
                   </S.Title>
 
                   <select
