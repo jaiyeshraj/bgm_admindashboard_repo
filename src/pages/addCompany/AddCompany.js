@@ -11,6 +11,7 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import UploadImage from 'assets/images/uploadImg.svg';
 
 const AddCompany = props => {
   const intl = useIntl();
@@ -34,6 +35,7 @@ const AddCompany = props => {
   const imageUploader = React.useRef(null);
 
   const [uploadImg, setUploadImg] = useState([]);
+
   const [showColor, setShowColor] = useState(false);
   const handleChangeComplete = color => {
     console.log(color, 'hexxxx');
@@ -58,6 +60,7 @@ const AddCompany = props => {
   const initialValues = {
     name: editData ? editData?.name : '',
     companyCode: editData ? editData?.companyCode : '',
+    logo: '',
   };
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -87,9 +90,28 @@ const AddCompany = props => {
         })
       );
     }
-
     resetForm();
   };
+
+  // const onChangefunc = e => {
+  //   let files = e.target.files;
+  //   const file = e.target.files[0];
+
+  //   if (file) {
+  //     const reader = new FileReader();
+  //     const { current } = uploadedImage;
+  //     current.file = file;
+  //     reader.onload = evt => {
+  //       current.src = evt.target.result;
+  //     };
+  //     reader.readAsDataURL(file);
+  //     setUploadImg(file);
+  //   }
+  //   const formData = new FormData();
+  //   formData.append('file', files[0]);
+  //   setUploadImg(files);
+  //   dispatch(AuthActions.uploadCompImgRequest({ formData }));
+  // };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_company' })}>
@@ -124,11 +146,24 @@ const AddCompany = props => {
                 />
                 <S.ErrorMessage>{errors.companyCode}</S.ErrorMessage>
               </S.EditInputContainer>
-              <S.Head>Company Logo</S.Head>
+              <S.Head>Company Logo:</S.Head>
               <S.UploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : uploadImg} />
+                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
+
+              {/* <S.EditInputContainer>
+                <S.head>Upload Logo:</S.head>
+                <S.uploadContent onClick={() => imageUploader.current.click()}>
+                  <S.UploadContentImage alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                  <S.UploadContentImagePlayer
+                    style={uploadImg && uploadImg.length ? { display: 'block' } : { display: 'none' }}
+                    ref={uploadedImage}
+                    alt="image"
+                  />
+                  <input hidden type="file" name="file" onChange={e => onChangefunc(e)} ref={imageUploader} />
+                </S.uploadContent>
+              </S.EditInputContainer> */}
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Choose Color Code</S.Head>
                 <input

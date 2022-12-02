@@ -125,14 +125,14 @@ export const RequireField = styled.span`
   font-size: 12px;
   color: red;
 `;
-export const UploadContentVideo = styled.img`
+export const UploadContentImage = styled.img`
   height: 35px;
   opacity: 0.4;
   cursor: pointer;
   position: absolute;
 `;
-export const UploadContentVideoPlayer = styled.video`
-  width: 100%;
+export const UploadContentImagePlayer = styled.img`
+  width: 50%;
   cursor: pointer;
-  height: 100%;
+  height: 50%;
 `;

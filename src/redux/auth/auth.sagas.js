@@ -235,6 +235,26 @@ export function* createCompany({ payload }) {
 
 /*************************************************/
 
+export function* uploadCompImg({ payload }) {
+  console.log(payload, 'payloadCreate');
+
+  yield put(AuthActions.loadingStart());
+  try {
+    const response = yield call(ApiCollections.uploadCompImg, payload.formData);
+    yield put(AuthActions.uploadCompImgSuccess(response));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.uploadCompImgFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* listCompany({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -838,6 +858,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.LIST_AllDPT_REQ, listAllDepartment),
     yield takeLatest(AuthActionTypes.LIST_AllCOMP_REQ, listAllCompany),
     yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQ, createCompany),
+    yield takeLatest(AuthActionTypes.COMP_IMGUPLOAD_REQ, uploadCompImg),
     yield takeLatest(AuthActionTypes.LIST_COMPANY_REQ, listCompany),
     yield takeLatest(AuthActionTypes.GETONE_COMPANY_REQ, getOneCompany),
     yield takeLatest(AuthActionTypes.EDIT_COMPANY_REQ, editCompany),

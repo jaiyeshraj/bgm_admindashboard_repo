@@ -159,6 +159,22 @@ export const createCompanyFailure = error => ({
   payload: error,
 });
 
+// UPLOAD IMAGE COMPANY
+export const uploadCompImgRequest = payload => ({
+  type: AuthActionTypes.COMP_IMGUPLOAD_REQ,
+  payload: payload,
+});
+
+export const uploadCompImgSuccess = user => ({
+  type: AuthActionTypes.COMP_IMGUPLOAD_REQ,
+  payload: user,
+});
+
+export const uploadCompImgFailure = error => ({
+  type: AuthActionTypes.COMP_IMGUPLOAD_REQ,
+  payload: error,
+});
+
 // list Company
 export const listCompanyRequest = payload => ({
   type: AuthActionTypes.LIST_COMPANY_REQ,

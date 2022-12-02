@@ -84,3 +84,30 @@ export const Form = styled.form`
   background: white;
   margin-top: 50px;
 `;
+export const UploadContentImage = styled.img`
+  height: 35px;
+  opacity: 0.4;
+  cursor: pointer;
+  position: absolute;
+`;
+export const UploadContentImagePlayer = styled.img`
+  width: 50%;
+  cursor: pointer;
+  height: 50%;
+`;
+export const uploadContent = styled.div`
+  display: flex;
+  height: 8rem;
+  justify-content: center;
+  border-radius: 10px;
+  align-items: center;
+  position: relative;
+  border: 1px dashed #ced4da;
+  flex-direction: column;
+  width: 20%;
+`;
+export const head = styled.h1`
+  font-size: 18px;
+  font-family: Inter;
+  font-weight: 100;
+`;

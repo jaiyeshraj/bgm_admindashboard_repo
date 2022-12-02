@@ -4,7 +4,7 @@ import * as S from './addWebinar.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { Grid } from '@material-ui/core';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -68,21 +68,6 @@ const AddWebinar = () => {
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
 
-  //   const handleImageUpload = e => {
-  //     const [file] = e.target.files;
-
-  //     if (file) {
-  //       const reader = new FileReader();
-  //       const { current } = uploadedImage;
-  //       current.file = file;
-  //       reader.onload = event => {
-  //         current.src = event.target.result;
-  //       };
-  //       reader.readAsDataURL(file);
-  //       setUploadImg(...uploadImg, file);
-  //     }
-  //   };
-
   const initialValues = {
     title: '',
     link: '',
@@ -106,7 +91,7 @@ const AddWebinar = () => {
       reader.onload = evt => {
         current.src = evt.target.result;
       };
-      //   reader.readAsDataURL(file);
+      reader.readAsDataURL(file);
       setUploadImg(file);
     }
     const formData = new FormData();
@@ -124,21 +109,14 @@ const AddWebinar = () => {
         <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
-              {/* <S.EditInputContainer>
-                <S.head>Upload Image:</S.head>
-                <S.uploadContent onClick={() => imageUploader.current.click()}>
-                  <S.UploadContentImg ref={uploadedImage} alt="image" src={uploadImg} />
-                  <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
-                </S.uploadContent>
-              </S.EditInputContainer> */}
               <S.EditInputContainer>
                 <S.head>Upload Image:</S.head>
                 <S.uploadContent onClick={() => imageUploader.current.click()}>
-                  <S.UploadContentVideo alt="image" src={UploadImage} />
-                  <S.UploadContentVideoPlayer
+                  <S.UploadContentImage alt="image" src={UploadImage} />
+                  <S.UploadContentImagePlayer
                     style={uploadImg && uploadImg.length ? { display: 'block' } : { display: 'none' }}
                     ref={uploadedImage}
-                    alt="video"
+                    alt="image"
                   />
                   <input hidden type="file" name="file" onChange={e => onChangefunc(e)} ref={imageUploader} />
                 </S.uploadContent>
@@ -194,9 +172,9 @@ const AddWebinar = () => {
                 <Grid container spacing={3}>
                   <Grid item xs={12} style={{ alignContent: 'center', alignIitems: 'center' }}>
                     {/* <S.Title>
-                    <TranslationMessage id="description" />
-                    <S.RequireField>*</S.RequireField>
-                  </S.Title> */}
+                      <TranslationMessage id="description" />
+                      <S.RequireField>*</S.RequireField>
+                    </S.Title> */}
                     <S.head style={{ color: '#000' }}>
                       <TranslationMessage id="description" />
                     </S.head>

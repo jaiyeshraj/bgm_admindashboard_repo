@@ -39,6 +39,7 @@ const INITIAL_STATE = {
   accessList: [],
   DeptUsersList: [],
   uploadListImg: [],
+  uploadCompImg: [],
 };
 
 /*************************************************/
@@ -105,6 +106,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         companyList: action.payload,
+      };
+    case AuthActionTypes.COMP_IMGUPLOAD_SUC:
+      return {
+        ...state,
+        uploadCompImg: action.payload,
       };
     case AuthActionTypes.LIST_COMPANY_SUC:
       return {
