@@ -166,12 +166,12 @@ export const uploadCompImgRequest = payload => ({
 });
 
 export const uploadCompImgSuccess = user => ({
-  type: AuthActionTypes.COMP_IMGUPLOAD_REQ,
+  type: AuthActionTypes.COMP_IMGUPLOAD_SUC,
   payload: user,
 });
 
 export const uploadCompImgFailure = error => ({
-  type: AuthActionTypes.COMP_IMGUPLOAD_REQ,
+  type: AuthActionTypes.COMP_IMGUPLOAD_FAIL,
   payload: error,
 });
 

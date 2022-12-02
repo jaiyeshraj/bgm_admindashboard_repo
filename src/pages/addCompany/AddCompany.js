@@ -43,7 +43,11 @@ const AddCompany = props => {
   };
 
   const handleImageUpload = e => {
-    const [file] = e.target.files;
+    console.log(e, 'hexxxx');
+
+    // const [file] = e.target.files;
+    let files = e.target.files;
+    const file = e.target.files[0];
 
     if (file) {
       const reader = new FileReader();
@@ -55,6 +59,10 @@ const AddCompany = props => {
       reader.readAsDataURL(file);
       setUploadImg(file);
     }
+    const formData = new FormData();
+    formData.append('file', files[0]);
+    setUploadImg(files);
+    dispatch(AuthActions.uploadCompImgRequest({ formData }));
   };
 
   const initialValues = {
