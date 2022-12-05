@@ -31,30 +31,30 @@ const AddWebinar = () => {
     setVal(abc);
   };
 
-  const handleTxtChange = (onChangevalue, i) => {
+  const handleTextChange = (onChangevalue, i) => {
     const inputdata = [...val];
     inputdata[i] = onChangevalue.target.value;
     setVal(inputdata);
   };
 
-  const [introList, setIntroList] = useState([{ intro_question: '', intro_answer: '', id: 0 }]);
+  const [webList, setWebList] = useState([{ intro_question: '', intro_answer: '', id: 0 }]);
 
   const handleRemoveIntro = index => {
-    const list = [...introList];
+    const list = [...webList];
     list.splice(index, 1);
-    setIntroList(list);
+    setWebList(list);
     setDisable(false);
   };
 
   const handleInputChange = (e, index) => {
     const { name, value } = e.target;
     list[index][name] = value;
-    const list = [...introList];
-    setIntroList(list);
+    const list = [...webList];
+    setWebList(list);
   };
 
   const handleAddIntro = () => {
-    setIntroList([...introList, { intro_question: '', intro_answer: '', id: 0 }]);
+    setWebList([...webList, { intro_question: '', intro_answer: '', id: 0 }]);
     setDisable(false);
   };
   const handledelete = i => {
@@ -154,26 +154,26 @@ const AddWebinar = () => {
                 <DatePicker selected={endDate} onChange={date => setEndDate(date)} />
               </S.EditInputContainer>
 
-              <S.editInputContainer>
+              <S.editInputContainers>
                 <button onClick={() => handleAdd()}>Text</button>
                 {val.map((data, i) => {
                   return (
                     <div>
-                      <input value={data} type="text" onChange={e => handleTxtChange(e, i)} />
+                      <input value={data} type="text" onChange={e => handleTextChange(e, i)} />
                       <button onClick={() => handledelete(i)}>Remove</button>
                     </div>
                   );
                 })}
-              </S.editInputContainer>
+              </S.editInputContainers>
 
-              <S.editInputContainer>
+              <S.editInputContainers>
                 <Grid container spacing={3}>
                   <Grid item xs={12} style={{ alignContent: 'center', alignIitems: 'center' }}>
                     <S.head style={{ color: '#000' }}>
                       <TranslationMessage id="description" />
                     </S.head>
                   </Grid>
-                  {introList.map((x, i) => {
+                  {webList.map((x, i) => {
                     return (
                       <>
                         <Grid item xs={4}>
@@ -209,12 +209,12 @@ const AddWebinar = () => {
                           />
                         </Grid>
                         <S.InputField>
-                          {introList.length !== 1 && (
+                          {webList.length !== 1 && (
                             <S.IntroControl className="removeIntro" onClick={() => handleRemoveIntro(i)}>
                               <TranslationMessage id="remove" />
                             </S.IntroControl>
                           )}
-                          {introList.length - 1 === i && (
+                          {webList.length - 1 === i && (
                             <S.IntroControl className="addIntro" onClick={handleAddIntro}>
                               <TranslationMessage id="add" />
                             </S.IntroControl>
@@ -224,7 +224,7 @@ const AddWebinar = () => {
                     );
                   })}
                 </Grid>
-              </S.editInputContainer>
+              </S.editInputContainers>
 
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
