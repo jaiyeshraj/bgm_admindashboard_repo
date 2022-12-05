@@ -19,6 +19,7 @@ const Admin = () => {
   const history = useHistory();
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
+  const limit = 10;
 
   const changePage = (_selected, value) => {
     setPage(value);
@@ -61,8 +62,8 @@ const Admin = () => {
   };
 
   useEffect(() => {
-    dispatch(AuthActions.listAdminRequest());
-  }, []);
+    dispatch(AuthActions.listAdminRequest({ skip: page, limit: limit, keyword: '' }));
+  }, [page]);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'admin' })}>

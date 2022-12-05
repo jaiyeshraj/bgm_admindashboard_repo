@@ -22,6 +22,12 @@ const Company = () => {
   const [page, setPage] = useState(1);
   const limit = 10;
 
+  const totalCompanyCount = useSelector(state => state.auth.getCompanyList);
+
+  const totalPages_pre = totalCompanyCount / limit;
+
+  const totalPages = totalCompanyCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
   console.log('getCompanyList', getCompanyList);
   const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
@@ -35,7 +41,6 @@ const Company = () => {
 
   const handleCancel = () => setShow(false);
   const [companyId, setCompanyId] = useState('');
-  console.log(companyId, 'companytId');
 
   const changePage = (_selected, value) => {
     console.log('changePage', value);
@@ -103,6 +108,7 @@ const Company = () => {
             <S.tr>
               <S.td>{x.name}</S.td>
               <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.logo)} alt="companylogo-img" />
+              {console.log('data', x)}
               <S.td>{x.companyCode}</S.td>
               <S.td>{x.colorCode}</S.td>
 
@@ -123,7 +129,7 @@ const Company = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={3} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 10} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

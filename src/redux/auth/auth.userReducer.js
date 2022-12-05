@@ -38,6 +38,11 @@ const INITIAL_STATE = {
   allReportList: [],
   accessList: [],
   DeptUsersList: [],
+  uploadListImg: [],
+  uploadCompImg: [],
+  getArticleList: [],
+  deleteArticle: [],
+  getWebinarList: [],
 };
 
 /*************************************************/
@@ -104,6 +109,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         companyList: action.payload,
+      };
+    case AuthActionTypes.COMP_IMGUPLOAD_SUC:
+      return {
+        ...state,
+        uploadCompImg: action.payload,
       };
     case AuthActionTypes.LIST_COMPANY_SUC:
       return {
@@ -214,6 +224,26 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         accessList: action.payload,
+      };
+    case AuthActionTypes.LIST_ARTICLE_SUC:
+      return {
+        ...state,
+        getArticleList: action.payload,
+      };
+    case AuthActionTypes.DELETE_ARTICLE_SUC:
+      return {
+        ...state,
+        deleteArticle: action.payload,
+      };
+    case AuthActionTypes.LIST_WEBINAR_SUC:
+      return {
+        ...state,
+        getWebinarList: action.payload,
+      };
+    case AuthActionTypes.CREATE_UPIMAGE_SUC:
+      return {
+        ...state,
+        uploadListImg: action.payload,
       };
     case AuthActionTypes.LIST_USERDEPT_SUC:
       return {

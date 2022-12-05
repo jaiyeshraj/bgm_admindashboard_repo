@@ -1,10 +1,16 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './article.styles';
 import { useHistory } from 'react-router-dom';
+import CustomModal from 'components/modal/Modal';
+import Pagination from '@material-ui/lab/Pagination';
+import { getImageUrl } from '../../configs/utils';
+import { useDispatch, useSelector } from 'react-redux';
+import moment from 'moment';
 
 //component
 import Layout from 'components/layout/Layout';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 //ROUTES
 import { ADD_ARTICLE } from '../../routes/routes';
@@ -14,17 +20,73 @@ import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 const Article = () => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useDispatch();
+  const [page, setPage] = useState(1);
+  const limit = 10;
 
-  const names = ['Email Address', 'Phone Number', 'Website', 'Actions'];
+  const totalArticleCount = useSelector(state => state.auth.getCompanyList);
+  const totalPages_pre = totalArticleCount / limit;
+  const totalPages = totalArticleCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
-  const rows = [
-    { email: '', phone: '', website: '', actions: '' },
+  const getArticleList = useSelector(state => state.auth.getArticleList);
+  console.log('getArticleList', getArticleList);
+  const names = ['Company Name', 'Image', 'Title', 'Date', 'Status', 'Actions'];
 
-    { email: '', phone: '', website: '', actions: '' },
-  ];
+  const handleChange = e => {
+    console.log(e.target.value, 'eeee');
+    dispatch(AuthActions.listArticleRequest({ skip: page, limit: limit, keyword: e.target.value }));
+  };
+
+  const [show, setShow] = useState(false);
+
+  const handleCancel = () => setShow(false);
+  const [articleId, setArticleId] = useState('');
+
+  const deleteItem = val => {
+    setArticleId(val);
+    setShow(true);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listArticleRequest());
+    };
+
+    dispatch(
+      AuthActions.deleteArticleRequest({
+        data: {
+          id: articleId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
+  };
+
+  const changePage = (_selected, value) => {
+    console.log('changePage', value);
+    setPage(Number(value));
+  };
+
+  useEffect(() => {
+    dispatch(AuthActions.listArticleRequest({ skip: page, limit: limit, keyword: '' }));
+  }, [page]);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'article' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleCancel={handleCancel}
+        handleOk={handleDelete}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
+      <input
+        type="text"
+        placeholder="Search"
+        onChange={e => handleChange(e)}
+        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+      />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_ARTICLE)}>Add Articles</S.button>
       </S.buttonContainer>
@@ -38,21 +100,32 @@ const Article = () => {
         </thead>
 
         <tbody className="table-body">
-          {rows?.map(x => (
+          {getArticleList?.map(x => (
             <S.tr>
-              <S.td>{x.email}</S.td>
-              <S.td>{x.phone}</S.td>
-              <S.td>{x.website}</S.td>
+              <S.td>{x.writtenBy}</S.td>
+              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="Article-img" />
+              <S.td>{x.title}</S.td>
+              <S.td>{moment(x.date).format('MM/DD/YYYY')}</S.td>
+              <S.td>{x.status}</S.td>
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
-                  <AiOutlineDelete size={18} color={'#ff1931'} />
+                  <AiOutlineDelete
+                    size={18}
+                    color={'#ff1931'}
+                    onClick={() => {
+                      deleteItem(x._id);
+                    }}
+                  />
                 </S.actionDiv>
               </S.td>
             </S.tr>
           ))}
         </tbody>
       </S.table>
+      <S.Pagination>
+        <Pagination count={totalPages ? totalPages : 0} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+      </S.Pagination>
     </Layout>
   );
 };

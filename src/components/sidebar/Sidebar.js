@@ -8,12 +8,26 @@ import { useHistory } from 'react-router-dom';
 import LogoOne from 'assets/images/logo.svg';
 
 //route
-import { ROOT, USERS, DEPARTMENT, REPORT, ACCESSCODES, ARTICLE, USER_INFORMATION, COMPANY, CONTACT_DETAILS, VIDEOS, ADMIN } from 'routes/routes';
+import {
+  ROOT,
+  USERS,
+  DEPARTMENT,
+  REPORT,
+  ACCESSCODES,
+  ARTICLE,
+  USER_INFORMATION,
+  COMPANY,
+  CONTACT_DETAILS,
+  VIDEOS,
+  ADMIN,
+  WEBINAR,
+} from 'routes/routes';
 
 //icon
 import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo, MdVideoLibrary } from 'react-icons/md';
 import { HiOutlineUsers, HiOutlineOfficeBuilding } from 'react-icons/hi';
 import { AiOutlineHome } from 'react-icons/ai';
+import { BiWebcam } from 'react-icons/bi';
 import { RiFeedbackLine, RiContactsLine, RiAdminLine } from 'react-icons/ri';
 import { TbLockAccess } from 'react-icons/tb';
 
@@ -55,6 +69,11 @@ const Sidebar = () => {
       src: <MdOutlineArticle />,
       title: intl.formatMessage({ id: 'article' }),
       route: ARTICLE,
+    },
+    {
+      src: <BiWebcam />,
+      title: intl.formatMessage({ id: 'webinar' }),
+      route: WEBINAR,
     },
     {
       src: <MdVideoLibrary />,

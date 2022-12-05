@@ -11,6 +11,7 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import UploadImage from 'assets/images/uploadImg.svg';
 
 const AddCompany = props => {
   const intl = useIntl();
@@ -18,6 +19,9 @@ const AddCompany = props => {
 
   const getOneCompany = useSelector(state => state.auth.getOneCompany);
   console.log('getOneCompany', getOneCompany);
+
+  const uploadCompImg = useSelector(state => state.auth.uploadCompImg);
+  console.log('uploadCompImg', uploadCompImg);
 
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
@@ -34,6 +38,7 @@ const AddCompany = props => {
   const imageUploader = React.useRef(null);
 
   const [uploadImg, setUploadImg] = useState([]);
+
   const [showColor, setShowColor] = useState(false);
   const handleChangeComplete = color => {
     console.log(color, 'hexxxx');
@@ -41,7 +46,10 @@ const AddCompany = props => {
   };
 
   const handleImageUpload = e => {
-    const [file] = e.target.files;
+    console.log(e, 'hexxxx');
+
+    let files = e.target.files;
+    const file = e.target.files[0];
 
     if (file) {
       const reader = new FileReader();
@@ -53,11 +61,16 @@ const AddCompany = props => {
       reader.readAsDataURL(file);
       setUploadImg(file);
     }
+    const formData = new FormData();
+    formData.append('file', files[0]);
+    setUploadImg(files);
+    dispatch(AuthActions.uploadCompImgRequest({ formData }));
   };
 
   const initialValues = {
     name: editData ? editData?.name : '',
     companyCode: editData ? editData?.companyCode : '',
+    logo: '',
   };
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -69,7 +82,7 @@ const AddCompany = props => {
     const formData = new FormData();
     formData.append('name', values.name);
     formData.append('companyCode', values.companyCode);
-    formData.append('logo', uploadImg);
+    formData.append('logo', uploadCompImg.data.logoPath);
     formData.append('colorCode', background);
     console.log(editData, 'Edit step 1');
     if (editData) {
@@ -87,7 +100,6 @@ const AddCompany = props => {
         })
       );
     }
-
     resetForm();
   };
 
@@ -124,11 +136,12 @@ const AddCompany = props => {
                 />
                 <S.ErrorMessage>{errors.companyCode}</S.ErrorMessage>
               </S.EditInputContainer>
-              <S.Head>Company Logo</S.Head>
+              <S.Head>Company Logo:</S.Head>
               <S.UploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : uploadImg} />
+                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
+
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Choose Color Code</S.Head>
                 <input

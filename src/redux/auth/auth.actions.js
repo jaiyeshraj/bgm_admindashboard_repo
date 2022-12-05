@@ -159,6 +159,22 @@ export const createCompanyFailure = error => ({
   payload: error,
 });
 
+// UPLOAD IMAGE COMPANY
+export const uploadCompImgRequest = payload => ({
+  type: AuthActionTypes.COMP_IMGUPLOAD_REQ,
+  payload: payload,
+});
+
+export const uploadCompImgSuccess = user => ({
+  type: AuthActionTypes.COMP_IMGUPLOAD_SUC,
+  payload: user,
+});
+
+export const uploadCompImgFailure = error => ({
+  type: AuthActionTypes.COMP_IMGUPLOAD_FAIL,
+  payload: error,
+});
+
 // list Company
 export const listCompanyRequest = payload => ({
   type: AuthActionTypes.LIST_COMPANY_REQ,
@@ -522,6 +538,70 @@ export const createAccessSuccess = user => ({
 
 export const createAccessFailure = error => ({
   type: AuthActionTypes.CREATE_ACCESS_FAIL,
+  payload: error,
+});
+
+// list Article
+export const listArticleRequest = payload => ({
+  type: AuthActionTypes.LIST_ARTICLE_REQ,
+  payload: payload,
+});
+
+export const listArticleSuccess = user => ({
+  type: AuthActionTypes.LIST_ARTICLE_SUC,
+  payload: user,
+});
+
+export const listArticleFailure = error => ({
+  type: AuthActionTypes.LIST_ARTICLE_FAIL,
+  payload: error,
+});
+
+// DELETE VIDEO
+export const deleteArticleRequest = payload => ({
+  type: AuthActionTypes.DELETE_ARTICLE_REQ,
+  payload: payload,
+});
+
+export const deleteArticleSuccess = user => ({
+  type: AuthActionTypes.DELETE_ARTICLE_SUC,
+  payload: user,
+});
+
+export const deleteArticleFailure = error => ({
+  type: AuthActionTypes.DELETE_ARTICLE_FAIL,
+  payload: error,
+});
+
+// list Webinar
+export const listWebinarRequest = payload => ({
+  type: AuthActionTypes.LIST_WEBINAR_REQ,
+  payload: payload,
+});
+
+export const listWebinarSuccess = user => ({
+  type: AuthActionTypes.LIST_WEBINAR_SUC,
+  payload: user,
+});
+
+export const listWebinarFailure = error => ({
+  type: AuthActionTypes.LIST_WEBINAR_FAIL,
+  payload: error,
+});
+
+// upload Image webinar
+export const UpImageWebRequest = payload => ({
+  type: AuthActionTypes.CREATE_UPIMAGE_REQ,
+  payload: payload,
+});
+
+export const UpImageWebSuccess = user => ({
+  type: AuthActionTypes.CREATE_UPIMAGE_SUC,
+  payload: user,
+});
+
+export const UpImageWebFailure = error => ({
+  type: AuthActionTypes.CREATE_UPIMAGE_FAIL,
   payload: error,
 });
 

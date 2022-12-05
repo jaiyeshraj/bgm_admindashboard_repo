@@ -235,6 +235,26 @@ export function* createCompany({ payload }) {
 
 /*************************************************/
 
+export function* uploadCompImg({ payload }) {
+  console.log(payload, 'payloadCreate');
+
+  yield put(AuthActions.loadingStart());
+  try {
+    const response = yield call(ApiCollections.uploadCompImg, payload.formData);
+    yield put(AuthActions.uploadCompImgSuccess(response));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.uploadCompImgFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* listCompany({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -771,6 +791,95 @@ export function* createAccess({ payload }) {
 
 /*************************************************/
 
+export function* listArticle({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listArticle, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.listArticleSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listArticleFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* deleteArticle({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.deleteArticle, payload.data);
+    if (response && response.success) {
+      payload.functionStateUpdate();
+    }
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.deleteArticleSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.deleteArticleFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* listWebinar({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listWebinar, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.listWebinarSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listWebinarFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* uploadImgWeb({ payload }) {
+  console.log(payload, 'payloadCreate');
+
+  yield put(AuthActions.loadingStart());
+  try {
+    const response = yield call(ApiCollections.uploadImgWeb, payload.formData);
+    yield put(AuthActions.UpImageWebSuccess(response));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.UpImageWebFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* listAllUsersDept({ payload }) {
   console.log(payload, 'fryjhedfyjndfx');
   yield put(AuthActions.loadingStart());
@@ -818,6 +927,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.LIST_AllDPT_REQ, listAllDepartment),
     yield takeLatest(AuthActionTypes.LIST_AllCOMP_REQ, listAllCompany),
     yield takeLatest(AuthActionTypes.CREATE_COMPANY_REQ, createCompany),
+    yield takeLatest(AuthActionTypes.COMP_IMGUPLOAD_REQ, uploadCompImg),
     yield takeLatest(AuthActionTypes.LIST_COMPANY_REQ, listCompany),
     yield takeLatest(AuthActionTypes.GETONE_COMPANY_REQ, getOneCompany),
     yield takeLatest(AuthActionTypes.EDIT_COMPANY_REQ, editCompany),
@@ -840,6 +950,10 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.DELETE_VIDEO_REQ, deleteVideo),
     yield takeLatest(AuthActionTypes.GETALL_REPORT_REQ, getAllReport),
     yield takeLatest(AuthActionTypes.CREATE_ACCESS_REQ, createAccess),
+    yield takeLatest(AuthActionTypes.LIST_ARTICLE_REQ, listArticle),
+    yield takeLatest(AuthActionTypes.DELETE_ARTICLE_REQ, deleteArticle),
+    yield takeLatest(AuthActionTypes.LIST_WEBINAR_REQ, listWebinar),
+    yield takeLatest(AuthActionTypes.CREATE_UPIMAGE_REQ, uploadImgWeb),
     yield takeLatest(AuthActionTypes.LIST_USERDEPT_REQ, listAllUsersDept),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
