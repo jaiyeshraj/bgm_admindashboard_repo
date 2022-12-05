@@ -6,9 +6,6 @@ export const MainContactContainer = styled.div`
   margin: 0px 25px;
 `;
 
-export const LogoContainer = styled.div`
-  margin: 0px 25px;
-`;
 export const TextContainer = styled.div`
   font-family: 'Inter';
   font-weight: 600;
@@ -16,14 +13,7 @@ export const TextContainer = styled.div`
   line-height: 24px;
 `;
 
-export const button = styled.button`
-  background-color: #0990a6;
-  color: white;
-  height: 40px;
-  border-radius: 5px;
-  font-family: 'Inter';
-`;
-export const buttonContainer = styled.div`
+export const ButtonContainer = styled.div`
   display: flex;
   justify-content: flex-end;
   margin: 30px;
@@ -43,6 +33,18 @@ export const tr = styled.tr`
   font-size: 20px;
 `;
 
+export const LogoContainer = styled.div`
+  margin: 0px 25px;
+`;
+
+export const Button = styled.button`
+  background-color: #0990a6;
+  color: white;
+  height: 40px;
+  border-radius: 5px;
+  font-family: 'Inter';
+`;
+
 export const th = styled.th`
   text-align: center;
   border: 1px solid #dddddd;
@@ -60,9 +62,10 @@ export const table = styled.table`
 export const actionDiv = styled.div`
   cursor: pointer;
 `;
-export const verifiedDiv = styled.div`
-  cursor: pointer;
-`;
+
 export const Pagination = styled.div`
   margin-top: 20px;
+`;
+export const verifiedDiv = styled.div`
+  cursor: pointer;
 `;

@@ -39,13 +39,6 @@ const AddWebinar = () => {
 
   const [introList, setIntroList] = useState([{ intro_question: '', intro_answer: '', id: 0 }]);
 
-  const handleInputChange = (e, index) => {
-    const { name, value } = e.target;
-    const list = [...introList];
-    list[index][name] = value;
-    setIntroList(list);
-  };
-
   const handleRemoveIntro = index => {
     const list = [...introList];
     list.splice(index, 1);
@@ -53,17 +46,22 @@ const AddWebinar = () => {
     setDisable(false);
   };
 
+  const handleInputChange = (e, index) => {
+    const { name, value } = e.target;
+    list[index][name] = value;
+    const list = [...introList];
+    setIntroList(list);
+  };
+
   const handleAddIntro = () => {
     setIntroList([...introList, { intro_question: '', intro_answer: '', id: 0 }]);
     setDisable(false);
   };
-
   const handledelete = i => {
     const deleteVal = [...val];
     deleteVal.splice(i, 1);
     setVal(deleteVal);
   };
-  console.log(val, 'data');
 
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
@@ -111,7 +109,7 @@ const AddWebinar = () => {
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
                 <S.head>Upload Image:</S.head>
-                <S.uploadContent onClick={() => imageUploader.current.click()}>
+                <S.UploadContent onClick={() => imageUploader.current.click()}>
                   <S.UploadContentImage alt="image" src={UploadImage} />
                   <S.UploadContentImagePlayer
                     style={uploadImg && uploadImg.length ? { display: 'block' } : { display: 'none' }}
@@ -119,7 +117,7 @@ const AddWebinar = () => {
                     alt="image"
                   />
                   <input hidden type="file" name="file" onChange={e => onChangefunc(e)} ref={imageUploader} />
-                </S.uploadContent>
+                </S.UploadContent>
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <input
@@ -171,10 +169,6 @@ const AddWebinar = () => {
               <S.editInputContainer>
                 <Grid container spacing={3}>
                   <Grid item xs={12} style={{ alignContent: 'center', alignIitems: 'center' }}>
-                    {/* <S.Title>
-                      <TranslationMessage id="description" />
-                      <S.RequireField>*</S.RequireField>
-                    </S.Title> */}
                     <S.head style={{ color: '#000' }}>
                       <TranslationMessage id="description" />
                     </S.head>
@@ -205,12 +199,12 @@ const AddWebinar = () => {
                               id: 'answer',
                             })}
                             name="intro_answer"
-                            value={x.intro_answer}
                             error={errors.intro_answer}
+                            value={x.intro_answer}
                             onChange={e => {
                               handleInputChange(e, i);
-                              handleChange(e);
                               setDisable(false);
+                              handleChange(e);
                             }}
                           />
                         </Grid>

@@ -52,9 +52,9 @@ const Webinar = () => {
         style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
         onChange={e => handleChange(e)}
       />
-      <S.buttonContainer>
-        <S.button onClick={() => history.push(ADD_WEBINAR)}>Add Webinar</S.button>
-      </S.buttonContainer>
+      <S.ButtonContainer>
+        <S.Button onClick={() => history.push(ADD_WEBINAR)}>Add Webinar</S.Button>
+      </S.ButtonContainer>
       <S.table className="table">
         <thead className="table-th">
           <S.tr>

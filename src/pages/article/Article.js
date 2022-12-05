@@ -77,15 +77,15 @@ const Article = () => {
       <CustomModal
         confirmBtn
         show={show}
-        handleOk={handleDelete}
         handleCancel={handleCancel}
+        handleOk={handleDelete}
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
       <input
         type="text"
         placeholder="Search"
-        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
         onChange={e => handleChange(e)}
+        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
       />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_ARTICLE)}>Add Articles</S.button>

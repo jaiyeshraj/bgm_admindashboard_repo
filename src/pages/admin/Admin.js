@@ -61,10 +61,6 @@ const Admin = () => {
     setShow(false);
   };
 
-  // useEffect(() => {
-  //   dispatch(AuthActions.listAdminRequest());
-  // }, []);
-
   useEffect(() => {
     dispatch(AuthActions.listAdminRequest({ skip: page, limit: limit, keyword: '' }));
   }, [page]);

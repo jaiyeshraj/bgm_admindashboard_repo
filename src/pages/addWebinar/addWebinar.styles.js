@@ -35,15 +35,12 @@ export const InputField = styled.div`
   font-size: 16px;
 `;
 
-export const LabelDiv = styled.div`
-  top: 35px;
-`;
 export const FormInput = styled.div`
   left: 15%;
   top: 5px;
 }
 `;
-export const uploadContent = styled.div`
+export const UploadContent = styled.div`
   display: flex;
   height: 8rem;
   justify-content: center;
@@ -66,12 +63,6 @@ export const head = styled.h1`
   font-weight: 100;
 `;
 
-export const ErrorMessage = styled.p`
-  font-size: 12px;
-  color: red;
-  margin-top: 5px;
-`;
-
 export const EditInnerContainer = styled.div`
   width: 50%;
   position: relative;
@@ -88,6 +79,11 @@ export const Form = styled.form`
 export const editInputContainer = styled.div`
   color: white;
   margin: 35px 0px;
+`;
+export const ErrorMessage = styled.p`
+  font-size: 12px;
+  color: red;
+  margin-top: 5px;
 `;
 
 export const Title = styled.h2`
