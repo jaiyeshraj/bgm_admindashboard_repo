@@ -811,6 +811,26 @@ export function* listArticle({ payload }) {
 
 /*************************************************/
 
+export function* listWebinar({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listWebinar, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.listWebinarSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listWebinarFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* uploadImgWeb({ payload }) {
   console.log(payload, 'payloadCreate');
 
@@ -902,6 +922,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.GETALL_REPORT_REQ, getAllReport),
     yield takeLatest(AuthActionTypes.CREATE_ACCESS_REQ, createAccess),
     yield takeLatest(AuthActionTypes.LIST_ARTICLE_REQ, listArticle),
+    yield takeLatest(AuthActionTypes.LIST_WEBINAR_REQ, listWebinar),
     yield takeLatest(AuthActionTypes.CREATE_UPIMAGE_REQ, uploadImgWeb),
     yield takeLatest(AuthActionTypes.LIST_USERDEPT_REQ, listAllUsersDept),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),

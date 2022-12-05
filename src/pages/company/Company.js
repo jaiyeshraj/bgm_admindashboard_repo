@@ -22,11 +22,11 @@ const Company = () => {
   const [page, setPage] = useState(1);
   const limit = 10;
 
-  const totalRitualCount = useSelector(state => state.auth.getCompanyList);
+  const totalCompanyCount = useSelector(state => state.auth.getCompanyList);
 
-  const totalPages_pre = totalRitualCount / limit;
+  const totalPages_pre = totalCompanyCount / limit;
 
-  const totalPages = totalRitualCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages = totalCompanyCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
   console.log('getCompanyList', getCompanyList);

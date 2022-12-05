@@ -41,6 +41,7 @@ const INITIAL_STATE = {
   uploadListImg: [],
   uploadCompImg: [],
   getArticleList: [],
+  getWebinarList: [],
 };
 
 /*************************************************/
@@ -227,6 +228,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         getArticleList: action.payload,
+      };
+    case AuthActionTypes.LIST_WEBINAR_SUC:
+      return {
+        ...state,
+        getWebinarList: action.payload,
       };
     case AuthActionTypes.CREATE_UPIMAGE_SUC:
       return {

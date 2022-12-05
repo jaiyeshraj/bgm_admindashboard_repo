@@ -7,6 +7,7 @@ import { Grid } from '@material-ui/core';
 import CustomModal from 'components/modal/Modal';
 import Multiselect from 'multiselect-react-dropdown';
 import Pagination from '@material-ui/lab/Pagination';
+import moment from 'moment';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -67,7 +68,7 @@ const Department = () => {
     history.push({ pathname: ADD_DEPARTMENT, state: editData });
   };
 
-  const names = ['Department Name', 'Company Id', 'Department Code', 'Actions'];
+  const names = ['Department Name', 'Company Id', 'Department Code', 'Created At', 'Actions'];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
@@ -109,6 +110,7 @@ const Department = () => {
             <S.td>{x.name}</S.td>
             <S.td>{x.companyId}</S.td>
             <S.td>{x.departmentCode}</S.td>
+            <S.td>{moment(x.createdAt).format('MM/DD/YYYY')}</S.td>
 
             <S.td>
               <S.actionDiv>

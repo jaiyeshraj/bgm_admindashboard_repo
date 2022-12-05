@@ -63,3 +63,6 @@ export const actionDiv = styled.div`
 export const verifiedDiv = styled.div`
   cursor: pointer;
 `;
+export const Pagination = styled.div`
+  margin-top: 20px;
+`;

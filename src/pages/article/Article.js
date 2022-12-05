@@ -6,6 +6,7 @@ import { useHistory } from 'react-router-dom';
 import Pagination from '@material-ui/lab/Pagination';
 import { getImageUrl } from '../../configs/utils';
 import { useDispatch, useSelector } from 'react-redux';
+import moment from 'moment';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -73,7 +74,7 @@ const Article = () => {
               <S.td>{x.writtenBy}</S.td>
               <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="Article-img" />
               <S.td>{x.title}</S.td>
-              <S.td>{x.date}</S.td>
+              <S.td>{moment(x.date).format('MM/DD/YYYY')}</S.td>
               <S.td>{x.status}</S.td>
               <S.td>
                 <S.actionDiv>

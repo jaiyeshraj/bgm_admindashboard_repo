@@ -557,6 +557,22 @@ export const listArticleFailure = error => ({
   payload: error,
 });
 
+// list Webinar
+export const listWebinarRequest = payload => ({
+  type: AuthActionTypes.LIST_WEBINAR_REQ,
+  payload: payload,
+});
+
+export const listWebinarSuccess = user => ({
+  type: AuthActionTypes.LIST_WEBINAR_SUC,
+  payload: user,
+});
+
+export const listWebinarFailure = error => ({
+  type: AuthActionTypes.LIST_WEBINAR_FAIL,
+  payload: error,
+});
+
 // upload Image webinar
 export const UpImageWebRequest = payload => ({
   type: AuthActionTypes.CREATE_UPIMAGE_REQ,
