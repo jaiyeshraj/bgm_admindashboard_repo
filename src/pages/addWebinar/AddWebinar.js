@@ -37,7 +37,7 @@ const AddWebinar = () => {
     setVal(inputdata);
   };
 
-  const [webList, setWebList] = useState([{ intro_question: '', intro_answer: '', id: 0 }]);
+  const [webList, setWebList] = useState([{ textWeb: '', para_web: '', id: 0 }]);
 
   const handleRemoveIntro = index => {
     const list = [...webList];
@@ -54,7 +54,7 @@ const AddWebinar = () => {
   };
 
   const handleAddIntro = () => {
-    setWebList([...webList, { intro_question: '', intro_answer: '', id: 0 }]);
+    setWebList([...webList, { textWeb: '', para_web: '', id: 0 }]);
     setDisable(false);
   };
   const handledelete = i => {
@@ -182,9 +182,9 @@ const AddWebinar = () => {
                             placeholder={intl.formatMessage({
                               id: 'question',
                             })}
-                            name="intro_question"
-                            value={x.intro_question}
-                            error={errors.intro_question}
+                            name="textWeb"
+                            value={x.textWeb}
+                            error={errors.textWeb}
                             onChange={e => {
                               handleInputChange(e, i);
                               handleChange(e);
@@ -198,9 +198,9 @@ const AddWebinar = () => {
                             placeholder={intl.formatMessage({
                               id: 'answer',
                             })}
-                            name="intro_answer"
-                            error={errors.intro_answer}
-                            value={x.intro_answer}
+                            name="para_web"
+                            error={errors.para_web}
+                            value={x.para_web}
                             onChange={e => {
                               handleInputChange(e, i);
                               setDisable(false);
