@@ -557,6 +557,22 @@ export const listArticleFailure = error => ({
   payload: error,
 });
 
+// DELETE VIDEO
+export const deleteArticleRequest = payload => ({
+  type: AuthActionTypes.DELETE_ARTICLE_REQ,
+  payload: payload,
+});
+
+export const deleteArticleSuccess = user => ({
+  type: AuthActionTypes.DELETE_ARTICLE_SUC,
+  payload: user,
+});
+
+export const deleteArticleFailure = error => ({
+  type: AuthActionTypes.DELETE_ARTICLE_FAIL,
+  payload: error,
+});
+
 // list Webinar
 export const listWebinarRequest = payload => ({
   type: AuthActionTypes.LIST_WEBINAR_REQ,

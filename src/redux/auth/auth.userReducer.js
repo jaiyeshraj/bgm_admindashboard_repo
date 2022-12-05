@@ -41,6 +41,7 @@ const INITIAL_STATE = {
   uploadListImg: [],
   uploadCompImg: [],
   getArticleList: [],
+  deleteArticle: [],
   getWebinarList: [],
 };
 
@@ -228,6 +229,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         getArticleList: action.payload,
+      };
+    case AuthActionTypes.DELETE_ARTICLE_SUC:
+      return {
+        ...state,
+        deleteArticle: action.payload,
       };
     case AuthActionTypes.LIST_WEBINAR_SUC:
       return {

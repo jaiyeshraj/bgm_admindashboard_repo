@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './article.styles';
 import { useHistory } from 'react-router-dom';
-// import CustomModal from 'components/modal/Modal';
+import CustomModal from 'components/modal/Modal';
 import Pagination from '@material-ui/lab/Pagination';
 import { getImageUrl } from '../../configs/utils';
 import { useDispatch, useSelector } from 'react-redux';
@@ -25,9 +25,7 @@ const Article = () => {
   const limit = 10;
 
   const totalArticleCount = useSelector(state => state.auth.getCompanyList);
-
   const totalPages_pre = totalArticleCount / limit;
-
   const totalPages = totalArticleCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const getArticleList = useSelector(state => state.auth.getArticleList);
@@ -37,6 +35,32 @@ const Article = () => {
   const handleChange = e => {
     console.log(e.target.value, 'eeee');
     dispatch(AuthActions.listArticleRequest({ skip: page, limit: limit, keyword: e.target.value }));
+  };
+
+  const [show, setShow] = useState(false);
+
+  const handleCancel = () => setShow(false);
+  const [articleId, setArticleId] = useState('');
+
+  const deleteItem = val => {
+    setArticleId(val);
+    setShow(true);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listArticleRequest());
+    };
+
+    dispatch(
+      AuthActions.deleteArticleRequest({
+        data: {
+          id: articleId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
   };
 
   const changePage = (_selected, value) => {
@@ -50,6 +74,13 @@ const Article = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'article' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleOk={handleDelete}
+        handleCancel={handleCancel}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
       <input
         type="text"
         placeholder="Search"
@@ -79,7 +110,13 @@ const Article = () => {
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
-                  <AiOutlineDelete size={18} color={'#ff1931'} />
+                  <AiOutlineDelete
+                    size={18}
+                    color={'#ff1931'}
+                    onClick={() => {
+                      deleteItem(x._id);
+                    }}
+                  />
                 </S.actionDiv>
               </S.td>
             </S.tr>

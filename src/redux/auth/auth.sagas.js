@@ -811,6 +811,35 @@ export function* listArticle({ payload }) {
 
 /*************************************************/
 
+export function* deleteArticle({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.deleteArticle, payload.data);
+    if (response && response.success) {
+      payload.functionStateUpdate();
+    }
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.deleteArticleSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.deleteArticleFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* listWebinar({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -922,6 +951,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.GETALL_REPORT_REQ, getAllReport),
     yield takeLatest(AuthActionTypes.CREATE_ACCESS_REQ, createAccess),
     yield takeLatest(AuthActionTypes.LIST_ARTICLE_REQ, listArticle),
+    yield takeLatest(AuthActionTypes.DELETE_ARTICLE_REQ, deleteArticle),
     yield takeLatest(AuthActionTypes.LIST_WEBINAR_REQ, listWebinar),
     yield takeLatest(AuthActionTypes.CREATE_UPIMAGE_REQ, uploadImgWeb),
     yield takeLatest(AuthActionTypes.LIST_USERDEPT_REQ, listAllUsersDept),

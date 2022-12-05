@@ -41,7 +41,6 @@ const Company = () => {
 
   const handleCancel = () => setShow(false);
   const [companyId, setCompanyId] = useState('');
-  console.log(companyId, 'companytId');
 
   const changePage = (_selected, value) => {
     console.log('changePage', value);
