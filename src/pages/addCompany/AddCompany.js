@@ -20,6 +20,9 @@ const AddCompany = props => {
   const getOneCompany = useSelector(state => state.auth.getOneCompany);
   console.log('getOneCompany', getOneCompany);
 
+  const uploadCompImg = useSelector(state => state.auth.uploadCompImg);
+  console.log('uploadCompImg', uploadCompImg);
+
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
   console.log('editData :', editData);
@@ -80,7 +83,8 @@ const AddCompany = props => {
     const formData = new FormData();
     formData.append('name', values.name);
     formData.append('companyCode', values.companyCode);
-    formData.append('logo', uploadImg);
+    // formData.append('logo', uploadImg);
+    formData.append('logo', uploadCompImg.data.path);
     formData.append('colorCode', background);
     console.log(editData, 'Edit step 1');
     if (editData) {

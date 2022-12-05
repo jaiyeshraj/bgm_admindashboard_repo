@@ -1,10 +1,15 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './article.styles';
 import { useHistory } from 'react-router-dom';
+// import CustomModal from 'components/modal/Modal';
+import Pagination from '@material-ui/lab/Pagination';
+import { getImageUrl } from '../../configs/utils';
+import { useDispatch, useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 //ROUTES
 import { ADD_ARTICLE } from '../../routes/routes';
@@ -14,17 +19,42 @@ import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
 const Article = () => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useDispatch();
+  const [page, setPage] = useState(1);
+  const limit = 10;
 
-  const names = ['Email Address', 'Phone Number', 'Website', 'Actions'];
+  const totalArticleCount = useSelector(state => state.auth.getCompanyList);
 
-  const rows = [
-    { email: '', phone: '', website: '', actions: '' },
+  const totalPages_pre = totalArticleCount / limit;
 
-    { email: '', phone: '', website: '', actions: '' },
-  ];
+  const totalPages = totalArticleCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+
+  const getArticleList = useSelector(state => state.auth.getArticleList);
+  console.log('getArticleList', getArticleList);
+  const names = ['Company Name', 'Image', 'Title', 'Date', 'Status', 'Actions'];
+
+  const handleChange = e => {
+    console.log(e.target.value, 'eeee');
+    dispatch(AuthActions.listArticleRequest({ skip: page, limit: limit, keyword: e.target.value }));
+  };
+
+  const changePage = (_selected, value) => {
+    console.log('changePage', value);
+    setPage(Number(value));
+  };
+
+  useEffect(() => {
+    dispatch(AuthActions.listArticleRequest({ skip: page, limit: limit, keyword: '' }));
+  }, [page]);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'article' })}>
+      <input
+        type="text"
+        placeholder="Search"
+        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+        onChange={e => handleChange(e)}
+      />
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_ARTICLE)}>Add Articles</S.button>
       </S.buttonContainer>
@@ -38,11 +68,13 @@ const Article = () => {
         </thead>
 
         <tbody className="table-body">
-          {rows?.map(x => (
+          {getArticleList?.map(x => (
             <S.tr>
-              <S.td>{x.email}</S.td>
-              <S.td>{x.phone}</S.td>
-              <S.td>{x.website}</S.td>
+              <S.td>{x.writtenBy}</S.td>
+              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="Article-img" />
+              <S.td>{x.title}</S.td>
+              <S.td>{x.date}</S.td>
+              <S.td>{x.status}</S.td>
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
@@ -53,6 +85,9 @@ const Article = () => {
           ))}
         </tbody>
       </S.table>
+      <S.Pagination>
+        <Pagination count={totalPages ? totalPages : 0} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+      </S.Pagination>
     </Layout>
   );
 };

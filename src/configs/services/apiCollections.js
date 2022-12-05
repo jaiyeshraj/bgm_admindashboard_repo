@@ -49,6 +49,7 @@ const ApiCollections = {
   deleteVideo: params => client.delete(`super-admin/video/remove/${params.id}`),
   getAllReport: params => client.get(`super-admin/contact/feedback/list?page=1&limit=2`, params),
   createAccess: params => client.imgPost(`super-admin/access-code/save`, params),
+  listArticle: params => client.get(`super-admin/article/list?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),
   uploadImgWeb: params => client.imgPost(`super-admin/webinar/screen-shot`, params),
   listAllUsersDept: params => client.get(`admin/user/department`, params),
 };

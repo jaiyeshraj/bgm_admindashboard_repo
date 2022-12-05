@@ -40,6 +40,7 @@ const INITIAL_STATE = {
   DeptUsersList: [],
   uploadListImg: [],
   uploadCompImg: [],
+  getArticleList: [],
 };
 
 /*************************************************/
@@ -221,6 +222,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         accessList: action.payload,
+      };
+    case AuthActionTypes.LIST_ARTICLE_SUC:
+      return {
+        ...state,
+        getArticleList: action.payload,
       };
     case AuthActionTypes.CREATE_UPIMAGE_SUC:
       return {

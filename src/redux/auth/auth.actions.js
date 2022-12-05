@@ -541,6 +541,22 @@ export const createAccessFailure = error => ({
   payload: error,
 });
 
+// list Article
+export const listArticleRequest = payload => ({
+  type: AuthActionTypes.LIST_ARTICLE_REQ,
+  payload: payload,
+});
+
+export const listArticleSuccess = user => ({
+  type: AuthActionTypes.LIST_ARTICLE_SUC,
+  payload: user,
+});
+
+export const listArticleFailure = error => ({
+  type: AuthActionTypes.LIST_ARTICLE_FAIL,
+  payload: error,
+});
+
 // upload Image webinar
 export const UpImageWebRequest = payload => ({
   type: AuthActionTypes.CREATE_UPIMAGE_REQ,
