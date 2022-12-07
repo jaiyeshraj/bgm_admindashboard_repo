@@ -655,6 +655,70 @@ export const ListAllDeptUsersFailure = error => ({
   payload: error,
 });
 
+// create USER
+export const createUserRequest = payload => ({
+  type: AuthActionTypes.CREATE_USER_REQ,
+  payload: payload,
+});
+
+export const createUserSuccess = user => ({
+  type: AuthActionTypes.CREATE_USER_SUC,
+  payload: user,
+});
+
+export const createUserFailure = error => ({
+  type: AuthActionTypes.CREATE_USER_FAIL,
+  payload: error,
+});
+
+// list Users
+export const listUserRequest = payload => ({
+  type: AuthActionTypes.LIST_USER_REQ,
+  payload: payload,
+});
+
+export const listUserSuccess = user => ({
+  type: AuthActionTypes.LIST_USER_SUC,
+  payload: user,
+});
+
+export const listUserFailure = error => ({
+  type: AuthActionTypes.LIST_USER_FAIL,
+  payload: error,
+});
+
+// getone USER
+export const getOneUserRequest = payload => ({
+  type: AuthActionTypes.GETONE_USER_REQ,
+  payload: payload,
+});
+
+export const getOneUserSuccess = user => ({
+  type: AuthActionTypes.GETONE_USER_SUC,
+  payload: user,
+});
+
+export const getOneUserFailure = error => ({
+  type: AuthActionTypes.GTONE_USER_FAIL,
+  payload: error,
+});
+
+// edit USER
+export const editUserRequest = payload => ({
+  type: AuthActionTypes.EDIT_USER_REQ,
+  payload: payload,
+});
+
+export const editUserSuccess = user => ({
+  type: AuthActionTypes.EDIT_USER_SUC,
+  payload: user,
+});
+
+export const editUserFailure = error => ({
+  type: AuthActionTypes.EDIT_USER_FAIL,
+  payload: error,
+});
+
 // create Challenges
 export const createChallengeRequest = payload => ({
   type: AuthActionTypes.CREATE_CHLG_REQ,

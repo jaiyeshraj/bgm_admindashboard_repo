@@ -10,6 +10,7 @@ import CustomModal from 'components/modal/Modal';
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
+import { MdVerified, MdCancel } from 'react-icons/md';
 
 //ROUTES
 import { ADD_ADMIN } from '../../routes/routes';
@@ -101,8 +102,28 @@ const Admin = () => {
               <S.td>{x.lastName}</S.td>
               <S.td>{x._id}</S.td>
               <S.td>{x.email}</S.td>
-              <S.td>{x.status}</S.td>
-              <S.td>{x.active}</S.td>
+              <S.td>
+                {x.status ? (
+                  <>
+                    <MdVerified />
+                  </>
+                ) : (
+                  <>
+                    <MdCancel />
+                  </>
+                )}
+              </S.td>
+              <S.td>
+                {x.active ? (
+                  <>
+                    <MdVerified />
+                  </>
+                ) : (
+                  <>
+                    <MdCancel />
+                  </>
+                )}
+              </S.td>
               <S.td>{x.date}</S.td>
               <S.td>
                 <S.actionDiv>

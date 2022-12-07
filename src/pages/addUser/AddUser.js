@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addUser.styles';
 import { Grid } from '@material-ui/core';
@@ -11,30 +11,82 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddUser = () => {
+const AddUser = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
+  const [departmentIds, setDepartmentIds] = useState('');
+  console.log('departmentIds', departmentIds);
+
   const DeptUsersList = useSelector(state => state.auth.DeptUsersList);
+
+  console.log(props?.location, 'propss');
+  const editData = props?.location?.state;
+  console.log('editData :', editData);
+
+  useEffect(() => {
+    if (editData) {
+      setDepartmentIds(editData.departmentId);
+    }
+  }, [editData]);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneUserRequest());
+  }, []);
 
   useEffect(() => {
     dispatch(AuthActions.ListAllDeptUsersRequest());
   }, []);
 
   const initialValues = {
-    firstName: '',
-    lastName: '',
-    accessCode: '',
-    email: '',
+    firstName: editData ? editData?.firstName : '',
+    lastName: editData ? editData?.lastName : '',
+    accessCode: editData ? editData?.accessCode : '',
+    email: editData ? editData?.email : '',
+    departmentId: editData ? editData?.departmentId : '',
   };
 
   const validationSchema = Yup.object({
     accessCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    email: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
-  const onFormSubmit = () => {};
+  const onFormSubmit = (values, { resetForm }) => {
+    console.log(values, '');
+    const formData = new FormData();
+    formData.append('firstName', values.firstName);
+    formData.append('lastName', values.lastName);
+    formData.append('accessCode', values.accessCode);
+    formData.append('email', values.email);
+    formData.append('departmentId', departmentIds);
+    console.log(values.firstName, values.accessCode, 'values.departmentCode');
+    console.log('error', 'errsss');
+
+    if (editData) {
+      console.log('Edit step 2');
+      dispatch(
+        AuthActions.editUserRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createUserRequest({
+          formData,
+        })
+      );
+    }
+
+    // dispatch(
+    //   AuthActions.createUserRequest({
+    //     formData,
+    //   })
+    // );
+    resetForm();
+  };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'addUser' })}>
@@ -96,16 +148,19 @@ const AddUser = () => {
                     <TranslationMessage id="drop_deptId" />
                   </S.Title>
                   <select
-                    name="deptId"
-                    id="deptId"
+                    name="departmentId"
+                    value={departmentIds}
                     onChange={e => {
                       console.log(e.target.value);
+                      setDepartmentIds(e.target.value);
                     }}
                     style={{ padding: '8px', borderRadius: '6px', width: '50%' }}
                   >
-                    <option value="">Select company</option>
+                    <option value="">Select Department</option>
                     {DeptUsersList?.map(opt => (
-                      <option value={opt?._id}>{opt?.name}</option>
+                      <option selected={opt?._id === departmentIds} value={opt?._id}>
+                        {opt?.name}
+                      </option>
                     ))}
                   </select>
                 </Grid>

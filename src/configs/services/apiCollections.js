@@ -56,6 +56,10 @@ const ApiCollections = {
   deleteWebinar: params => client.delete(`super-admin/webinar/remove/${params.id}`),
   uploadImgWeb: params => client.imgPost(`super-admin/webinar/screen-shot`, params),
   listAllUsersDept: params => client.get(`admin/user/department`, params),
+  createUser: params => client.imgPost(`admin/user/save`, params),
+  listUser: params => client.get(`admin/user/list?page=${params.skip}&limit=${params.limit}`, params),
+  getOneUser: params => client.get(`admin/user/${params.id}`, params),
+  editUser: params => client.imgPut(`admin/user/modify/${params.id}`, params.data),
   createChallenge: params => client.imgPost(`super-admin/challenge/create`, params),
 };
 

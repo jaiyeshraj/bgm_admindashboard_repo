@@ -41,12 +41,16 @@ const INITIAL_STATE = {
   uploadListImg: [],
   uploadCompImg: [],
   articleList: [],
-  uploadLisTFile: [],
+  uploadListFile: [],
   getArticleList: [],
   deleteArticle: [],
   getWebinarList: [],
   deleteWebinar: [],
   ChallengeList: [],
+  getUserList: [],
+  userList: [],
+  getOneUser: [],
+  editUser: [],
 };
 
 /*************************************************/
@@ -242,7 +246,7 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
     case AuthActionTypes.CREATE_UPFILE_SUC:
       return {
         ...state,
-        uploadLisTFile: action.payload,
+        uploadListFile: action.payload,
       };
     case AuthActionTypes.DELETE_ARTICLE_SUC:
       return {
@@ -268,6 +272,26 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         DeptUsersList: action.payload,
+      };
+    case AuthActionTypes.CREATE_USER_SUC:
+      return {
+        ...state,
+        userList: action.payload,
+      };
+    case AuthActionTypes.LIST_USER_SUC:
+      return {
+        ...state,
+        getUserList: action.payload,
+      };
+    case AuthActionTypes.GETONE_USER_SUC:
+      return {
+        ...state,
+        getOneUser: action.payload,
+      };
+    case AuthActionTypes.EDIT_USER_SUC:
+      return {
+        ...state,
+        editUser: action.payload,
       };
     case AuthActionTypes.CREATE_CHLG_SUC:
       return {
