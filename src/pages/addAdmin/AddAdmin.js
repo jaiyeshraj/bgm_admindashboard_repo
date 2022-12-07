@@ -16,17 +16,12 @@ const AddAdmin = props => {
   const dispatch = useDispatch();
 
   const getAdminList = useSelector(state => state.auth.getAdminList);
-  console.log(getAdminList, 'getAdminList');
 
   const getOneAdmin = useSelector(state => state.auth.getOneAdmin);
-  console.log('getOneAdmin', getOneAdmin);
 
-  console.log(props?.location, 'propss');
   const editData = props?.location?.state;
-  console.log('editData :', editData);
 
   const [companyIds, setCompanyIds] = useState('');
-  console.log('companyIds', companyIds);
 
   useEffect(() => {
     dispatch(AuthActions.getOneAdminRequest());
@@ -34,7 +29,7 @@ const AddAdmin = props => {
 
   useEffect(() => {
     if (editData) {
-      setCompanyIds(editData.companyId);
+      setCompanyIds(editData.company);
     }
   }, [editData]);
 
@@ -47,7 +42,6 @@ const AddAdmin = props => {
   };
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
-  console.log(allCompanyList, 'allCompanyList');
 
   useEffect(() => {
     dispatch(AuthActions.listAllCompanyRequest());
@@ -61,13 +55,12 @@ const AddAdmin = props => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
-    console.log(values, 'lkhbkljhlk');
     const formData = new FormData();
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
 
     if (!editData) {
-      formData.append('password', values.email);
+      formData.append('email', values.email);
     }
 
     if (!editData) {
@@ -76,8 +69,6 @@ const AddAdmin = props => {
 
     formData.append('companyId', companyIds);
 
-    console.log(values.firstName, values.firstName, 'values.email', 'values.password');
-    console.log('error', 'errsss');
     if (editData) {
       dispatch(
         AuthActions.editAdminRequest({
@@ -167,14 +158,13 @@ const AddAdmin = props => {
                     value={companyIds}
                     name="companyId"
                     onChange={e => {
-                      console.log(e.target.value);
                       setCompanyIds(e.target.value);
                     }}
                     style={{ padding: '8px', borderRadius: '6px' }}
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option selected={opt?._id === companyIds} value={opt?._id}>
+                      <option selected={editData ? editData?.company : opt?.name === companyIds} value={opt?._id}>
                         {opt?.name}
                       </option>
                     ))}

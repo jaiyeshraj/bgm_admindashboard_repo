@@ -11,7 +11,7 @@ import LogoOne from 'assets/images/logo.svg';
 import { ROOT, USERS, DEPARTMENT, REPORT, ACCESSCODES, ARTICLE, COMPANY, CONTACT_DETAILS, VIDEOS, ADMIN, WEBINAR, CHALLENGES } from 'routes/routes';
 
 //icon
-import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo, MdVideoLibrary } from 'react-icons/md';
+import { MdDashboardCustomize, MdOutlineArticle, MdVideoLibrary } from 'react-icons/md';
 import { HiOutlineUsers, HiOutlineOfficeBuilding } from 'react-icons/hi';
 import { AiOutlineHome, AiFillTrophy } from 'react-icons/ai';
 import { BiWebcam } from 'react-icons/bi';
@@ -94,11 +94,11 @@ const Sidebar = () => {
   useEffect(() => {
     let adminData;
     if (userType === '3') {
-      adminData = sidebarMenu.filter((val, i) => val.title !== intl.formatMessage({ id: 'users' }));
+      adminData = sidebarMenu.filter(val => val.title !== intl.formatMessage({ id: 'users' }));
 
       setRoleData(adminData);
     } else if (userType === '2') {
-      adminData = sidebarMenu.filter((val, i) => val.title === intl.formatMessage({ id: 'users' }));
+      adminData = sidebarMenu.filter(val => val.title === intl.formatMessage({ id: 'users' }));
 
       setRoleData(adminData);
     } else {

@@ -91,22 +91,22 @@ const Webinar = () => {
       <S.table className="table">
         <thead className="table-th">
           <S.tr>
-            {names?.map(x => (
-              <S.th>{x}</S.th>
+            {names?.map(webinar => (
+              <S.th>{webinar}</S.th>
             ))}
           </S.tr>
         </thead>
 
         <tbody className="table-body">
-          {getWebinarList?.map(x => (
+          {getWebinarList?.map(webinar => (
             <S.tr>
-              <S.td>{x.uploaderFirstName}</S.td>
-              <S.td>{x.uploaderLastName}</S.td>
-              <S.td>{x.title}</S.td>
+              <S.td>{webinar.uploaderFirstName}</S.td>
+              <S.td>{webinar.uploaderLastName}</S.td>
+              <S.td>{webinar.title}</S.td>
               <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="Article-img" />
-              <S.td>{x.link}</S.td>
+              <S.td>{webinar.link}</S.td>
 
-              <S.td>{moment(x.createdAt).format('MM/DD/YYYY')}</S.td>
+              <S.td>{moment(webinar.createdAt).format('MM/DD/YYYY')}</S.td>
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
@@ -114,7 +114,7 @@ const Webinar = () => {
                     size={18}
                     color={'#ff1931'}
                     onClick={() => {
-                      deleteItem(x._id);
+                      deleteItem(webinar._id);
                     }}
                   />
                 </S.actionDiv>
