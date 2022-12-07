@@ -155,7 +155,6 @@ const AddAdmin = props => {
                     <TranslationMessage id="drop_companyName" />
                   </S.Title>
                   <select
-                    value={companyIds}
                     name="companyId"
                     onChange={e => {
                       setCompanyIds(e.target.value);
@@ -164,7 +163,7 @@ const AddAdmin = props => {
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option selected={editData ? editData?.company : opt?.name === companyIds} value={opt?._id}>
+                      <option selected={opt?.name === companyIds || opt?._id === companyIds} value={opt?._id}>
                         {opt?.name}
                       </option>
                     ))}
