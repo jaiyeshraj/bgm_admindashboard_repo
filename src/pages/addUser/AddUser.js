@@ -16,13 +16,10 @@ const AddUser = props => {
   const dispatch = useDispatch();
 
   const [departmentIds, setDepartmentIds] = useState('');
-  console.log('departmentIds', departmentIds);
 
   const DeptUsersList = useSelector(state => state.auth.DeptUsersList);
 
-  console.log(props?.location, 'propss');
   const editData = props?.location?.state;
-  console.log('editData :', editData);
 
   useEffect(() => {
     if (editData) {
@@ -54,18 +51,14 @@ const AddUser = props => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
-    console.log(values, '');
     const formData = new FormData();
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
     formData.append('accessCode', values.accessCode);
     formData.append('email', values.email);
     formData.append('departmentId', departmentIds);
-    console.log(values.firstName, values.accessCode, 'values.departmentCode');
-    console.log('error', 'errsss');
 
     if (editData) {
-      console.log('Edit step 2');
       dispatch(
         AuthActions.editUserRequest({
           id: editData?._id,
@@ -80,11 +73,6 @@ const AddUser = props => {
       );
     }
 
-    // dispatch(
-    //   AuthActions.createUserRequest({
-    //     formData,
-    //   })
-    // );
     resetForm();
   };
 
@@ -151,7 +139,6 @@ const AddUser = props => {
                     name="departmentId"
                     value={departmentIds}
                     onChange={e => {
-                      console.log(e.target.value);
                       setDepartmentIds(e.target.value);
                     }}
                     style={{ padding: '8px', borderRadius: '6px', width: '50%' }}

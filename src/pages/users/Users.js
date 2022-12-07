@@ -25,7 +25,6 @@ const Users = () => {
   const limit = 10;
 
   const getUserList = useSelector(state => state.auth.getUserList);
-  console.log('getUserList', getUserList);
 
   const totalUserCount = useSelector(state => state.auth.getUserList);
   const totalPages_pre = totalUserCount / limit;
@@ -36,7 +35,6 @@ const Users = () => {
   };
 
   const changePage = (_selected, value) => {
-    console.log('changePage', value);
     setPage(Number(value));
   };
 
