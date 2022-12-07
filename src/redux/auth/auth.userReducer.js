@@ -40,9 +40,13 @@ const INITIAL_STATE = {
   DeptUsersList: [],
   uploadListImg: [],
   uploadCompImg: [],
+  articleList: [],
+  uploadLisTFile: [],
   getArticleList: [],
   deleteArticle: [],
   getWebinarList: [],
+  deleteWebinar: [],
+  ChallengeList: [],
 };
 
 /*************************************************/
@@ -225,10 +229,20 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         accessList: action.payload,
       };
+    case AuthActionTypes.CREATE_ARTICLE_SUC:
+      return {
+        ...state,
+        articleList: action.payload,
+      };
     case AuthActionTypes.LIST_ARTICLE_SUC:
       return {
         ...state,
         getArticleList: action.payload,
+      };
+    case AuthActionTypes.CREATE_UPFILE_SUC:
+      return {
+        ...state,
+        uploadLisTFile: action.payload,
       };
     case AuthActionTypes.DELETE_ARTICLE_SUC:
       return {
@@ -240,6 +254,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         getWebinarList: action.payload,
       };
+    case AuthActionTypes.DELETE_WEBINAR_SUC:
+      return {
+        ...state,
+        deleteWebinar: action.payload,
+      };
     case AuthActionTypes.CREATE_UPIMAGE_SUC:
       return {
         ...state,
@@ -249,6 +268,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         DeptUsersList: action.payload,
+      };
+    case AuthActionTypes.CREATE_CHLG_SUC:
+      return {
+        ...state,
+        ChallengeList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

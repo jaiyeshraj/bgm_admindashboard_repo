@@ -69,3 +69,7 @@ export const dropInputContainer = styled.div`
   color: black;
   margin: 20px 0px;
 `;
+export const ButtonDiv = styled.div`
+  display: flex;
+  gap: 35px;
+`;

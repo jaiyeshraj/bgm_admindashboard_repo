@@ -1,17 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addArticle.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import { useDispatch, useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 const AddArticle = () => {
   const intl = useIntl();
+  const dispatch = useDispatch();
 
   const [val, setVal] = useState([]);
   const [contentVal, setContentVal] = useState([]);
@@ -67,13 +70,13 @@ const AddArticle = () => {
   };
 
   const initialValues = {
-    name: '',
-    companyCode: '',
+    title: '',
+    writtenBy: '',
   };
 
   const validationSchema = Yup.object({
-    name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    companyCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    writtenBy: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
   const onFormSubmit = () => {};

@@ -5,6 +5,7 @@ import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Pagination from '@material-ui/lab/Pagination';
 import { getImageUrl } from '../../configs/utils';
+import CustomModal from 'components/modal/Modal';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -35,6 +36,31 @@ const Webinar = () => {
     dispatch(AuthActions.listWebinarRequest({ skip: page, limit: limit, keyword: e.target.value }));
   };
 
+  const [show, setShow] = useState(false);
+
+  const handleCancel = () => setShow(false);
+  const [webinarId, setWebinarId] = useState('');
+
+  const deleteItem = val => {
+    setWebinarId(val);
+    setShow(true);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listWebinarRequest());
+    };
+    dispatch(
+      AuthActions.deleteWebinarRequest({
+        data: {
+          id: webinarId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
+  };
+
   const changePage = (_selected, value) => {
     console.log('changePage', value);
     setPage(Number(value));
@@ -46,6 +72,13 @@ const Webinar = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'webinar' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleCancel={handleCancel}
+        handleOk={handleDelete}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
       <input
         type="text"
         placeholder="Search"
@@ -77,7 +110,13 @@ const Webinar = () => {
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
-                  <AiOutlineDelete size={18} color={'#ff1931'} />
+                  <AiOutlineDelete
+                    size={18}
+                    color={'#ff1931'}
+                    onClick={() => {
+                      deleteItem(x._id);
+                    }}
+                  />
                 </S.actionDiv>
               </S.td>
             </S.tr>
@@ -85,7 +124,7 @@ const Webinar = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 0} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 10} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

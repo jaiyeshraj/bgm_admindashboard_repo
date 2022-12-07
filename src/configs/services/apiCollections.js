@@ -49,11 +49,14 @@ const ApiCollections = {
   deleteVideo: params => client.delete(`super-admin/video/remove/${params.id}`),
   getAllReport: params => client.get(`super-admin/contact/feedback/list?page=1&limit=2`, params),
   createAccess: params => client.imgPost(`super-admin/access-code/save`, params),
+  createArticle: params => client.imgPost(`super-admin/article/save`, params),
   listArticle: params => client.get(`super-admin/article/list?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),
   deleteArticle: params => client.delete(`super-admin/article/remove/${params.id}`),
   listWebinar: params => client.get(`super-admin/webinar/list?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),
+  deleteWebinar: params => client.delete(`super-admin/webinar/remove/${params.id}`),
   uploadImgWeb: params => client.imgPost(`super-admin/webinar/screen-shot`, params),
   listAllUsersDept: params => client.get(`admin/user/department`, params),
+  createChallenge: params => client.imgPost(`super-admin/challenge/create`, params),
 };
 
 export { FILE_BASE_URL };
