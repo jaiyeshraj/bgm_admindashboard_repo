@@ -93,20 +93,20 @@ const Article = () => {
       <S.table className="table">
         <thead className="table-th">
           <S.tr>
-            {names?.map(x => (
-              <S.th>{x}</S.th>
+            {names?.map(article => (
+              <S.th>{article}</S.th>
             ))}
           </S.tr>
         </thead>
 
         <tbody className="table-body">
-          {getArticleList?.map(x => (
+          {getArticleList?.map(article => (
             <S.tr>
-              <S.td>{x.writtenBy}</S.td>
+              <S.td>{article.writtenBy}</S.td>
               <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="Article-img" />
-              <S.td>{x.title}</S.td>
-              <S.td>{moment(x.date).format('MM/DD/YYYY')}</S.td>
-              <S.td>{x.status}</S.td>
+              <S.td>{article.title}</S.td>
+              <S.td>{moment(article.date).format('MM/DD/YYYY')}</S.td>
+              <S.td>{article.status}</S.td>
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
@@ -114,7 +114,7 @@ const Article = () => {
                     size={18}
                     color={'#ff1931'}
                     onClick={() => {
-                      deleteItem(x._id);
+                      deleteItem(article._id);
                     }}
                   />
                 </S.actionDiv>
@@ -124,7 +124,7 @@ const Article = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 0} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 10} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

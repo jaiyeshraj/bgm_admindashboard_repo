@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './addArticle.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import { useDispatch } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -67,13 +68,13 @@ const AddArticle = () => {
   };
 
   const initialValues = {
-    name: '',
-    companyCode: '',
+    title: '',
+    writtenBy: '',
   };
 
   const validationSchema = Yup.object({
-    name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    companyCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    writtenBy: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
   const onFormSubmit = () => {};

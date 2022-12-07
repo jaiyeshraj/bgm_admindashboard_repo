@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import * as S from './sidebar.styles';
 import { useIntl } from 'react-intl';
 import { MenuList } from '@material-ui/core';
@@ -8,25 +8,12 @@ import { useHistory } from 'react-router-dom';
 import LogoOne from 'assets/images/logo.svg';
 
 //route
-import {
-  ROOT,
-  USERS,
-  DEPARTMENT,
-  REPORT,
-  ACCESSCODES,
-  ARTICLE,
-  USER_INFORMATION,
-  COMPANY,
-  CONTACT_DETAILS,
-  VIDEOS,
-  ADMIN,
-  WEBINAR,
-} from 'routes/routes';
+import { ROOT, USERS, DEPARTMENT, REPORT, ACCESSCODES, ARTICLE, COMPANY, CONTACT_DETAILS, VIDEOS, ADMIN, WEBINAR, CHALLENGES } from 'routes/routes';
 
 //icon
-import { MdDashboardCustomize, MdOutlineArticle, MdOutlineInfo, MdVideoLibrary } from 'react-icons/md';
+import { MdDashboardCustomize, MdOutlineArticle, MdVideoLibrary } from 'react-icons/md';
 import { HiOutlineUsers, HiOutlineOfficeBuilding } from 'react-icons/hi';
-import { AiOutlineHome } from 'react-icons/ai';
+import { AiOutlineHome, AiFillTrophy } from 'react-icons/ai';
 import { BiWebcam } from 'react-icons/bi';
 import { RiFeedbackLine, RiContactsLine, RiAdminLine } from 'react-icons/ri';
 import { TbLockAccess } from 'react-icons/tb';
@@ -35,9 +22,11 @@ import { TbLockAccess } from 'react-icons/tb';
 import { useSelector } from 'react-redux';
 
 const Sidebar = () => {
+  const [roleData, setRoleData] = useState([]);
   const intl = useIntl();
   const history = useHistory();
   const toggle = useSelector(state => state.auth.toggle);
+  const userType = localStorage.getItem('user_role');
 
   const sidebarMenu = [
     {
@@ -86,9 +75,9 @@ const Sidebar = () => {
       route: ADMIN,
     },
     {
-      src: <MdOutlineInfo />,
-      title: intl.formatMessage({ id: 'user_info' }),
-      route: USER_INFORMATION,
+      src: <AiFillTrophy />,
+      title: intl.formatMessage({ id: 'challenges' }),
+      route: CHALLENGES,
     },
     {
       src: <RiContactsLine />,
@@ -101,6 +90,21 @@ const Sidebar = () => {
       route: REPORT,
     },
   ];
+
+  useEffect(() => {
+    let adminData;
+    if (userType === '3') {
+      adminData = sidebarMenu.filter(val => val.title !== intl.formatMessage({ id: 'users' }));
+
+      setRoleData(adminData);
+    } else if (userType === '2') {
+      adminData = sidebarMenu.filter(val => val.title === intl.formatMessage({ id: 'users' }));
+
+      setRoleData(adminData);
+    } else {
+      setRoleData(sidebarMenu);
+    }
+  }, [userType]);
 
   const handleMenuClick = clickedMenu => {
     history.push(clickedMenu);
@@ -115,7 +119,7 @@ const Sidebar = () => {
       <S.SidebarMenu>
         <MenuList>
           {sidebarMenu &&
-            sidebarMenu.map(item => (
+            roleData.map(item => (
               <S.MenuItem toggled={toggle} onClick={() => handleMenuClick(item.route)}>
                 <S.Icon toggled={toggle}>{item.src}</S.Icon>
                 <S.MenuTitle>{item.title}</S.MenuTitle>

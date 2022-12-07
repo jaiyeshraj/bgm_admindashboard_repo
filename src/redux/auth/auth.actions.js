@@ -495,20 +495,6 @@ export const deleteVideoFailure = error => ({
   payload: error,
 });
 
-//REFRESH TOKEN
-export const refreshTokenRequest = () => ({
-  type: AuthActionTypes.REFRESH_TOKEN_REQ,
-  payload: null,
-});
-export const refreshTokenSuccess = () => ({
-  type: AuthActionTypes.REFRESH_TOKEN_SUC,
-  payload: null,
-});
-export const refreshTokenFailure = () => ({
-  type: AuthActionTypes.REFRESH_TOKEN_FAIL,
-  payload: null,
-});
-
 // getAll Report
 export const getAllReportRequest = payload => ({
   type: AuthActionTypes.GETALL_REPORT_REQ,
@@ -538,6 +524,38 @@ export const createAccessSuccess = user => ({
 
 export const createAccessFailure = error => ({
   type: AuthActionTypes.CREATE_ACCESS_FAIL,
+  payload: error,
+});
+
+// upload file Article
+export const UpArticleRequest = payload => ({
+  type: AuthActionTypes.CREATE_UPFILE_REQ,
+  payload: payload,
+});
+
+export const UpArticleSuccess = user => ({
+  type: AuthActionTypes.CREATE_UPFILE_SUC,
+  payload: user,
+});
+
+export const UpArticleFailure = error => ({
+  type: AuthActionTypes.CREATE_UPFILE_FAIL,
+  payload: error,
+});
+
+// create Article
+export const createArticleRequest = payload => ({
+  type: AuthActionTypes.CREATE_ARTICLE_REQ,
+  payload: payload,
+});
+
+export const createArticleSuccess = user => ({
+  type: AuthActionTypes.CREATE_ARTICLE_SUC,
+  payload: user,
+});
+
+export const createArticleFailure = error => ({
+  type: AuthActionTypes.CREATE_ARTICLE_FAIL,
   payload: error,
 });
 
@@ -589,6 +607,22 @@ export const listWebinarFailure = error => ({
   payload: error,
 });
 
+// DELETE Webinar
+export const deleteWebinarRequest = payload => ({
+  type: AuthActionTypes.DELETE_WEBINAR_REQ,
+  payload: payload,
+});
+
+export const deleteWebinarSuccess = user => ({
+  type: AuthActionTypes.DELETE_WEBINAR_SUC,
+  payload: user,
+});
+
+export const deleteWebinarFailure = error => ({
+  type: AuthActionTypes.DELETE_WEBINAR_FAIL,
+  payload: error,
+});
+
 // upload Image webinar
 export const UpImageWebRequest = payload => ({
   type: AuthActionTypes.CREATE_UPIMAGE_REQ,
@@ -619,6 +653,100 @@ export const ListAllDeptUsersSuccess = user => ({
 export const ListAllDeptUsersFailure = error => ({
   type: AuthActionTypes.LIST_USERDEPT_FAIL,
   payload: error,
+});
+
+// create USER
+export const createUserRequest = payload => ({
+  type: AuthActionTypes.CREATE_USER_REQ,
+  payload: payload,
+});
+
+export const createUserSuccess = user => ({
+  type: AuthActionTypes.CREATE_USER_SUC,
+  payload: user,
+});
+
+export const createUserFailure = error => ({
+  type: AuthActionTypes.CREATE_USER_FAIL,
+  payload: error,
+});
+
+// list Users
+export const listUserRequest = payload => ({
+  type: AuthActionTypes.LIST_USER_REQ,
+  payload: payload,
+});
+
+export const listUserSuccess = user => ({
+  type: AuthActionTypes.LIST_USER_SUC,
+  payload: user,
+});
+
+export const listUserFailure = error => ({
+  type: AuthActionTypes.LIST_USER_FAIL,
+  payload: error,
+});
+
+// getone USER
+export const getOneUserRequest = payload => ({
+  type: AuthActionTypes.GETONE_USER_REQ,
+  payload: payload,
+});
+
+export const getOneUserSuccess = user => ({
+  type: AuthActionTypes.GETONE_USER_SUC,
+  payload: user,
+});
+
+export const getOneUserFailure = error => ({
+  type: AuthActionTypes.GTONE_USER_FAIL,
+  payload: error,
+});
+
+// edit USER
+export const editUserRequest = payload => ({
+  type: AuthActionTypes.EDIT_USER_REQ,
+  payload: payload,
+});
+
+export const editUserSuccess = user => ({
+  type: AuthActionTypes.EDIT_USER_SUC,
+  payload: user,
+});
+
+export const editUserFailure = error => ({
+  type: AuthActionTypes.EDIT_USER_FAIL,
+  payload: error,
+});
+
+// create Challenges
+export const createChallengeRequest = payload => ({
+  type: AuthActionTypes.CREATE_CHLG_REQ,
+  payload: payload,
+});
+
+export const createChallengeSuccess = user => ({
+  type: AuthActionTypes.CREATE_CHLG_SUC,
+  payload: user,
+});
+
+export const createChallengeFailure = error => ({
+  type: AuthActionTypes.CREATE_CHLG_FAIL,
+  payload: error,
+});
+
+//REFRESH TOKEN
+export const refreshTokenRequest = () => ({
+  type: AuthActionTypes.REFRESH_TOKEN_REQ,
+  payload: null,
+});
+export const refreshTokenSuccess = () => ({
+  type: AuthActionTypes.REFRESH_TOKEN_SUC,
+  payload: null,
+});
+export const refreshTokenFailure = () => ({
+  type: AuthActionTypes.REFRESH_TOKEN_FAIL,
+  payload: null,
 });
 
 // Toggle

@@ -1,11 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './users.styles';
 import Pagination from '@material-ui/lab/Pagination';
 import { useHistory } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 //ROUTES
 import { ADD_USER } from '../../routes/routes';
@@ -16,49 +18,29 @@ import { MdVerified, MdCancel } from 'react-icons/md';
 const Users = () => {
   const intl = useIntl();
   const history = useHistory();
+  const dispatch = useDispatch();
 
-  const names = ['User Name', 'Email Address', 'Gender', 'Verified', 'Actions'];
+  const names = ['First Name', 'Last Name', 'Department', 'AccessCode', 'Email', 'Status', 'Active', 'IsLogin ', 'Actions'];
   const [page, setPage] = useState(1);
+  const limit = 10;
 
-  const rows = [
-    {
-      id: '1',
-      UserName: '',
-      EmailAddress: '',
-      Gender: 'Male',
-    },
+  const getUserList = useSelector(state => state.auth.getUserList);
 
-    {
-      id: '1',
-      UserName: '',
-      EmailAddress: '',
-      Gender: 'Male',
-    },
-    {
-      id: '0',
-      UserName: '',
-      EmailAddress: '',
-      Gender: 'Female',
-    },
+  const totalUserCount = useSelector(state => state.auth.getUserList);
+  const totalPages_pre = totalUserCount / limit;
+  const totalPages = totalUserCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
-    {
-      id: '1',
-      UserName: '',
-      EmailAddress: '',
-      Gender: 'Female',
-    },
-
-    {
-      id: '0',
-      UserName: '',
-      EmailAddress: '',
-      Gender: 'Female',
-    },
-  ];
+  const editUser = editData => {
+    history.push({ pathname: ADD_USER, state: editData });
+  };
 
   const changePage = (_selected, value) => {
-    setPage(value);
+    setPage(Number(value));
   };
+
+  useEffect(() => {
+    dispatch(AuthActions.listUserRequest({ skip: page, limit: limit, keyword: '' }));
+  }, [page]);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'users' })}>
@@ -76,27 +58,58 @@ const Users = () => {
       <S.table className="table">
         <thead className="table-th">
           <S.tr>
-            {names.map(x => (
-              <S.th>{x}</S.th>
+            {names.map(user => (
+              <S.th>{user}</S.th>
             ))}
           </S.tr>
         </thead>
 
         <tbody className="table-body">
-          {rows.map(x => (
+          {getUserList.map(user => (
             <S.tr>
-              <S.td>{x.UserName}</S.td>
+              <S.td>{user.firstName}</S.td>
 
-              <S.td>{x.EmailAddress}</S.td>
+              <S.td>{user.lastName}</S.td>
 
-              <S.td>{x.Gender}</S.td>
-
+              <S.td>{user.department}</S.td>
+              <S.td>{user.accessCode}</S.td>
+              <S.td>{user.email}</S.td>
               <S.td>
-                <S.verifiedDiv>{x.id === '1' ? <MdVerified size={18} color={'#228B22'} /> : <MdCancel size={18} color={'#EE4B2B'} />}</S.verifiedDiv>
+                {user.status ? (
+                  <>
+                    <MdVerified />
+                  </>
+                ) : (
+                  <>
+                    <MdCancel />
+                  </>
+                )}
+              </S.td>
+              <S.td>
+                {user.active ? (
+                  <>
+                    <MdVerified />
+                  </>
+                ) : (
+                  <>
+                    <MdCancel />
+                  </>
+                )}
+              </S.td>
+              <S.td>
+                {user.isLogin ? (
+                  <>
+                    <MdVerified />
+                  </>
+                ) : (
+                  <>
+                    <MdCancel />
+                  </>
+                )}
               </S.td>
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editUser(user)} />
                   <AiOutlineDelete size={18} color={'#ff1931'} />
                 </S.actionDiv>
               </S.td>
@@ -105,7 +118,7 @@ const Users = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 0} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

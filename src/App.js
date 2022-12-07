@@ -14,7 +14,6 @@ import Report from 'pages/report/Report';
 import AccessCodes from 'pages/accessCodes/AccessCodes';
 import Article from 'pages/article/Article';
 import Company from 'pages/company/Company';
-import UserInformation from 'pages/userInformation/UserInformation';
 import ContactDetails from 'pages/contactDetails/ContactDetails';
 import Videos from 'pages/videos/Videos';
 import AddContacts from 'pages/addContacts/AddContacts';
@@ -27,6 +26,7 @@ import AddArticle from 'pages/addArticle/AddArticle';
 import AddUser from 'pages/addUser/AddUser';
 import Webinar from 'pages/webinar/Webinar';
 import AddWebinar from 'pages/addWebinar/AddWebinar';
+import Challenges from 'pages/challenges/Challenges';
 
 const App = () => {
   return (
@@ -41,7 +41,6 @@ const App = () => {
           <CustomRoute path={routes.ACCESSCODES} exact component={AccessCodes} />
           <CustomRoute path={routes.ARTICLE} exact component={Article} />
           <CustomRoute path={routes.COMPANY} exact component={Company} />
-          <CustomRoute path={routes.USER_INFORMATION} exact component={UserInformation} />
           <CustomRoute path={routes.CONTACT_DETAILS} exact component={ContactDetails} />
           <CustomRoute path={routes.VIDEOS} exact component={Videos} />
           <CustomRoute path={routes.ADD_CONTACT} exact component={AddContacts} />
@@ -54,6 +53,7 @@ const App = () => {
           <CustomRoute path={routes.ADD_USER} exact component={AddUser} />
           <CustomRoute path={routes.WEBINAR} exact component={Webinar} />
           <CustomRoute path={routes.ADD_WEBINAR} exact component={AddWebinar} />
+          <CustomRoute path={routes.CHALLENGES} exact component={Challenges} />
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>
       </Router>

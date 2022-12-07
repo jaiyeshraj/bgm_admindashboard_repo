@@ -1,6 +1,7 @@
 {
   "button.login": "Login",
   "button.save": "Save",
+  "button.edit": "Edit",
   "button.reset":"Reset",
   "placeholder.userId": "User/email",
   "ph.userName": "Enter User Name",
@@ -35,6 +36,10 @@
   "ph.department": "Enter Department",
   "ph.code": "Enter Company Code ",
   "ph.desc": "Enter Description",
+  "ph.type":"Enter Challenge Type",
+  "type":"Challenge Type",
+  "target_steps":"Target Steps",
+  "ph.targetsteps": "Enter Number of Taget Steps",
   "ph.DepartmentName": "Enter Department Name",
   "ph.CompanyId": "Enter Company Id",
   "ph.departmentCode": "Enter Department Code",

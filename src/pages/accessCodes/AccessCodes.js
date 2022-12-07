@@ -124,9 +124,14 @@ const AccessCodes = () => {
                 />
                 <S.ErrorMessage>{errors.length}</S.ErrorMessage>
               </S.EditInputContainer>
-              <S.Button type="submit">
-                <TranslationMessage id="button.save" />
-              </S.Button>
+              <S.ButtonDiv>
+                <S.Button type="submit">
+                  <TranslationMessage id="button.save" />
+                </S.Button>
+                <S.Button type="submit">
+                  <TranslationMessage id="button.edit" />
+                </S.Button>
+              </S.ButtonDiv>
             </S.Form>
           )}
         </Formik>
