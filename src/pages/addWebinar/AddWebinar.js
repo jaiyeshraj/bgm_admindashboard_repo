@@ -24,7 +24,6 @@ const AddWebinar = props => {
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
 
-  const [uploadImg, setUploadImg] = useState([]);
   const editData = props?.location?.state;
 
   const uploadListImg = useSelector(state => state.auth.uploadListImg);
@@ -96,9 +95,7 @@ const AddWebinar = props => {
     resetForm();
   };
 
-  const handleImageUpload = e => {
-    console.log(e, 'hexxxx');
-
+  const handleWebImageUpload = e => {
     let files = e.target.files;
     const file = e.target.files[0];
 
@@ -131,7 +128,7 @@ const AddWebinar = props => {
                 <S.head>Upload Image:</S.head>
                 <S.UploadContent onClick={() => imageUploader.current.click()}>
                   <S.UploadContentImage alt="image" ref={uploadedImage} src={editData ? getImageUrl(editData?.image) : UploadImage} />
-                  <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
+                  <input hidden type="file" name="image" accept="image/*" onChange={handleWebImageUpload} ref={imageUploader} />
                 </S.UploadContent>
               </S.EditInputContainer>
               <S.EditInputContainer>

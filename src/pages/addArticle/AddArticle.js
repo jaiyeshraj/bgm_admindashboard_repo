@@ -64,13 +64,9 @@ const AddArticle = props => {
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
 
-  const [uploadImg, setUploadImg] = useState([]);
-
   const [startDate, setStartDate] = useState(new Date());
 
   const handleImageUpload = e => {
-    console.log(e, 'hexxxx');
-
     let files = e.target.files;
     const file = e.target.files[0];
 
@@ -184,7 +180,7 @@ const AddArticle = props => {
 
               <S.editInputContainer>
                 <button onClick={() => handleContentAdd()}>Content</button>
-                {contentVal.map((data, i) => {
+                {contentVal.map(i => {
                   return (
                     <div>
                       <S.uploadContent onClick={() => imageUploader.current.click()}>
