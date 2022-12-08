@@ -52,6 +52,8 @@ const ApiCollections = {
   uploadFileArticle: params => client.imgPost(`super-admin/article/upload`, params),
   createArticle: params => client.imgPost(`super-admin/article/save`, params),
   listArticle: params => client.get(`super-admin/article/list?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),
+  getOneArticle: params => client.get(`super-admin/article/${params.id}`, params),
+  editArticle: params => client.imgPut(`super-admin/article/modify/${params.id}`, params.data),
   deleteArticle: params => client.delete(`super-admin/article/remove/${params.id}`),
   createWebinar: params => client.imgPost(`super-admin/webinar/save`, params),
   listWebinar: params => client.get(`super-admin/webinar/list?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),

@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addArticle.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useDispatch, useSelector } from 'react-redux';
+import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -22,8 +23,15 @@ const AddArticle = props => {
 
   const editData = props?.location?.state;
 
+  const getOneArticle = useSelector(state => state.auth.getOneArticle);
+  console.log('getOneArticle', getOneArticle);
+
   const uploadListFile = useSelector(state => state.auth.uploadListFile);
   console.log('uploadListFile', uploadListFile);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneArticleRequest());
+  }, []);
 
   const handleAdd = () => {
     const abc = [...val, []];
@@ -83,8 +91,8 @@ const AddArticle = props => {
   };
 
   const initialValues = {
-    title: '',
-    writtenBy: '',
+    title: editData ? editData?.title : '',
+    writtenBy: editData ? editData?.writtenBy : '',
   };
 
   const validationSchema = Yup.object({
@@ -98,13 +106,21 @@ const AddArticle = props => {
     formData.append('title', values.title);
     formData.append('writtenBy', values.writtenBy);
     formData.append('date', startDate);
-
-    dispatch(
-      AuthActions.createArticleRequest({
-        formData,
-      })
-    );
-
+    if (editData) {
+      console.log('Edit step 2');
+      dispatch(
+        AuthActions.editArticleRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createArticleRequest({
+          formData,
+        })
+      );
+    }
     resetForm();
   };
 

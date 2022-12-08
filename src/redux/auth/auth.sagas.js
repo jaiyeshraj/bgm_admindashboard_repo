@@ -867,6 +867,52 @@ export function* listArticle({ payload }) {
 
 /*************************************************/
 
+export function* getOneArticle({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneArticle, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneArticleSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneArticleFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editArticle({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editArticle, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editArticleSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editArticleFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* deleteArticle({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -1195,6 +1241,8 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.CREATE_UPFILE_REQ, uploadFileArticle),
     yield takeLatest(AuthActionTypes.CREATE_ARTICLE_REQ, createArticle),
     yield takeLatest(AuthActionTypes.LIST_ARTICLE_REQ, listArticle),
+    yield takeLatest(AuthActionTypes.GETONE_ARTICLE_REQ, getOneArticle),
+    yield takeLatest(AuthActionTypes.EDIT_ARTICLE_REQ, editArticle),
     yield takeLatest(AuthActionTypes.DELETE_ARTICLE_REQ, deleteArticle),
     yield takeLatest(AuthActionTypes.CREATE_WEB_REQ, createWebinar),
     yield takeLatest(AuthActionTypes.LIST_WEBINAR_REQ, listWebinar),

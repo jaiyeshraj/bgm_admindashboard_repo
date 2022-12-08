@@ -40,6 +40,10 @@ const Article = () => {
 
   const [show, setShow] = useState(false);
 
+  const editArticle = editData => {
+    history.push({ pathname: ADD_ARTICLE, state: editData });
+  };
+
   const handleCancel = () => setShow(false);
   const [articleId, setArticleId] = useState('');
 
@@ -120,7 +124,7 @@ const Article = () => {
               </S.td>
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editArticle(article)} />
                   <AiOutlineDelete
                     size={18}
                     color={'#ff1931'}
