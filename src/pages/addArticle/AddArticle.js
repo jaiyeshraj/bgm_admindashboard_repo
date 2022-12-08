@@ -66,7 +66,7 @@ const AddArticle = props => {
 
   const [startDate, setStartDate] = useState(new Date());
 
-  const handleImageUpload = e => {
+  const handleArticleImgUpd = e => {
     let files = e.target.files;
     const file = e.target.files[0];
 
@@ -132,7 +132,7 @@ const AddArticle = props => {
               <S.head>Company Image:</S.head>
               <S.uploadContent onClick={() => imageUploader.current.click()}>
                 <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
-                <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
+                <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
               </S.uploadContent>
               <S.EditInputContainer>
                 <S.head style={{ color: 'black' }}>Title:</S.head>
@@ -185,15 +185,7 @@ const AddArticle = props => {
                     <div>
                       <S.uploadContent onClick={() => imageUploader.current.click()}>
                         <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
-                        <input
-                          hidden
-                          type="file"
-                          name="image"
-                          accept="image/*"
-                          onChange={handleImageUpload}
-                          // onChange={e => handleContentChange(e, i)}
-                          ref={imageUploader}
-                        />
+                        <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
                       </S.uploadContent>
                       <button onClick={() => handleContentdelete(i)}>Remove</button>
                     </div>

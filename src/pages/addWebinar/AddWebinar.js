@@ -96,13 +96,13 @@ const AddWebinar = props => {
   };
 
   const handleWebImageUpload = e => {
-    let files = e.target.files;
     const file = e.target.files[0];
+    let files = e.target.files;
 
     if (file) {
       const reader = new FileReader();
-      const { current } = uploadedImage;
       current.file = file;
+      const { current } = uploadedImage;
       reader.onload = event => {
         current.src = event.target.result;
       };
@@ -191,9 +191,6 @@ const AddWebinar = props => {
                         <Grid item xs={4}>
                           <TextArea
                             type="text"
-                            // placeholder={intl.formatMessage({
-                            //   id: 'question',
-                            // })}
                             name="textWeb"
                             value={x.textWeb}
                             error={errors.textWeb}
@@ -207,9 +204,6 @@ const AddWebinar = props => {
                         <Grid item xs={4}>
                           <TextArea
                             type="text"
-                            // placeholder={intl.formatMessage({
-                            //   id: 'answer',
-                            // })}
                             name="para_web"
                             error={errors.para_web}
                             value={x.para_web}
