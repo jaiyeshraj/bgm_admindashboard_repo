@@ -575,6 +575,38 @@ export const listArticleFailure = error => ({
   payload: error,
 });
 
+// getone Article
+export const getOneArticleRequest = payload => ({
+  type: AuthActionTypes.GETONE_ARTICLE_REQ,
+  payload: payload,
+});
+
+export const getOneArticleSuccess = user => ({
+  type: AuthActionTypes.GETONE_ARTICLE_SUC,
+  payload: user,
+});
+
+export const getOneArticleFailure = error => ({
+  type: AuthActionTypes.GTONE_ARTICLE_FAIL,
+  payload: error,
+});
+
+// edit Article
+export const editArticleRequest = payload => ({
+  type: AuthActionTypes.EDIT_ARTICLE_REQ,
+  payload: payload,
+});
+
+export const editArticleSuccess = user => ({
+  type: AuthActionTypes.EDIT_ARTICLE_SUC,
+  payload: user,
+});
+
+export const editArticleFailure = error => ({
+  type: AuthActionTypes.EDIT_ARTICLE_FAIL,
+  payload: error,
+});
+
 // DELETE VIDEO
 export const deleteArticleRequest = payload => ({
   type: AuthActionTypes.DELETE_ARTICLE_REQ,
@@ -588,6 +620,22 @@ export const deleteArticleSuccess = user => ({
 
 export const deleteArticleFailure = error => ({
   type: AuthActionTypes.DELETE_ARTICLE_FAIL,
+  payload: error,
+});
+
+// create WEBINAR
+export const createWebinarRequest = payload => ({
+  type: AuthActionTypes.CREATE_WEB_REQ,
+  payload: payload,
+});
+
+export const createWebinarSuccess = user => ({
+  type: AuthActionTypes.CREATE_WEB_SUC,
+  payload: user,
+});
+
+export const createWebinarFailure = error => ({
+  type: AuthActionTypes.CREATE_WEB_FAIL,
   payload: error,
 });
 

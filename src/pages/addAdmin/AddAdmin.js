@@ -40,6 +40,7 @@ const AddAdmin = props => {
     password: editData ? editData?.password : '',
     companyId: editData ? editData?.companyId : '',
   };
+  console.log(editData, 'editdata');
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
 
@@ -56,6 +57,7 @@ const AddAdmin = props => {
 
   const onFormSubmit = (values, { resetForm }) => {
     const formData = new FormData();
+    console.log(editData, 'editdata');
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
 
@@ -155,7 +157,6 @@ const AddAdmin = props => {
                     <TranslationMessage id="drop_companyName" />
                   </S.Title>
                   <select
-                    value={companyIds}
                     name="companyId"
                     onChange={e => {
                       setCompanyIds(e.target.value);
@@ -164,13 +165,24 @@ const AddAdmin = props => {
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option selected={editData ? editData?.company : opt?.name === companyIds} value={opt?._id}>
+                      <option selected={opt?.name === companyIds || opt?._id === companyIds} value={opt?._id}>
                         {opt?.name}
                       </option>
                     ))}
                   </select>
                 </Grid>
               </S.DropContainer>
+              {editData && (
+                <S.EditInputContainer>
+                  <S.Head style={{ color: '#000' }}>Status</S.Head>
+                  <div>
+                    <S.CheckBoxWrapper>
+                      <S.CheckBox id="checkbox" type="checkbox" />
+                      <S.CheckBoxLabel htmlFor="checkbox" />
+                    </S.CheckBoxWrapper>
+                  </div>
+                </S.EditInputContainer>
+              )}
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>

@@ -23,9 +23,7 @@ const Company = () => {
   const limit = 10;
 
   const totalCompanyCount = useSelector(state => state.auth.getCompanyList);
-
   const totalPages_pre = totalCompanyCount / limit;
-
   const totalPages = totalCompanyCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
@@ -85,13 +83,14 @@ const Company = () => {
         handleCancel={handleCancel}
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
-      <input
-        type="text"
-        placeholder="Search"
-        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
-        onChange={e => handleChange(e)}
-      />
+
       <S.buttonContainer>
+        <input
+          type="text"
+          placeholder="Search"
+          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          onChange={e => handleChange(e)}
+        />
         <S.button onClick={() => history.push(ADD_COMPANY)}>Add Company Details</S.button>
       </S.buttonContainer>
       <S.table className="table">

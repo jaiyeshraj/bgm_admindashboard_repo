@@ -51,6 +51,9 @@ const INITIAL_STATE = {
   userList: [],
   getOneUser: [],
   editUser: [],
+  webinarList: [],
+  getOneArticle: [],
+  editArticle: [],
 };
 
 /*************************************************/
@@ -243,6 +246,16 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         getArticleList: action.payload,
       };
+    case AuthActionTypes.GETONE_ARTICLE_SUC:
+      return {
+        ...state,
+        getOneArticle: action.payload,
+      };
+    case AuthActionTypes.EDIT_ARTICLE_SUC:
+      return {
+        ...state,
+        editArticle: action.payload,
+      };
     case AuthActionTypes.CREATE_UPFILE_SUC:
       return {
         ...state,
@@ -252,6 +265,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         deleteArticle: action.payload,
+      };
+    case AuthActionTypes.CREATE_WEB_SUC:
+      return {
+        ...state,
+        webinarList: action.payload,
       };
     case AuthActionTypes.LIST_WEBINAR_SUC:
       return {

@@ -79,13 +79,14 @@ const Webinar = () => {
         handleOk={handleDelete}
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
-      <input
-        type="text"
-        placeholder="Search"
-        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
-        onChange={e => handleChange(e)}
-      />
+
       <S.ButtonContainer>
+        <input
+          type="text"
+          placeholder="Search"
+          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          onChange={e => handleChange(e)}
+        />
         <S.Button onClick={() => history.push(ADD_WEBINAR)}>Add Webinar</S.Button>
       </S.ButtonContainer>
       <S.table className="table">
@@ -103,7 +104,7 @@ const Webinar = () => {
               <S.td>{webinar.uploaderFirstName}</S.td>
               <S.td>{webinar.uploaderLastName}</S.td>
               <S.td>{webinar.title}</S.td>
-              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="Article-img" />
+              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(webinar?.image)} alt="Article-img" />
               <S.td>{webinar.link}</S.td>
 
               <S.td>{moment(webinar.createdAt).format('MM/DD/YYYY')}</S.td>

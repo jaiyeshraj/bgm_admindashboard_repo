@@ -1,21 +1,37 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addArticle.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import * as AuthActions from 'redux/auth/auth.actions';
+import UploadImage from 'assets/images/uploadImg.svg';
 
-const AddArticle = () => {
+const AddArticle = props => {
   const intl = useIntl();
+  const dispatch = useDispatch();
 
   const [val, setVal] = useState([]);
   const [contentVal, setContentVal] = useState([]);
+
+  const editData = props?.location?.state;
+
+  const getOneArticle = useSelector(state => state.auth.getOneArticle);
+  console.log('getOneArticle', getOneArticle);
+
+  const uploadListFile = useSelector(state => state.auth.uploadListFile);
+  console.log('uploadListFile', uploadListFile);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneArticleRequest());
+  }, []);
 
   const handleAdd = () => {
     const abc = [...val, []];
@@ -45,31 +61,34 @@ const AddArticle = () => {
   };
   console.log(val, 'data');
 
-  const uploadedImage = React.useRef(null);
+  const uploadArticleImg = React.useRef(null);
   const imageUploader = React.useRef(null);
-
-  const [uploadImg, setUploadImg] = useState([]);
 
   const [startDate, setStartDate] = useState(new Date());
 
-  const handleImageUpload = e => {
-    const [file] = e.target.files;
+  const handleArticleImgUpd = e => {
+    let files = e.target.files;
+    const file = e.target.files[0];
 
     if (file) {
-      const reader = new FileReader();
-      const { current } = uploadedImage;
       current.file = file;
+      const reader = new FileReader();
+      const { current } = uploadArticleImg;
       reader.onload = event => {
         current.src = event.target.result;
       };
       reader.readAsDataURL(file);
-      setUploadImg(...uploadImg, file);
+      setUploadImg(file);
     }
+    const formData = new FormData();
+    formData.append('file', files[0]);
+    setUploadImg(files);
+    dispatch(AuthActions.UpArticleRequest({ formData }));
   };
 
   const initialValues = {
-    title: '',
-    writtenBy: '',
+    title: editData ? editData?.title : '',
+    writtenBy: editData ? editData?.writtenBy : '',
   };
 
   const validationSchema = Yup.object({
@@ -77,7 +96,29 @@ const AddArticle = () => {
     writtenBy: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
-  const onFormSubmit = () => {};
+  const onFormSubmit = (values, { resetForm }) => {
+    const formData = new FormData();
+    formData.append('image', uploadListFile.data.path);
+    formData.append('title', values.title);
+    formData.append('writtenBy', values.writtenBy);
+    formData.append('date', startDate);
+    if (editData) {
+      console.log('Edit step 2');
+      dispatch(
+        AuthActions.editArticleRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createArticleRequest({
+          formData,
+        })
+      );
+    }
+    resetForm();
+  };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'add_article' })}>
@@ -88,38 +129,41 @@ const AddArticle = () => {
         <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
+              <S.head>Company Image:</S.head>
+              <S.uploadContent onClick={() => imageUploader.current.click()}>
+                <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
+              </S.uploadContent>
               <S.EditInputContainer>
+                <S.head style={{ color: 'black' }}>Title:</S.head>
                 <input
                   style={{ borderRadius: '8px', padding: '12px 12px', width: '70%', border: '1px solid grey' }}
                   type="text"
-                  name="name"
-                  value={values.name}
-                  error={errors.name}
+                  name="title"
+                  value={values.title}
+                  error={errors.title}
                   onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.company' })}
+                  placeholder={intl.formatMessage({ id: 'ph.ArticleTitle' })}
                 />
-                <S.ErrorMessage>{errors.name}</S.ErrorMessage>
+                <S.ErrorMessage>{errors.title}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
+                <S.head style={{ color: 'black' }}>Written By:</S.head>
                 <input
                   style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
                   type="text"
-                  name="companyCode"
-                  value={values.companyCode}
-                  error={errors.companyCode}
+                  name="writtenBy"
+                  value={values.writtenBy}
+                  error={errors.writtenBy}
                   onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.code' })}
+                  placeholder={intl.formatMessage({ id: 'ph.writtenBy' })}
                 />
-                <S.ErrorMessage>{errors.companyCode}</S.ErrorMessage>
+                <S.ErrorMessage>{errors.writtenBy}</S.ErrorMessage>
               </S.EditInputContainer>
-              <S.head>Company Logo</S.head>
-              <S.uploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadedImage} alt="image" src={uploadImg} />
-                <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
-              </S.uploadContent>
+
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select Date</S.head>
-                <DatePicker selected={startDate} onChange={date => setStartDate(date)} />
+                <DatePicker wrapperClassName="datePicker" selected={startDate} onChange={date => setStartDate(date)} />
               </S.EditInputContainer>
 
               <S.editInputContainer>
@@ -136,21 +180,12 @@ const AddArticle = () => {
 
               <S.editInputContainer>
                 <button onClick={() => handleContentAdd()}>Content</button>
-                {contentVal.map((data, i) => {
+                {contentVal.map(i => {
                   return (
                     <div>
                       <S.uploadContent onClick={() => imageUploader.current.click()}>
-                        <S.UploadContentImg ref={uploadedImage} alt="image" src={uploadImg} />
-                        <input
-                          hidden
-                          type="file"
-                          name="image"
-                          value={data}
-                          accept="image/*"
-                          onChange={handleImageUpload}
-                          // onChange={e => handleContentChange(e, i)}
-                          ref={imageUploader}
-                        />
+                        <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                        <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
                       </S.uploadContent>
                       <button onClick={() => handleContentdelete(i)}>Remove</button>
                     </div>

@@ -15,8 +15,8 @@ export const TextContainer = styled.div`
 
 export const ButtonContainer = styled.div`
   display: flex;
-  justify-content: flex-end;
-  margin: 30px;
+  justify-content: space-between;
+  margin: 20px 20px 30px 0px;
 `;
 export const td = styled.td`
   border: 1px solid #dddddd;

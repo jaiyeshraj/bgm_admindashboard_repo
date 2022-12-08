@@ -152,6 +152,7 @@ export function* deleteDepartment({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -343,6 +344,7 @@ export function* deleteCompany({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -467,6 +469,7 @@ export function* deleteContact({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -593,6 +596,7 @@ export function* deleteAdmin({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -735,6 +739,7 @@ export function* deleteVideo({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -793,6 +798,26 @@ export function* createAccess({ payload }) {
 
 /*************************************************/
 
+export function* uploadFileArticle({ payload }) {
+  console.log(payload, 'payloadCreate');
+
+  yield put(AuthActions.loadingStart());
+  try {
+    const response = yield call(ApiCollections.uploadFileArticle, payload.formData);
+    yield put(AuthActions.UpArticleSuccess(response));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.UpArticleFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* createArticle({ payload }) {
   console.log(payload, 'payloadCreate');
   yield put(AuthActions.loadingStart());
@@ -842,6 +867,52 @@ export function* listArticle({ payload }) {
 
 /*************************************************/
 
+export function* getOneArticle({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneArticle, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneArticleSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneArticleFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editArticle({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editArticle, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editArticleSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editArticleFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* deleteArticle({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -859,11 +930,41 @@ export function* deleteArticle({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
     } else {
       yield put(AuthActions.deleteArticleFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* createWebinar({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.createWebinar, payload.formData);
+    yield put(AuthActions.createWebinarSuccess(response));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    }).then(result => {
+      if (result.isConfirmed) {
+        payload.redirect();
+      }
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.createWebinarFailure(error));
       yield put(AuthActions.loadingStop());
     }
   }
@@ -908,6 +1009,7 @@ export function* deleteWebinar({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -1136,9 +1238,13 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.DELETE_VIDEO_REQ, deleteVideo),
     yield takeLatest(AuthActionTypes.GETALL_REPORT_REQ, getAllReport),
     yield takeLatest(AuthActionTypes.CREATE_ACCESS_REQ, createAccess),
+    yield takeLatest(AuthActionTypes.CREATE_UPFILE_REQ, uploadFileArticle),
     yield takeLatest(AuthActionTypes.CREATE_ARTICLE_REQ, createArticle),
     yield takeLatest(AuthActionTypes.LIST_ARTICLE_REQ, listArticle),
+    yield takeLatest(AuthActionTypes.GETONE_ARTICLE_REQ, getOneArticle),
+    yield takeLatest(AuthActionTypes.EDIT_ARTICLE_REQ, editArticle),
     yield takeLatest(AuthActionTypes.DELETE_ARTICLE_REQ, deleteArticle),
+    yield takeLatest(AuthActionTypes.CREATE_WEB_REQ, createWebinar),
     yield takeLatest(AuthActionTypes.LIST_WEBINAR_REQ, listWebinar),
     yield takeLatest(AuthActionTypes.DELETE_WEBINAR_REQ, deleteWebinar),
     yield takeLatest(AuthActionTypes.CREATE_UPIMAGE_REQ, uploadImgWeb),

@@ -7,6 +7,8 @@
   "ph.userName": "Enter User Name",
   "ph.email": "Enter Email",
   "ph.firstName": "Enter First Name",
+  "ph.ArticleTitle": "Enter Title of Article",
+  "ph.writtenBy": "Enter Name",
   "ph.password": "Enter Password",
   "ph.Accesscode": "Enter total number of code required",
   "ph.lastName": "Enter Last Name",
