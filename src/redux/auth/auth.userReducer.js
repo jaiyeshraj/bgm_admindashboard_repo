@@ -51,6 +51,7 @@ const INITIAL_STATE = {
   userList: [],
   getOneUser: [],
   editUser: [],
+  webinarList: [],
 };
 
 /*************************************************/
@@ -252,6 +253,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         deleteArticle: action.payload,
+      };
+    case AuthActionTypes.CREATE_WEB_SUC:
+      return {
+        ...state,
+        webinarList: action.payload,
       };
     case AuthActionTypes.LIST_WEBINAR_SUC:
       return {

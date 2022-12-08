@@ -591,6 +591,22 @@ export const deleteArticleFailure = error => ({
   payload: error,
 });
 
+// create WEBINAR
+export const createWebinarRequest = payload => ({
+  type: AuthActionTypes.CREATE_WEB_REQ,
+  payload: payload,
+});
+
+export const createWebinarSuccess = user => ({
+  type: AuthActionTypes.CREATE_WEB_SUC,
+  payload: user,
+});
+
+export const createWebinarFailure = error => ({
+  type: AuthActionTypes.CREATE_WEB_FAIL,
+  payload: error,
+});
+
 // list Webinar
 export const listWebinarRequest = payload => ({
   type: AuthActionTypes.LIST_WEBINAR_REQ,

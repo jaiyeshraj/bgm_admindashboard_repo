@@ -40,6 +40,7 @@ const AddAdmin = props => {
     password: editData ? editData?.password : '',
     companyId: editData ? editData?.companyId : '',
   };
+  console.log(editData, 'editdata');
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
 
@@ -56,6 +57,7 @@ const AddAdmin = props => {
 
   const onFormSubmit = (values, { resetForm }) => {
     const formData = new FormData();
+    console.log(editData, 'editdata');
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
 

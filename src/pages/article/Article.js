@@ -11,6 +11,7 @@ import moment from 'moment';
 //component
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { MdVerified, MdCancel } from 'react-icons/md';
 
 //ROUTES
 import { ADD_ARTICLE } from '../../routes/routes';
@@ -81,13 +82,13 @@ const Article = () => {
         handleOk={handleDelete}
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
-      <input
-        type="text"
-        placeholder="Search"
-        onChange={e => handleChange(e)}
-        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
-      />
       <S.buttonContainer>
+        <input
+          type="text"
+          placeholder="Search"
+          onChange={e => handleChange(e)}
+          style={{ padding: '6px', marginTop: '14px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+        />
         <S.button onClick={() => history.push(ADD_ARTICLE)}>Add Articles</S.button>
       </S.buttonContainer>
       <S.table className="table">
@@ -103,10 +104,20 @@ const Article = () => {
           {getArticleList?.map(article => (
             <S.tr>
               <S.td>{article.writtenBy}</S.td>
-              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="Article-img" />
+              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(article?.image)} alt="Article-img" />
               <S.td>{article.title}</S.td>
               <S.td>{moment(article.date).format('MM/DD/YYYY')}</S.td>
-              <S.td>{article.status}</S.td>
+              <S.td>
+                {article.status ? (
+                  <>
+                    <MdVerified />
+                  </>
+                ) : (
+                  <>
+                    <MdCancel />
+                  </>
+                )}
+              </S.td>
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />

@@ -4,7 +4,7 @@ import * as S from './addWebinar.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { Grid } from '@material-ui/core';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -15,7 +15,7 @@ import TextArea from 'components/formComponents/textArea/TextArea';
 import UploadImage from 'assets/images/uploadImg.svg';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddWebinar = () => {
+const AddWebinar = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
@@ -25,6 +25,10 @@ const AddWebinar = () => {
   const imageUploader = React.useRef(null);
 
   const [uploadImg, setUploadImg] = useState([]);
+  const editData = props?.location?.state;
+
+  const uploadListImg = useSelector(state => state.auth.uploadListImg);
+  console.log('uploadListImg', uploadListImg);
 
   const handleAdd = () => {
     const abc = [...val, []];
@@ -76,9 +80,25 @@ const AddWebinar = () => {
     link: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
-  const onFormSubmit = () => {};
+  const onFormSubmit = (values, { resetForm }) => {
+    const formData = new FormData();
+    formData.append('image', uploadListImg.data.webinarImagepath);
+    formData.append('title', values.title);
+    formData.append('link', values.link);
+    formData.append('startDate', startDate);
+    formData.append('endDate', endDate);
+    dispatch(
+      AuthActions.createWebinarRequest({
+        formData,
+      })
+    );
 
-  const onChangefunc = e => {
+    resetForm();
+  };
+
+  const handleImageUpload = e => {
+    console.log(e, 'hexxxx');
+
     let files = e.target.files;
     const file = e.target.files[0];
 
@@ -86,8 +106,8 @@ const AddWebinar = () => {
       const reader = new FileReader();
       const { current } = uploadedImage;
       current.file = file;
-      reader.onload = evt => {
-        current.src = evt.target.result;
+      reader.onload = event => {
+        current.src = event.target.result;
       };
       reader.readAsDataURL(file);
       setUploadImg(file);
@@ -110,13 +130,8 @@ const AddWebinar = () => {
               <S.EditInputContainer>
                 <S.head>Upload Image:</S.head>
                 <S.UploadContent onClick={() => imageUploader.current.click()}>
-                  <S.UploadContentImage alt="image" src={UploadImage} />
-                  <S.UploadContentImagePlayer
-                    style={uploadImg && uploadImg.length ? { display: 'block' } : { display: 'none' }}
-                    ref={uploadedImage}
-                    alt="image"
-                  />
-                  <input hidden type="file" name="file" onChange={e => onChangefunc(e)} ref={imageUploader} />
+                  <S.UploadContentImage alt="image" ref={uploadedImage} src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                  <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
                 </S.UploadContent>
               </S.EditInputContainer>
               <S.EditInputContainer>
@@ -179,9 +194,9 @@ const AddWebinar = () => {
                         <Grid item xs={4}>
                           <TextArea
                             type="text"
-                            placeholder={intl.formatMessage({
-                              id: 'question',
-                            })}
+                            // placeholder={intl.formatMessage({
+                            //   id: 'question',
+                            // })}
                             name="textWeb"
                             value={x.textWeb}
                             error={errors.textWeb}
@@ -195,9 +210,9 @@ const AddWebinar = () => {
                         <Grid item xs={4}>
                           <TextArea
                             type="text"
-                            placeholder={intl.formatMessage({
-                              id: 'answer',
-                            })}
+                            // placeholder={intl.formatMessage({
+                            //   id: 'answer',
+                            // })}
                             name="para_web"
                             error={errors.para_web}
                             value={x.para_web}

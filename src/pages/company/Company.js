@@ -85,13 +85,14 @@ const Company = () => {
         handleCancel={handleCancel}
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
-      <input
-        type="text"
-        placeholder="Search"
-        style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
-        onChange={e => handleChange(e)}
-      />
+
       <S.buttonContainer>
+        <input
+          type="text"
+          placeholder="Search"
+          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          onChange={e => handleChange(e)}
+        />
         <S.button onClick={() => history.push(ADD_COMPANY)}>Add Company Details</S.button>
       </S.buttonContainer>
       <S.table className="table">
