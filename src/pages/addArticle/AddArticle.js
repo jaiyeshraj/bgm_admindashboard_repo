@@ -61,7 +61,7 @@ const AddArticle = props => {
   };
   console.log(val, 'data');
 
-  const uploadedImage = React.useRef(null);
+  const uploadArticleImg = React.useRef(null);
   const imageUploader = React.useRef(null);
 
   const [startDate, setStartDate] = useState(new Date());
@@ -71,9 +71,9 @@ const AddArticle = props => {
     const file = e.target.files[0];
 
     if (file) {
-      const reader = new FileReader();
-      const { current } = uploadedImage;
       current.file = file;
+      const reader = new FileReader();
+      const { current } = uploadArticleImg;
       reader.onload = event => {
         current.src = event.target.result;
       };
@@ -131,7 +131,7 @@ const AddArticle = props => {
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.head>Company Image:</S.head>
               <S.uploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
               </S.uploadContent>
               <S.EditInputContainer>
@@ -184,7 +184,7 @@ const AddArticle = props => {
                   return (
                     <div>
                       <S.uploadContent onClick={() => imageUploader.current.click()}>
-                        <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                        <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
                         <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
                       </S.uploadContent>
                       <button onClick={() => handleContentdelete(i)}>Remove</button>
