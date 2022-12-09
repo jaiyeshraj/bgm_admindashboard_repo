@@ -31,6 +31,22 @@ export const signInFailure = error => ({
   payload: error,
 });
 
+// Sign OUT
+export const signOutRequest = payload => ({
+  type: AuthActionTypes.SIGN_OUT_REQUEST,
+  payload: payload,
+});
+
+export const signOutSuccess = user => ({
+  type: AuthActionTypes.SIGN_OUT_SUCCESS,
+  payload: user,
+});
+
+export const signOutFailure = error => ({
+  type: AuthActionTypes.SIGN_OUT_FAILURE,
+  payload: error,
+});
+
 // create Department
 export const createDepartmentRequest = payload => ({
   type: AuthActionTypes.CREATE_DEPT_REQ,
@@ -655,6 +671,38 @@ export const listWebinarFailure = error => ({
   payload: error,
 });
 
+// getone WEBINAR
+export const getOneWebinarRequest = payload => ({
+  type: AuthActionTypes.GETONE_WEB_REQ,
+  payload: payload,
+});
+
+export const getOneWebinarSuccess = user => ({
+  type: AuthActionTypes.GETONE_WEB_SUC,
+  payload: user,
+});
+
+export const getOneWebinarFailure = error => ({
+  type: AuthActionTypes.GTONE_WEB_FAIL,
+  payload: error,
+});
+
+// edit Article
+export const editWebinarRequest = payload => ({
+  type: AuthActionTypes.EDIT_WEB_REQ,
+  payload: payload,
+});
+
+export const editWebinarSuccess = user => ({
+  type: AuthActionTypes.EDIT_WEB_SUC,
+  payload: user,
+});
+
+export const editWebinarFailure = error => ({
+  type: AuthActionTypes.EDIT_WEB_FAIL,
+  payload: error,
+});
+
 // DELETE Webinar
 export const deleteWebinarRequest = payload => ({
   type: AuthActionTypes.DELETE_WEBINAR_REQ,
@@ -764,6 +812,38 @@ export const editUserSuccess = user => ({
 
 export const editUserFailure = error => ({
   type: AuthActionTypes.EDIT_USER_FAIL,
+  payload: error,
+});
+
+// DELETE USER
+export const deleteUserRequest = payload => ({
+  type: AuthActionTypes.DELETE_USER_REQ,
+  payload: payload,
+});
+
+export const deleteUserSuccess = user => ({
+  type: AuthActionTypes.DELETE_USER_SUC,
+  payload: user,
+});
+
+export const deleteUserFailure = error => ({
+  type: AuthActionTypes.DELETE_USER_FAIL,
+  payload: error,
+});
+
+// LOGOUT USER
+export const logoutUserRequest = payload => ({
+  type: AuthActionTypes.LOGOUT_USER_REQ,
+  payload: payload,
+});
+
+export const logoutUserSuccess = user => ({
+  type: AuthActionTypes.LOGOUT_USER_SUC,
+  payload: user,
+});
+
+export const logoutUserFailure = error => ({
+  type: AuthActionTypes.LOGOUT_USER_FAIL,
   payload: error,
 });
 

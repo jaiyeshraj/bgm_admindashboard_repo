@@ -5,6 +5,7 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { getImageUrl } from '../../configs/utils';
+import moment from 'moment';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -20,6 +21,7 @@ const AddArticle = props => {
 
   const [val, setVal] = useState([]);
   const [contentVal, setContentVal] = useState([]);
+  const [startDate, setStartDate] = useState('');
 
   const editData = props?.location?.state;
 
@@ -63,17 +65,16 @@ const AddArticle = props => {
 
   const uploadArticleImg = React.useRef(null);
   const imageUploader = React.useRef(null);
-
-  const [startDate, setStartDate] = useState(new Date());
+  const [uploadImg, setUploadImg] = useState([]);
 
   const handleArticleImgUpd = e => {
     let files = e.target.files;
     const file = e.target.files[0];
 
     if (file) {
-      current.file = file;
       const reader = new FileReader();
       const { current } = uploadArticleImg;
+      current.file = file;
       reader.onload = event => {
         current.src = event.target.result;
       };
@@ -163,7 +164,12 @@ const AddArticle = props => {
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select Date</S.head>
-                <DatePicker wrapperClassName="datePicker" selected={startDate} onChange={date => setStartDate(date)} />
+                <DatePicker
+                  value={startDate ? startDate : 'Click to Select Date'}
+                  wrapperClassName="datePicker"
+                  selected={startDate}
+                  onChange={date => setStartDate(date)}
+                />
               </S.EditInputContainer>
 
               <S.editInputContainer>

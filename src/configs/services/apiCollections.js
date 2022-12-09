@@ -16,6 +16,7 @@ const client = new ApiService({ baseURL: BASE_URL(), apiCall: 'normalCall' });
 const ApiCollections = {
   // *********** Auth Module ********
   login: params => client.post('auth/login', params),
+  singOut: params => client.get('auth/logout', params),
   createDepartment: params => client.imgPost(`super-admin/department/save`, params),
   listDepartment: params => client.get(`super-admin/department/list?page=1&limit=10`, params),
   // listDepartment: params =>
@@ -57,6 +58,8 @@ const ApiCollections = {
   deleteArticle: params => client.delete(`super-admin/article/remove/${params.id}`),
   createWebinar: params => client.imgPost(`super-admin/webinar/save`, params),
   listWebinar: params => client.get(`super-admin/webinar/list?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),
+  getOneWebinar: params => client.get(`super-admin/webinar/${params.id}`, params),
+  editWebinar: params => client.imgPut(`super-admin/webinar/modify/${params.id}`, params.data),
   deleteWebinar: params => client.delete(`super-admin/webinar/remove/${params.id}`),
   uploadImgWeb: params => client.imgPost(`super-admin/webinar/screen-shot`, params),
   listAllUsersDept: params => client.get(`admin/user/department`, params),
@@ -64,6 +67,8 @@ const ApiCollections = {
   listUser: params => client.get(`admin/user/list?page=${params.skip}&limit=${params.limit}`, params),
   getOneUser: params => client.get(`admin/user/${params.id}`, params),
   editUser: params => client.imgPut(`admin/user/modify/${params.id}`, params.data),
+  deleteUser: params => client.delete(`admin/user/remove/${params.id}`),
+  logoutUser: params => client.imgPut(`admin/user/log-out/${params.id}`, params),
   createChallenge: params => client.imgPost(`super-admin/challenge/create`, params),
 };
 

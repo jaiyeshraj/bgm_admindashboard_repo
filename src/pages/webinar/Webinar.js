@@ -38,6 +38,12 @@ const Webinar = () => {
 
   const [show, setShow] = useState(false);
 
+  const editWebinar = editData => {
+    // const sDate = moment(editData.startDate).format('MM-DD-YYYY');
+    // const eDate = moment(editData.endDate).format('MM-DD-YYYY');
+    history.push({ pathname: ADD_WEBINAR, state: editData });
+  };
+
   const handleCancel = () => setShow(false);
   const [webinarId, setWebinarId] = useState('');
 
@@ -110,7 +116,7 @@ const Webinar = () => {
               <S.td>{moment(webinar.createdAt).format('MM/DD/YYYY')}</S.td>
               <S.td>
                 <S.actionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editWebinar(webinar)} />
                   <AiOutlineDelete
                     size={18}
                     color={'#ff1931'}

@@ -1,4 +1,4 @@
-import { takeLatest, put, all, call } from 'redux-saga/effects';
+import { takeLatest, put, all, call, delay } from 'redux-saga/effects';
 
 import ApiCollections from 'configs/services/apiCollections';
 
@@ -32,6 +32,17 @@ export function* signIn({ payload }) {
   } catch (error) {
     yield put(AuthActions.signInFailure(error));
     yield put(AuthActions.loadingStop());
+  }
+}
+
+/*************************************************/
+
+export function* signOut() {
+  try {
+    localStorage.clear();
+    yield put(AuthActions.signOutSuccess());
+  } catch (error) {
+    yield put(AuthActions.signOutFailure('SignOut Failed'));
   }
 }
 
@@ -152,6 +163,7 @@ export function* deleteDepartment({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    yield delay(500);
     window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
@@ -344,6 +356,7 @@ export function* deleteCompany({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    yield delay(500);
     window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
@@ -469,6 +482,7 @@ export function* deleteContact({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    yield delay(500);
     window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
@@ -596,6 +610,7 @@ export function* deleteAdmin({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    yield delay(500);
     window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
@@ -739,6 +754,7 @@ export function* deleteVideo({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    yield delay(500);
     window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
@@ -918,10 +934,11 @@ export function* deleteArticle({ payload }) {
   try {
     console.log('payload.data', payload);
     const response = yield call(ApiCollections.deleteArticle, payload.data);
+    console.log(response, 'rexxxsss');
     if (response && response.success) {
       payload.functionStateUpdate();
     }
-    console.log(response, 'rexxxsss');
+
     yield put(AuthActions.deleteArticleSuccess(response?.data));
     yield put(AuthActions.loadingStop());
     Swal.fire({
@@ -930,6 +947,7 @@ export function* deleteArticle({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    yield delay(500);
     window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
@@ -992,6 +1010,52 @@ export function* listWebinar({ payload }) {
 
 /*************************************************/
 
+export function* getOneWebinar({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneWebinar, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneWebinarSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneWebinarFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editWebinar({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editWebinar, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editWebinarSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editWebinarFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* deleteWebinar({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -1009,6 +1073,7 @@ export function* deleteWebinar({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    yield delay(500);
     window.location.reload();
   } catch (error) {
     if (error?.response?.status === 401) {
@@ -1158,6 +1223,67 @@ export function* editUser({ payload }) {
 
 /*************************************************/
 
+export function* deleteUser({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.deleteUser, payload.data);
+    if (response && response.success) {
+      payload.functionStateUpdate();
+    }
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.deleteUserSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+    yield delay(500);
+    window.location.reload();
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.deleteUserFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* logoutUser({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.logoutUser, payload.data);
+    if (response && response.success) {
+      payload.functionStateUpdate();
+    }
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.logoutUserSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+    window.location.reload();
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.logoutUserFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* createChallenge({ payload }) {
   console.log(payload, 'payloadCreate');
 
@@ -1207,6 +1333,7 @@ export function* refreshToken() {
 export function* authSagas() {
   yield all([
     yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn),
+    yield takeLatest(AuthActionTypes.SIGN_OUT_REQUEST, signOut),
     yield takeLatest(AuthActionTypes.CREATE_DEPT_REQ, createDepartment),
     yield takeLatest(AuthActionTypes.LIST_DEPT_REQ, listDepartment),
     yield takeLatest(AuthActionTypes.GETONE_DEPT_REQ, getOneDepartment),
@@ -1246,6 +1373,8 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.DELETE_ARTICLE_REQ, deleteArticle),
     yield takeLatest(AuthActionTypes.CREATE_WEB_REQ, createWebinar),
     yield takeLatest(AuthActionTypes.LIST_WEBINAR_REQ, listWebinar),
+    yield takeLatest(AuthActionTypes.GETONE_WEB_REQ, getOneWebinar),
+    yield takeLatest(AuthActionTypes.EDIT_WEB_REQ, editWebinar),
     yield takeLatest(AuthActionTypes.DELETE_WEBINAR_REQ, deleteWebinar),
     yield takeLatest(AuthActionTypes.CREATE_UPIMAGE_REQ, uploadImgWeb),
     yield takeLatest(AuthActionTypes.LIST_USERDEPT_REQ, listAllUsersDept),
@@ -1253,6 +1382,8 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.LIST_USER_REQ, listUser),
     yield takeLatest(AuthActionTypes.GETONE_USER_REQ, getOneUser),
     yield takeLatest(AuthActionTypes.EDIT_USER_REQ, editUser),
+    yield takeLatest(AuthActionTypes.DELETE_USER_REQ, deleteUser),
+    yield takeLatest(AuthActionTypes.LOGOUT_USER_REQ, logoutUser),
     yield takeLatest(AuthActionTypes.CREATE_CHLG_REQ, createChallenge),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);

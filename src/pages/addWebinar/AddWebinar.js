@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addWebinar.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { Grid } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
+import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -14,6 +15,7 @@ import TranslationMessage from 'configs/translations/TranslationMessage';
 import TextArea from 'components/formComponents/textArea/TextArea';
 import UploadImage from 'assets/images/uploadImg.svg';
 import * as AuthActions from 'redux/auth/auth.actions';
+import moment from 'moment';
 
 const AddWebinar = props => {
   const intl = useIntl();
@@ -23,8 +25,21 @@ const AddWebinar = props => {
 
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
+  const [uploadImg, setUploadImg] = useState([]);
+
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
+  moment().format('MM/DD/YYYY');
 
   const editData = props?.location?.state;
+  console.log(editData, 'webdata');
+
+  const getOneWebinar = useSelector(state => state.auth.getOneWebinar);
+  console.log('getOneWebinar', getOneWebinar);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneWebinarRequest());
+  }, []);
 
   const uploadListImg = useSelector(state => state.auth.uploadListImg);
   console.log('uploadListImg', uploadListImg);
@@ -66,12 +81,9 @@ const AddWebinar = props => {
     setVal(deleteVal);
   };
 
-  const [startDate, setStartDate] = useState(new Date());
-  const [endDate, setEndDate] = useState(new Date());
-
   const initialValues = {
-    title: '',
-    link: '',
+    title: editData ? editData?.title : '',
+    link: editData ? editData?.link : '',
   };
 
   const validationSchema = Yup.object({
@@ -86,23 +98,32 @@ const AddWebinar = props => {
     formData.append('link', values.link);
     formData.append('startDate', startDate);
     formData.append('endDate', endDate);
-    dispatch(
-      AuthActions.createWebinarRequest({
-        formData,
-      })
-    );
 
+    if (editData) {
+      dispatch(
+        AuthActions.editWebinarRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createWebinarRequest({
+          formData,
+        })
+      );
+    }
     resetForm();
   };
 
   const handleWebImageUpload = e => {
-    const file = e.target.files[0];
     let files = e.target.files;
+    const file = e.target.files[0];
 
     if (file) {
       const reader = new FileReader();
-      current.file = file;
       const { current } = uploadedImage;
+      current.file = file;
       reader.onload = event => {
         current.src = event.target.result;
       };
@@ -158,12 +179,12 @@ const AddWebinar = props => {
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select Start Date</S.head>
-                <DatePicker selected={startDate} onChange={date => setStartDate(date)} />
+                <DatePicker value={startDate ? startDate : 'Click to Select Date'} selected={startDate} onChange={date => setStartDate(date)} />
               </S.EditInputContainer>
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select End Date</S.head>
-                <DatePicker selected={endDate} onChange={date => setEndDate(date)} />
+                <DatePicker value={endDate ? endDate : 'Click to Select Date'} selected={endDate} onChange={date => setEndDate(date)} />
               </S.EditInputContainer>
 
               <S.editInputContainers>
