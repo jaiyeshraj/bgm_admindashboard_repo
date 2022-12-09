@@ -13,6 +13,7 @@ const FILE_BASE_URL = () => {
 };
 
 const client = new ApiService({ baseURL: BASE_URL(), apiCall: 'normalCall' });
+const client1 = new ApiService({ baseURL: BASE_URL(), apiCall: 'videoStreamCall' });
 const ApiCollections = {
   // *********** Auth Module ********
   login: params => client.post('auth/login', params),
@@ -42,7 +43,8 @@ const ApiCollections = {
   getOneAdmin: params => client.get(`super-admin/admin/${params.id}`, params),
   editAdmin: params => client.imgPut(`super-admin/admin/modify/${params.id}`, params.data),
   deleteAdmin: params => client.delete(`super-admin/admin/remove/${params.id}`),
-  uploadVideo: params => client.imgPost(`super-admin/video/upload`, params),
+  // uploadVideo: params => client.imgPost(`super-admin/video/upload`, params),
+  uploadVideo: params => client1.imgPost(`super-admin/videos/stream-upload?ext=mp4`, params),
   createVideo: params => client.imgPost(`super-admin/video/save`, params),
   listVideo: params => client.get(`super-admin/video/list?page=1&limit=3`, params),
   getOneVideo: params => client.get(`super-admin/video/${params.id}`, params),

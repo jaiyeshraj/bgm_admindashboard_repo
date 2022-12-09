@@ -137,6 +137,17 @@ const AddDepartment = props => {
                   </select>
                 </Grid>
               </S.dropInputContainer>
+              {editData && (
+                <S.EditInputContainer>
+                  <S.Head style={{ color: '#000' }}>Status</S.Head>
+                  <div>
+                    <S.CheckBoxWrapper>
+                      <S.CheckBox id="checkbox" type="checkbox" />
+                      <S.CheckBoxLabel htmlFor="checkbox" />
+                    </S.CheckBoxWrapper>
+                  </div>
+                </S.EditInputContainer>
+              )}
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>
