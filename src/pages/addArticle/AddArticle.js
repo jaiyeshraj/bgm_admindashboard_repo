@@ -241,7 +241,7 @@ const AddArticle = props => {
                           name="image"
                           accept="image/*"
                           onChange={e => {
-                            handleArtImgUpd(e, index);
+                            handleArtImgUpd(e);
                           }}
                           ref={imageArtUploader}
                         />
