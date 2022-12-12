@@ -5,7 +5,6 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { getImageUrl } from '../../configs/utils';
-import moment from 'moment';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -76,24 +75,24 @@ const AddArticle = props => {
   const uploadArtImg = React.useRef(null);
   const imageArtUploader = React.useRef(null);
 
-  const handleArtImgUpd = (e, i) => {
+  const handleArtImgUpd = e => {
     let arr = [];
     arr.push = e.target.files;
     console.log(arr, 'files');
 
     setDummy(e.target.files);
-    // const file = e.target.files[0];
+    const file = e.target.files[0];
 
-    // if (file) {
-    //   const reader = new FileReader();
-    //   const { current } = uploadArtImg;
-    //   current.file = file;
-    //   reader.onload = event => {
-    //     current.src = event.target.result;
-    //   };
-    //   reader.readAsDataURL(file);
-    //   setUpArticleImg(file);
-    // }
+    if (file) {
+      const reader = new FileReader();
+      const { current } = uploadArtImg;
+      current.file = file;
+      reader.onload = event => {
+        current.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+      setUpArticleImg(file);
+    }
     const formData = new FormData();
     formData.append('file', files[0]);
     setUpArticleImg(files);
@@ -255,12 +254,12 @@ const AddArticle = props => {
 
               {editData && (
                 <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Status</S.Head>
+                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
                   <div>
-                    <S.CheckBoxWrapper>
-                      <S.CheckBox id="checkbox" type="checkbox" />
-                      <S.CheckBoxLabel htmlFor="checkbox" />
-                    </S.CheckBoxWrapper>
+                    <S.CheckBoxesWrapper>
+                      <S.CheckBoxes id="checkbox" type="checkbox" />
+                      <S.CheckBoxesLabel htmlFor="checkbox" />
+                    </S.CheckBoxesWrapper>
                   </div>
                 </S.EditInputContainer>
               )}

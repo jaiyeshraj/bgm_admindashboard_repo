@@ -141,10 +141,10 @@ const AddDepartment = props => {
                 <S.EditInputContainer>
                   <S.Head style={{ color: '#000' }}>Status</S.Head>
                   <div>
-                    <S.CheckBoxWrapper>
-                      <S.CheckBox id="checkbox" type="checkbox" />
-                      <S.CheckBoxLabel htmlFor="checkbox" />
-                    </S.CheckBoxWrapper>
+                    <S.checkBoxWrapper>
+                      <S.checkBox type="checkbox" id="checkbox" />
+                      <S.checkBoxLabel htmlFor="checkbox" />
+                    </S.checkBoxWrapper>
                   </div>
                 </S.EditInputContainer>
               )}

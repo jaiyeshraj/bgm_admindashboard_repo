@@ -60,11 +60,11 @@ const Users = () => {
     history.push({ pathname: ADD_USER, state: editData });
   };
 
-  const logoutUser = userId => {
+  const logoutUser = id => {
     dispatch(
       AuthActions.logoutUserRequest({
         data: {
-          id: userId,
+          id: id,
         },
       })
     );
@@ -83,18 +83,17 @@ const Users = () => {
       <CustomModal
         confirmBtn
         show={show}
-        handleOk={handleDelete}
         handleCancel={handleCancel}
+        handleOk={handleDelete}
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
 
       <S.buttonContainer>
         <input
           type="text"
-          value=""
           name="keyword"
           placeholder="Search"
-          style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          style={{ marginTop: '48px', border: '1px solid black', padding: '6px', borderRadius: '6px', width: '20%' }}
           onChange={() => {}}
         />
         <S.button onClick={() => history.push(ADD_USER)}>Add User</S.button>

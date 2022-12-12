@@ -75,13 +75,13 @@ export const dropInputContainer = styled.div`
   color: black;
   margin: 20px 0px;
 `;
-export const CheckBox = styled.input`
+export const checkBox = styled.input`
   opacity: 0;
   z-index: 1;
   border-radius: 15px;
   width: 42px;
   height: 26px;
-  &:checked + ${CheckBoxLabel} {
+  &:checked + ${checkBoxLabel} {
     background: #4fbe79;
     &::after {
       content: '';
@@ -94,10 +94,10 @@ export const CheckBox = styled.input`
     }
   }
 `;
-export const CheckBoxWrapper = styled.div`
+export const checkBoxWrapper = styled.div`
   position: relative;
 `;
-export const CheckBoxLabel = styled.label`
+export const checkBoxLabel = styled.label`
   position: absolute;
   top: 0;
   left: 0;

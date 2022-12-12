@@ -39,8 +39,6 @@ const Webinar = () => {
   const [show, setShow] = useState(false);
 
   const editWebinar = editData => {
-    // const sDate = moment(editData.startDate).format('MM-DD-YYYY');
-    // const eDate = moment(editData.endDate).format('MM-DD-YYYY');
     history.push({ pathname: ADD_WEBINAR, state: editData });
   };
 

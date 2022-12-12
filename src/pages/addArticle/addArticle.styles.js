@@ -97,13 +97,13 @@ export const Head = styled.h1`
   font-weight: 100;
 `;
 
-export const CheckBox = styled.input`
+export const CheckBoxes = styled.input`
   opacity: 0;
   z-index: 1;
   border-radius: 15px;
   width: 42px;
   height: 26px;
-  &:checked + ${CheckBoxLabel} {
+  &:checked + ${CheckBoxesLabel} {
     background: #4fbe79;
     &::after {
       content: '';
@@ -116,10 +116,10 @@ export const CheckBox = styled.input`
     }
   }
 `;
-export const CheckBoxWrapper = styled.div`
+export const CheckBoxesWrapper = styled.div`
   position: relative;
 `;
-export const CheckBoxLabel = styled.label`
+export const CheckBoxesLabel = styled.label`
   position: absolute;
   top: 0;
   left: 0;

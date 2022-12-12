@@ -25,7 +25,8 @@ const AddWebinar = props => {
 
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
-  const [uploadImg, setUploadImg] = useState([]);
+  const [webUpImg, setWebUpImg] = useState([]);
+  console.log(webUpImg, 'webUpImg');
 
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
@@ -128,11 +129,11 @@ const AddWebinar = props => {
         current.src = event.target.result;
       };
       reader.readAsDataURL(file);
-      setUploadImg(file);
+      setWebUpImg(file);
     }
     const formData = new FormData();
     formData.append('file', files[0]);
-    setUploadImg(files);
+    setWebUpImg(files);
     dispatch(AuthActions.UpImageWebRequest({ formData }));
   };
 

@@ -3,7 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './addCompany.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { SketchPicker } from 'react-color';
-import { getImageUrl, isFirefox } from '../../configs/utils';
+import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -86,9 +86,6 @@ const AddCompany = props => {
     formData.append('companyCode', values.companyCode);
     formData.append('logo', uploadCompImg.data.logoPath);
     formData.append('colorCode', background);
-    // if (editData) {
-    //   formData.append('status', true);
-    // }
 
     console.log(editData, 'Edit step 1');
     if (editData) {

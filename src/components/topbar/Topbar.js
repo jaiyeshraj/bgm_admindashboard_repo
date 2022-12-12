@@ -34,11 +34,6 @@ const Topbar = props => {
 
   const logoutRedirection = () => history.push('/login');
 
-  // const handleLogout = () => {
-  //   localStorage.clear();
-  //   logoutRedirection();
-  // };
-
   const handleLogout = () => {
     dispatch(AuthActions.signOutRequest());
     logoutRedirection();
