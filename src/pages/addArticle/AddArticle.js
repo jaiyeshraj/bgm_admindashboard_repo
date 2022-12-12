@@ -230,7 +230,7 @@ const AddArticle = props => {
 
               <S.editInputContainer>
                 <button onClick={() => handleContentAdd()}>Content</button>
-                {contentVal.map((_, index) => {
+                {contentVal.map(i => {
                   return (
                     <div>
                       <S.uploadContent onClick={() => imageArtUploader.current.click()}>
