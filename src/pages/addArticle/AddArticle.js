@@ -21,7 +21,9 @@ const AddArticle = props => {
 
   const [val, setVal] = useState([]);
   const [contentVal, setContentVal] = useState([]);
+  console.log(contentVal, 'content');
   const [startDate, setStartDate] = useState('');
+  const [dummy, setDummy] = useState([]);
 
   const editData = props?.location?.state;
 
@@ -30,7 +32,7 @@ const AddArticle = props => {
 
   const uploadListFile = useSelector(state => state.auth.uploadListFile);
   console.log('uploadListFile', uploadListFile);
-
+  console.log(dummy, 'dummy');
   useEffect(() => {
     dispatch(AuthActions.getOneArticleRequest());
   }, []);
@@ -75,20 +77,23 @@ const AddArticle = props => {
   const imageArtUploader = React.useRef(null);
 
   const handleArtImgUpd = (e, i) => {
-    // let files[i] = e.target.files;
-    console.log(files, 'filesss');
+    let arr = [];
+    arr.push = e.target.files;
+    console.log(arr, 'files');
+
+    setDummy(e.target.files);
     // const file = e.target.files[0];
 
-    if (file) {
-      const reader = new FileReader();
-      const { current } = uploadArtImg;
-      current.file = file;
-      reader.onload = event => {
-        current.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-      setUpArticleImg(file);
-    }
+    // if (file) {
+    //   const reader = new FileReader();
+    //   const { current } = uploadArtImg;
+    //   current.file = file;
+    //   reader.onload = event => {
+    //     current.src = event.target.result;
+    //   };
+    //   reader.readAsDataURL(file);
+    //   setUpArticleImg(file);
+    // }
     const formData = new FormData();
     formData.append('file', files[0]);
     setUpArticleImg(files);
@@ -226,7 +231,7 @@ const AddArticle = props => {
 
               <S.editInputContainer>
                 <button onClick={() => handleContentAdd()}>Content</button>
-                {contentVal.map((i, index) => {
+                {contentVal.map((_, index) => {
                   return (
                     <div>
                       <S.uploadContent onClick={() => imageArtUploader.current.click()}>
@@ -236,8 +241,8 @@ const AddArticle = props => {
                           type="file"
                           name="image"
                           accept="image/*"
-                          onChange={() => {
-                            handleArtImgUpd(index);
+                          onChange={e => {
+                            handleArtImgUpd(e, index);
                           }}
                           ref={imageArtUploader}
                         />
