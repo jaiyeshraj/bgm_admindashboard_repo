@@ -13,6 +13,7 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 import UploadImage from 'assets/images/uploadImg.svg';
+import moment from 'moment';
 
 const AddArticle = props => {
   const intl = useIntl();
@@ -23,6 +24,8 @@ const AddArticle = props => {
   console.log(contentVal, 'content');
   const [startDate, setStartDate] = useState('');
   const [dummy, setDummy] = useState([]);
+
+  console.log(setStartDate, 'sgdgg');
 
   const editData = props?.location?.state;
 
@@ -35,6 +38,10 @@ const AddArticle = props => {
   useEffect(() => {
     dispatch(AuthActions.getOneArticleRequest());
   }, []);
+
+  // useEffect(() => {
+  //   setStartDate(moment(editData.startDate).format('MM-DD-YYYY'));
+  // }, [startDate]);
 
   const handleAdd = () => {
     console.log('handleAdd');
@@ -148,6 +155,7 @@ const AddArticle = props => {
       });
     }
     if (editData) {
+      setStartDate(moment(editData.startDate).format('MM-DD-YYYY'));
       console.log('Edit step 2');
       dispatch(
         AuthActions.editArticleRequest({
@@ -210,6 +218,7 @@ const AddArticle = props => {
                 <S.head style={{ color: '#000' }}>Select Date</S.head>
                 <DatePicker
                   value={startDate ? startDate : 'Click to Select Date'}
+                  // value={editData ? startDate : 'Click to Select Date'}
                   wrapperClassName="datePicker"
                   selected={startDate}
                   onChange={date => setStartDate(date)}

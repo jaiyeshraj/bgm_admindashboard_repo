@@ -15,13 +15,11 @@ const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  const getAdminList = useSelector(state => state.auth.getAdminList);
-
-  const getOneAdmin = useSelector(state => state.auth.getOneAdmin);
-
   const editData = props?.location?.state;
+  console.log(editData, 'editData');
 
   const [companyIds, setCompanyIds] = useState('');
+  const [status, setStatus] = useState(editData ? editData?.status : status);
 
   useEffect(() => {
     dispatch(AuthActions.getOneAdminRequest());
@@ -30,6 +28,7 @@ const AddAdmin = props => {
   useEffect(() => {
     if (editData) {
       setCompanyIds(editData.company);
+      setStatus(editData?.status);
     }
   }, [editData]);
 
@@ -70,6 +69,10 @@ const AddAdmin = props => {
     }
 
     formData.append('companyId', companyIds);
+
+    if (editData) {
+      formData.append('status', status);
+    }
 
     if (editData) {
       dispatch(
@@ -177,12 +180,25 @@ const AddAdmin = props => {
                   <S.Head style={{ color: '#000' }}>Status</S.Head>
                   <div>
                     <S.CheckBoxWrapper>
-                      <S.CheckBox id="checkbox" type="checkbox" />
+                      <S.CheckBox
+                        id="checkbox"
+                        type="checkbox"
+                        checked={status}
+                        onChange={e => {
+                          console.log(e.target.checked, 'cccc');
+                          if (e.target.checked === true) {
+                            setStatus(true);
+                          } else {
+                            setStatus(false);
+                          }
+                        }}
+                      />
                       <S.CheckBoxLabel htmlFor="checkbox" />
                     </S.CheckBoxWrapper>
                   </div>
                 </S.EditInputContainer>
               )}
+
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>

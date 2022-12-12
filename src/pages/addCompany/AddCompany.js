@@ -17,21 +17,28 @@ const AddCompany = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  const [status, setStatus] = useState(editData ? editData?.status : Boolean);
+  const [status, setStatus] = useState(editData ? editData?.status : status);
 
   const getOneCompany = useSelector(state => state.auth.getOneCompany);
   console.log('getOneCompany', getOneCompany);
 
   const uploadCompImg = useSelector(state => state.auth.uploadCompImg);
-  console.log('uploadCompImg', uploadCompImg);
-
+  console.log('uploadCompImg', uploadCompImg?.data?.logoPath);
+  const [imgUpload, setImgUpload] = useState(editData ? editData.logo : uploadCompImg?.data?.logoPath);
+  console.log(imgUpload, 'imgUpload');
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
   console.log('editData :', editData);
-  console.log(status, 'statat');
   useEffect(() => {
     dispatch(AuthActions.getOneCompanyRequest());
   }, []);
+
+  useEffect(() => {
+    if (editData) {
+      setStatus(editData?.status);
+      setImgUpload(editData?.logo);
+    }
+  }, [editData]);
 
   const [background, setBackground] = useState(editData ? editData?.colorCode : '');
   console.log(background, 'hexxxx');
@@ -84,8 +91,11 @@ const AddCompany = props => {
     const formData = new FormData();
     formData.append('name', values.name);
     formData.append('companyCode', values.companyCode);
-    formData.append('logo', uploadCompImg.data.logoPath);
+    formData.append('logo', imgUpload);
     formData.append('colorCode', background);
+    if (editData) {
+      formData.append('status', status);
+    }
 
     console.log(editData, 'Edit step 1');
     if (editData) {
@@ -166,7 +176,19 @@ const AddCompany = props => {
                     <S.Head style={{ color: '#000' }}>Status</S.Head>
                     <div>
                       <S.CheckBoxWrapper>
-                        <S.CheckBox id="checkbox" type="checkbox" onChange={e => setStatus(e.target.checked)} />
+                        <S.CheckBox
+                          id="checkbox"
+                          checked={status}
+                          type="checkbox"
+                          onChange={e => {
+                            console.log(e.target.checked, 'cccc');
+                            if (e.target.checked === true) {
+                              setStatus(true);
+                            } else {
+                              setStatus(false);
+                            }
+                          }}
+                        />
                         <S.CheckBoxLabel htmlFor="checkbox" />
                       </S.CheckBoxWrapper>
                     </div>

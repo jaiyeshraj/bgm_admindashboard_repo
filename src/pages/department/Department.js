@@ -14,6 +14,7 @@ import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
+import { MdVerified, MdCancel } from 'react-icons/md';
 
 //ROUTES
 import { ADD_DEPARTMENT } from '../../routes/routes';
@@ -68,7 +69,7 @@ const Department = () => {
     history.push({ pathname: ADD_DEPARTMENT, state: editData });
   };
 
-  const names = ['Department Name', 'Company Id', 'Department Code', 'Created At', 'Actions'];
+  const names = ['Department Name', 'Company Id', 'Department Code', 'Created At', 'Status', 'Actions'];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
@@ -111,7 +112,17 @@ const Department = () => {
             <S.td>{x.companyId}</S.td>
             <S.td>{x.departmentCode}</S.td>
             <S.td>{moment(x.createdAt).format('MM/DD/YYYY')}</S.td>
-
+            <S.td>
+              {x.status ? (
+                <>
+                  <MdVerified />
+                </>
+              ) : (
+                <>
+                  <MdCancel />
+                </>
+              )}
+            </S.td>
             <S.td>
               <S.actionDiv>
                 <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editDepartment(x)} />

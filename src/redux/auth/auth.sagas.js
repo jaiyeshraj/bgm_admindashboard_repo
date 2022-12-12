@@ -629,7 +629,7 @@ export function* uploadVideo({ payload }) {
 
   yield put(AuthActions.loadingStart());
   try {
-    const response = yield call(ApiCollections.uploadVideo, payload.formData);
+    const response = yield call(ApiCollections.uploadVideo, payload);
     yield put(AuthActions.createUploadVideoSuccess(response));
     yield put(AuthActions.loadingStop());
   } catch (error) {

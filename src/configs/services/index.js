@@ -61,6 +61,10 @@ class ApiService {
       client.interceptors.request.use(
         function (config) {
           config.headers['Content-Type'] = 'application/octet-stream';
+          if (Authorization()) {
+            config.headers.Authorization = 'Bearer ' + Authorization();
+          }
+
           return config;
         },
         function (error) {
@@ -100,6 +104,7 @@ class ApiService {
   }
 
   imgPost(path, payload) {
+    console.log('payload', payload);
     return this.client.post(path, payload).then(response => response.data);
   }
 

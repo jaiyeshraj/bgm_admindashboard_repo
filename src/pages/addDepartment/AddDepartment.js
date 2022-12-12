@@ -17,6 +17,8 @@ const AddDepartment = props => {
   const [companyIds, setCompanyIds] = useState('');
   console.log('companyIds', companyIds);
 
+  const [status, setStatus] = useState(editData ? editData?.status : status);
+
   const getOneDepartment = useSelector(state => state.auth.getOneDepartment);
   console.log('getOneDepartment', getOneDepartment);
 
@@ -32,6 +34,12 @@ const AddDepartment = props => {
 
   useEffect(() => {
     dispatch(AuthActions.getOneDepartmentRequest());
+  }, []);
+
+  useEffect(() => {
+    if (editData) {
+      setStatus(editData?.status);
+    }
   }, []);
 
   const initialValues = {
@@ -60,6 +68,10 @@ const AddDepartment = props => {
     formData.append('departmentCode', values.departmentCode);
     console.log(values.name, values.companyId, 'values.departmentCode');
     console.log('error', 'errsss');
+    if (editData) {
+      formData.append('status', status);
+    }
+
     if (editData) {
       console.log('Edit step 2');
       dispatch(
@@ -142,7 +154,19 @@ const AddDepartment = props => {
                   <S.Head style={{ color: '#000' }}>Status</S.Head>
                   <div>
                     <S.checkBoxWrapper>
-                      <S.checkBox type="checkbox" id="checkbox" />
+                      <S.checkBox
+                        type="checkbox"
+                        checked={status}
+                        id="checkbox"
+                        onChange={e => {
+                          console.log(e.target.checked, 'cccc');
+                          if (e.target.checked === true) {
+                            setStatus(true);
+                          } else {
+                            setStatus(false);
+                          }
+                        }}
+                      />
                       <S.checkBoxLabel htmlFor="checkbox" />
                     </S.checkBoxWrapper>
                   </div>
