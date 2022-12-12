@@ -54,6 +54,10 @@ const INITIAL_STATE = {
   webinarList: [],
   getOneArticle: [],
   editArticle: [],
+  getOneWebinar: [],
+  editWebinar: [],
+  deleteUser: [],
+  logoutUser: [],
 };
 
 /*************************************************/
@@ -66,6 +70,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         registrationData: { ...state.registrationData, ...action.payload },
       };
     case AuthActionTypes.SIGN_IN_SUCCESS:
+      return {
+        ...state,
+        trainer_token: action.payload,
+      };
+    case AuthActionTypes.SIGN_OUT_SUCCESS:
       return {
         ...state,
         trainer_token: action.payload,
@@ -276,6 +285,16 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         getWebinarList: action.payload,
       };
+    case AuthActionTypes.GETONE_WEB_SUC:
+      return {
+        ...state,
+        getOneWebinar: action.payload,
+      };
+    case AuthActionTypes.EDIT_WEB_SUC:
+      return {
+        ...state,
+        editWebinar: action.payload,
+      };
     case AuthActionTypes.DELETE_WEBINAR_SUC:
       return {
         ...state,
@@ -310,6 +329,16 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         editUser: action.payload,
+      };
+    case AuthActionTypes.DELETE_USER_SUC:
+      return {
+        ...state,
+        deleteUser: action.payload,
+      };
+    case AuthActionTypes.LOGOUT_USER_SUC:
+      return {
+        ...state,
+        logoutUser: action.payload,
       };
     case AuthActionTypes.CREATE_CHLG_SUC:
       return {

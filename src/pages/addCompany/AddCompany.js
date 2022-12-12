@@ -17,6 +17,8 @@ const AddCompany = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
+  const [status, setStatus] = useState(editData ? editData?.status : Boolean);
+
   const getOneCompany = useSelector(state => state.auth.getOneCompany);
   console.log('getOneCompany', getOneCompany);
 
@@ -26,7 +28,7 @@ const AddCompany = props => {
   console.log(props?.location, 'propss');
   const editData = props?.location?.state;
   console.log('editData :', editData);
-
+  console.log(status, 'statat');
   useEffect(() => {
     dispatch(AuthActions.getOneCompanyRequest());
   }, []);
@@ -84,9 +86,11 @@ const AddCompany = props => {
     formData.append('companyCode', values.companyCode);
     formData.append('logo', uploadCompImg.data.logoPath);
     formData.append('colorCode', background);
+
     console.log(editData, 'Edit step 1');
     if (editData) {
       console.log('Edit step 2');
+
       dispatch(
         AuthActions.editCompanyRequest({
           id: editData?._id,
@@ -138,7 +142,7 @@ const AddCompany = props => {
               </S.EditInputContainer>
               <S.Head>Company Logo:</S.Head>
               <S.UploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.logo) : UploadImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
 
@@ -157,6 +161,17 @@ const AddCompany = props => {
                 </button>
 
                 {showColor && <SketchPicker color={background} onChangeComplete={handleChangeComplete} />}
+                {editData && (
+                  <S.EditInputContainer>
+                    <S.Head style={{ color: '#000' }}>Status</S.Head>
+                    <div>
+                      <S.CheckBoxWrapper>
+                        <S.CheckBox id="checkbox" type="checkbox" onChange={e => setStatus(e.target.checked)} />
+                        <S.CheckBoxLabel htmlFor="checkbox" />
+                      </S.CheckBoxWrapper>
+                    </div>
+                  </S.EditInputContainer>
+                )}
               </S.EditInputContainer>
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />

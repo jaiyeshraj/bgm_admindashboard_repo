@@ -8,7 +8,14 @@ const HEADERS = {
   'x-app-version': '1.0.0',
   'x-api-key': process.env.REACT_APP_X_API_KEY,
   'Accept-Language': language,
-  'Content-Type': 'application/json',
+  // 'Content-Type': 'application/json',
+};
+const HEADERS1 = {
+  'Api-Version': '1.0.0',
+  'x-app-version': '1.0.0',
+  'x-api-key': process.env.REACT_APP_X_API_KEY,
+  'Accept-Language': language,
+  'Content-Type': 'application/octet-stream',
 };
 const Authorization = () => window.localStorage.getItem('token');
 const refreshAuthorization = () => window.localStorage.getItem('refreshToken');
@@ -25,6 +32,7 @@ class ApiService {
     if (apiCall === 'normalCall') {
       client.interceptors.request.use(
         config => {
+          config.headers['Content-Type'] = 'application/json';
           if (Authorization()) {
             config.headers.Authorization = 'Bearer ' + Authorization();
           }
@@ -42,6 +50,17 @@ class ApiService {
           if (refreshAuthorization()) {
             config.headers.Authorization = 'Bearer ' + refreshAuthorization();
           }
+          return config;
+        },
+        function (error) {
+          return Promise.reject(error);
+        }
+      );
+    }
+    if (apiCall === 'videoStreamCall') {
+      client.interceptors.request.use(
+        function (config) {
+          config.headers['Content-Type'] = 'application/octet-stream';
           return config;
         },
         function (error) {

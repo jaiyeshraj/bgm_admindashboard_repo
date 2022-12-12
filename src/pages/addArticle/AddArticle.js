@@ -20,6 +20,9 @@ const AddArticle = props => {
 
   const [val, setVal] = useState([]);
   const [contentVal, setContentVal] = useState([]);
+  console.log(contentVal, 'content');
+  const [startDate, setStartDate] = useState('');
+  const [dummy, setDummy] = useState([]);
 
   const editData = props?.location?.state;
 
@@ -28,12 +31,13 @@ const AddArticle = props => {
 
   const uploadListFile = useSelector(state => state.auth.uploadListFile);
   console.log('uploadListFile', uploadListFile);
-
+  console.log(dummy, 'dummy');
   useEffect(() => {
     dispatch(AuthActions.getOneArticleRequest());
   }, []);
 
   const handleAdd = () => {
+    console.log('handleAdd');
     const abc = [...val, []];
     setVal(abc);
   };
@@ -63,17 +67,46 @@ const AddArticle = props => {
 
   const uploadArticleImg = React.useRef(null);
   const imageUploader = React.useRef(null);
+  const [uploadImg, setUploadImg] = useState([]);
+  console.log(uploadImg, 'uploadImg');
 
-  const [startDate, setStartDate] = useState(new Date());
+  const [upArticleImg, setUpArticleImg] = useState([]);
+  console.log(upArticleImg, 'upArticleImg');
+  const uploadArtImg = React.useRef(null);
+  const imageArtUploader = React.useRef(null);
+
+  const handleArtImgUpd = e => {
+    let arr = [];
+    arr.push = e.target.files;
+    console.log(arr, 'files');
+
+    setDummy(e.target.files);
+    const file = e.target.files[0];
+
+    if (file) {
+      const reader = new FileReader();
+      const { current } = uploadArtImg;
+      current.file = file;
+      reader.onload = event => {
+        current.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+      setUpArticleImg(file);
+    }
+    const formData = new FormData();
+    formData.append('file', files[0]);
+    setUpArticleImg(files);
+    dispatch(AuthActions.UpArticleRequest({ formData }));
+  };
 
   const handleArticleImgUpd = e => {
     let files = e.target.files;
     const file = e.target.files[0];
 
     if (file) {
-      current.file = file;
       const reader = new FileReader();
       const { current } = uploadArticleImg;
+      current.file = file;
       reader.onload = event => {
         current.src = event.target.result;
       };
@@ -102,6 +135,18 @@ const AddArticle = props => {
     formData.append('title', values.title);
     formData.append('writtenBy', values.writtenBy);
     formData.append('date', startDate);
+    {
+      val.forEach((txt, key) => {
+        formData.append(`description${[key]}[type]`, 'text');
+        formData.append(`description${[key]}[content]`, txt);
+      });
+    }
+    {
+      upArticleImg.forEach((img, key) => {
+        formData.append(`description${[key]}[type]`, 'image');
+        formData.append(`description${[key]}[content]`, img);
+      });
+    }
     if (editData) {
       console.log('Edit step 2');
       dispatch(
@@ -163,7 +208,12 @@ const AddArticle = props => {
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select Date</S.head>
-                <DatePicker wrapperClassName="datePicker" selected={startDate} onChange={date => setStartDate(date)} />
+                <DatePicker
+                  value={startDate ? startDate : 'Click to Select Date'}
+                  wrapperClassName="datePicker"
+                  selected={startDate}
+                  onChange={date => setStartDate(date)}
+                />
               </S.EditInputContainer>
 
               <S.editInputContainer>
@@ -183,15 +233,37 @@ const AddArticle = props => {
                 {contentVal.map(i => {
                   return (
                     <div>
-                      <S.uploadContent onClick={() => imageUploader.current.click()}>
-                        <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
-                        <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
+                      <S.uploadContent onClick={() => imageArtUploader.current.click()}>
+                        <S.UploadContentImg ref={uploadArtImg} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                        <input
+                          hidden
+                          type="file"
+                          name="image"
+                          accept="image/*"
+                          onChange={e => {
+                            handleArtImgUpd(e);
+                          }}
+                          ref={imageArtUploader}
+                        />
                       </S.uploadContent>
                       <button onClick={() => handleContentdelete(i)}>Remove</button>
                     </div>
                   );
                 })}
               </S.editInputContainer>
+
+              {editData && (
+                <S.EditInputContainer>
+                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
+                  <div>
+                    <S.CheckBoxesWrapper>
+                      <S.CheckBoxes id="checkbox" type="checkbox" />
+                      <S.CheckBoxesLabel htmlFor="checkbox" />
+                    </S.CheckBoxesWrapper>
+                  </div>
+                </S.EditInputContainer>
+              )}
+
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>

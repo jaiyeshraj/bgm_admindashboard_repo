@@ -6,6 +6,6 @@ const messages = {
   en: messages_en,
 };
 let language = navigator.language.split(/[-_]/)[0];
-language = 'de';
+language = 'en';
 
 export { messages, language };

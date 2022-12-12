@@ -7,6 +7,7 @@ import { useHistory } from 'react-router-dom';
 import CustomModal from 'components/modal/Modal';
 import CustomToggle from 'components/toggle/Toggle';
 import TranslationMessage from 'configs/translations/TranslationMessage';
+import * as AuthActions from 'redux/auth/auth.actions';
 
 //icon
 import { FiMenu } from 'react-icons/fi';
@@ -34,7 +35,7 @@ const Topbar = props => {
   const logoutRedirection = () => history.push('/login');
 
   const handleLogout = () => {
-    localStorage.clear();
+    dispatch(AuthActions.signOutRequest());
     logoutRedirection();
   };
 

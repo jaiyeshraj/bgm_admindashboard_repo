@@ -4,6 +4,7 @@ import * as S from './users.styles';
 import Pagination from '@material-ui/lab/Pagination';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import CustomModal from 'components/modal/Modal';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -12,7 +13,7 @@ import * as AuthActions from 'redux/auth/auth.actions';
 //ROUTES
 import { ADD_USER } from '../../routes/routes';
 
-import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
+import { AiOutlineEdit, AiOutlineDelete, AiOutlineLogout } from 'react-icons/ai';
 import { MdVerified, MdCancel } from 'react-icons/md';
 
 const Users = () => {
@@ -20,7 +21,7 @@ const Users = () => {
   const history = useHistory();
   const dispatch = useDispatch();
 
-  const names = ['First Name', 'Last Name', 'Department', 'AccessCode', 'Email', 'Status', 'Active', 'IsLogin ', 'Actions'];
+  const names = ['First Name', 'Last Name', 'Department', 'AccessCode', 'Email', 'Status', 'Active', 'IsLogin ', 'Actions', 'logout'];
   const [page, setPage] = useState(1);
   const limit = 10;
 
@@ -30,8 +31,43 @@ const Users = () => {
   const totalPages_pre = totalUserCount / limit;
   const totalPages = totalUserCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
+  const [show, setShow] = useState(false);
+
+  const handleCancel = () => setShow(false);
+  const [userId, setUserId] = useState('');
+
+  const deleteItem = val => {
+    setUserId(val);
+    setShow(true);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listUserRequest());
+    };
+    dispatch(
+      AuthActions.deleteUserRequest({
+        data: {
+          id: userId,
+        },
+        functionStateUpdate,
+      })
+    );
+    setShow(false);
+  };
+
   const editUser = editData => {
     history.push({ pathname: ADD_USER, state: editData });
+  };
+
+  const logoutUser = id => {
+    dispatch(
+      AuthActions.logoutUserRequest({
+        data: {
+          id: id,
+        },
+      })
+    );
   };
 
   const changePage = (_selected, value) => {
@@ -44,13 +80,20 @@ const Users = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'users' })}>
+      <CustomModal
+        confirmBtn
+        show={show}
+        handleCancel={handleCancel}
+        handleOk={handleDelete}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
+      />
+
       <S.buttonContainer>
         <input
           type="text"
-          value=""
           name="keyword"
           placeholder="Search"
-          style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          style={{ marginTop: '48px', border: '1px solid black', padding: '6px', borderRadius: '6px', width: '20%' }}
           onChange={() => {}}
         />
         <S.button onClick={() => history.push(ADD_USER)}>Add User</S.button>
@@ -110,15 +153,24 @@ const Users = () => {
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editUser(user)} />
-                  <AiOutlineDelete size={18} color={'#ff1931'} />
+                  <AiOutlineDelete
+                    size={18}
+                    color={'#ff1931'}
+                    onClick={() => {
+                      deleteItem(user._id);
+                    }}
+                  />
                 </S.actionDiv>
+              </S.td>
+              <S.td>
+                <AiOutlineLogout onClick={() => logoutUser(user._id)} />
               </S.td>
             </S.tr>
           ))}
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 0} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 10} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );
