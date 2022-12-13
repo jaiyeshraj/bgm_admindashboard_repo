@@ -49,13 +49,22 @@ const AddVideos = props => {
     console.log('uploadListVideo', uploadListVideo);
     formData.append('title', values.title);
     formData.append('date', startDate);
-    if (!editData) {
+    // if (!editData) {
+    //   formData.append('video', uploadListVideo.data.url);
+    //   formData.append('videoDuration', uploadListVideo.data.length);
+    // }
+
+    // if (editData) {
+    //   formData.append('video', uploadVideo);
+    // }
+
+    if (uploadListVideo) {
       formData.append('video', uploadListVideo.data.url);
       formData.append('videoDuration', uploadListVideo.data.length);
-    }
-
-    if (editData) {
-      formData.append('video', uploadVideo);
+    } else {
+      if (editData) {
+        formData.append('video', uploadVideo);
+      }
     }
 
     if (editData) {

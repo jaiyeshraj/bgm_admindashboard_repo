@@ -93,16 +93,17 @@ const AddCompany = props => {
     const formData = new FormData();
     formData.append('name', values.name);
     formData.append('companyCode', values.companyCode);
-    // formData.append('logo', imgUpload);
-    if (!editData) {
+
+    if (uploadCompImg?.data?.logoPath) {
       formData.append('logo', uploadCompImg?.data?.logoPath);
+    } else {
+      if (editData) {
+        formData.append('logo', imgUpload);
+      }
     }
     formData.append('colorCode', background);
     if (editData) {
       formData.append('status', status);
-    }
-    if (editData) {
-      formData.append('logo', imgUpload);
     }
 
     console.log(editData, 'Edit step 1');
