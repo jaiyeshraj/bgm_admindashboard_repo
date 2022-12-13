@@ -106,6 +106,7 @@ export const CheckBoxes = styled.input`
   &:checked + ${CheckBoxesLabel} {
     background: #4fbe79;
     &::after {
+      background: #4fbe79;
       content: '';
       display: block;
       border-radius: 50%;

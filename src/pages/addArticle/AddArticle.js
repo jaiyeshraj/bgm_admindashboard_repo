@@ -20,11 +20,12 @@ const AddArticle = props => {
   const dispatch = useDispatch();
 
   const editData = props?.location?.state;
+  console.log(editData, 'ediy777');
 
   const [val, setVal] = useState([]);
   const [contentVal, setContentVal] = useState([]);
   console.log(contentVal, 'content');
-  const [startDate, setStartDate] = useState(editData ? moment(editData.startDate).format('MM-DD-YYYY') : '');
+  const [startDate, setStartDate] = useState(editData ? moment(editData.date).format('MM-DD-YYYY') : '');
   const [dummy, setDummy] = useState([]);
 
   console.log(setStartDate, 'sgdgg');

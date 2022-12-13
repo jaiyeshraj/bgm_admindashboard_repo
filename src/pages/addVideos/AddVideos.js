@@ -4,7 +4,7 @@ import * as S from './addVideos.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { getImageUrl, isFirefox } from '../../configs/utils';
+import { getImageUrl } from '../../configs/utils';
 
 import UploadVideoImage from 'assets/images/videoIcon.png';
 
@@ -34,7 +34,7 @@ const AddVideos = props => {
 
   const uploadedVideo = React.useRef(null);
   const videoUploader = React.useRef(null);
-  const [uploadVideo, setUploadVideo] = useState([]);
+  const [uploadVideo, setUploadVideo] = useState(editData ? editData.video : []);
 
   const initialValues = {
     title: editData ? editData?.title : '',
@@ -49,9 +49,14 @@ const AddVideos = props => {
     console.log('uploadListVideo', uploadListVideo);
     formData.append('title', values.title);
     formData.append('date', startDate);
+    if (!editData) {
+      formData.append('video', uploadListVideo.data.url);
+      formData.append('videoDuration', uploadListVideo.data.length);
+    }
 
-    formData.append('video', uploadListVideo.data.url);
-    formData.append('videoDuration', uploadListVideo.data.length);
+    if (editData) {
+      formData.append('video', uploadVideo);
+    }
 
     if (editData) {
       console.log('Edit step 2');

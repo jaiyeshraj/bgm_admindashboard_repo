@@ -16,6 +16,8 @@ import UploadImage from 'assets/images/uploadImg.svg';
 const AddCompany = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const editData = props?.location?.state;
+  console.log('editData :', editData);
 
   const [status, setStatus] = useState(editData ? editData?.status : status);
 
@@ -24,11 +26,11 @@ const AddCompany = props => {
 
   const uploadCompImg = useSelector(state => state.auth.uploadCompImg);
   console.log('uploadCompImg', uploadCompImg?.data?.logoPath);
-  const [imgUpload, setImgUpload] = useState(editData ? editData.logo : uploadCompImg?.data?.logoPath);
+  // const [imgUpload, setImgUpload] = useState(editData ? editData.logo : uploadCompImg?.data?.logoPath);
+  const [imgUpload, setImgUpload] = useState(editData ? editData.logo : []);
   console.log(imgUpload, 'imgUpload');
   console.log(props?.location, 'propss');
-  const editData = props?.location?.state;
-  console.log('editData :', editData);
+
   useEffect(() => {
     dispatch(AuthActions.getOneCompanyRequest());
   }, []);
@@ -91,10 +93,16 @@ const AddCompany = props => {
     const formData = new FormData();
     formData.append('name', values.name);
     formData.append('companyCode', values.companyCode);
-    formData.append('logo', imgUpload);
+    // formData.append('logo', imgUpload);
+    if (!editData) {
+      formData.append('logo', uploadCompImg?.data?.logoPath);
+    }
     formData.append('colorCode', background);
     if (editData) {
       formData.append('status', status);
+    }
+    if (editData) {
+      formData.append('logo', imgUpload);
     }
 
     console.log(editData, 'Edit step 1');
