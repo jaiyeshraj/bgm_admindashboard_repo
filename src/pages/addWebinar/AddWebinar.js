@@ -3,7 +3,6 @@ import { useIntl } from 'react-intl';
 import * as S from './addWebinar.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { Grid } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
 import { getImageUrl } from '../../configs/utils';
 
@@ -24,17 +23,16 @@ const AddWebinar = props => {
   const [val, setVal] = useState([]);
   const [descVal, setDescVal] = useState([]);
 
+  const editData = props?.location?.state;
+  console.log(editData, 'webdata');
+
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
   const [webUpImg, setWebUpImg] = useState([]);
   console.log(webUpImg, 'webUpImg');
 
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  moment().format('MM/DD/YYYY');
-
-  const editData = props?.location?.state;
-  console.log(editData, 'webdata');
+  const [startDate, setStartDate] = useState(editData ? moment(editData.startDate).format('MM-DD-YYYY') : '');
+  const [endDate, setEndDate] = useState(editData ? moment(editData.endDate).format('MM-DD-YYYY') : '');
 
   const getOneWebinar = useSelector(state => state.auth.getOneWebinar);
   console.log('getOneWebinar', getOneWebinar);
@@ -184,12 +182,22 @@ const AddWebinar = props => {
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select Start Date</S.head>
-                <DatePicker value={startDate ? startDate : 'Click to Select Date'} selected={startDate} onChange={date => setStartDate(date)} />
+                <DatePicker
+                  wrapperClassName="date_picker full-width"
+                  value={startDate ? startDate : 'Click to Select Date'}
+                  onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
+                />
+                <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select End Date</S.head>
-                <DatePicker value={endDate ? endDate : 'Click to Select Date'} selected={endDate} onChange={date => setEndDate(date)} />
+                <DatePicker
+                  wrapperClassName="date_picker full-width"
+                  value={endDate ? endDate : 'Click to Select Date'}
+                  onChange={date => setEndDate(moment(date).format('MM-DD-YYYY'))}
+                />
+                <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
 
               <S.editInputContainers>

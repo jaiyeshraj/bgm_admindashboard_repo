@@ -4,7 +4,7 @@ import * as S from './addVideos.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { getImageUrl } from '../../configs/utils';
+import { getImageUrl, isFirefox } from '../../configs/utils';
 
 import UploadVideoImage from 'assets/images/videoIcon.png';
 
@@ -14,17 +14,19 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import moment from 'moment';
 
 const AddVideos = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  const [startDate, setStartDate] = useState('');
+  const editData = props?.location?.state;
+  console.log(editData, 'SHGDX');
+  const [startDate, setStartDate] = useState(editData ? moment(editData.date).format('MM-DD-YYYY') : '');
+  console.log(startDate, 'startDate');
 
   const uploadListVideo = useSelector(state => state.auth.uploadListVideo);
   console.log('uploadListVideo', uploadListVideo);
-
-  const editData = props?.location?.state;
 
   useEffect(() => {
     dispatch(AuthActions.getOneVideoRequest());
@@ -47,8 +49,10 @@ const AddVideos = props => {
     console.log('uploadListVideo', uploadListVideo);
     formData.append('title', values.title);
     formData.append('date', startDate);
+
     formData.append('video', uploadListVideo.data.url);
-    formData.append('videoDuration', uploadListVideo.data.lenght);
+    formData.append('videoDuration', uploadListVideo.data.length);
+
     if (editData) {
       console.log('Edit step 2');
       dispatch(
@@ -110,7 +114,13 @@ const AddVideos = props => {
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Select Date</S.Head>
-                <DatePicker value={startDate ? startDate : 'Click to Select Date'} selected={startDate} onChange={date => setStartDate(date)} />
+                <DatePicker
+                  wrapperClassName="date_picker full-width"
+                  value={startDate ? startDate : 'Click to Select Date'}
+                  // selected={startDate}
+                  onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
+                />
+                <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
               <S.Head>Upload Video</S.Head>
               <S.UploadContent onClick={() => videoUploader.current.click()}>

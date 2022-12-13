@@ -20,17 +20,26 @@ const Videos = () => {
   const intl = useIntl();
   const dispatch = useDispatch();
   const history = useHistory();
-
+  const [page, setPage] = useState(1);
+  const limit = 10;
   const names = ['First Name', 'Last Name', 'Title', 'Video', 'Date', 'Actions'];
+
+  const totalVideoCount = useSelector(state => state.auth.getVideoList);
+  const totalPages_pre = totalVideoCount / limit;
+  const totalPages = totalVideoCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const [show, setShow] = useState(false);
 
   const getVideoList = useSelector(state => state.auth.getVideoList);
   console.log(getVideoList, 'getVideoList');
 
-  const [page, setPage] = useState(1);
   const changePage = (_selected, value) => {
     setPage(value);
+  };
+
+  const handleChange = e => {
+    console.log(e.target.value, 'eeee');
+    dispatch(AuthActions.listVideoRequest({ skip: page, limit: limit, keyword: e.target.value }));
   };
 
   const handleCancel = () => setShow(false);
@@ -63,8 +72,8 @@ const Videos = () => {
   };
 
   useEffect(() => {
-    dispatch(AuthActions.listVideoRequest());
-  }, []);
+    dispatch(AuthActions.listVideoRequest({ skip: page, limit: limit, keyword: '' }));
+  }, [page]);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'videos' })}>
@@ -76,6 +85,12 @@ const Videos = () => {
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
       <S.buttonContainer>
+        <input
+          type="text"
+          placeholder="Search"
+          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          onChange={e => handleChange(e)}
+        />
         <S.button onClick={() => history.push(ADD_VIDEOS)}>Add Videos</S.button>
       </S.buttonContainer>
       <S.table className="table">
@@ -113,7 +128,7 @@ const Videos = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 10} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

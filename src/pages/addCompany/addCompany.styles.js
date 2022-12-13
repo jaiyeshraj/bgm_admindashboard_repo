@@ -55,7 +55,7 @@ export const UploadContent = styled.div`
 `;
 
 export const UploadContentImg = styled.img`
-  height: 35px;
+  height: 30px;
 
   cursor: pointer;
 `;

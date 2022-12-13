@@ -2,8 +2,8 @@ import styled from 'styled-components';
 
 export const buttonContainer = styled.div`
   display: flex;
-  justify-content: flex-end;
-  margin: 30px;
+  justify-content: space-between;
+  margin: 20px 20px 30px 0px;
 `;
 export const button = styled.button`
   background-color: #0990a6;

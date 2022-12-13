@@ -45,7 +45,7 @@ const ApiCollections = {
   deleteAdmin: params => client.delete(`super-admin/admin/remove/${params.id}`),
   uploadVideo: params => client1.imgPost(`super-admin/videos/stream-upload?ext=mp4`, params),
   createVideo: params => client.imgPost(`super-admin/video/save`, params),
-  listVideo: params => client.get(`super-admin/video/list?page=1&limit=3`, params),
+  listVideo: params => client.get(`super-admin/video/list?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),
   getOneVideo: params => client.get(`super-admin/video/${params.id}`, params),
   editVideo: params => client.imgPut(`super-admin/video/modify/${params.id}`, params.data),
   deleteVideo: params => client.delete(`super-admin/video/remove/${params.id}`),

@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { createGlobalStyle } from 'styled-components';
 
 export const EditInputContainer = styled.div`
   margin: 35px 0px;
@@ -130,4 +130,14 @@ export const UploadContentImagePlayer = styled.img`
   width: 50%;
   cursor: pointer;
   height: 50%;
+`;
+export const DatePickerWrapperStyles = createGlobalStyle`
+  .date_picker.full-width {
+    width: 100%;
+    input[type="text" i]{
+      padding: 8px;
+      border-radius: 8px;
+    border: 1px solid grey;
+    }
+}
 `;
