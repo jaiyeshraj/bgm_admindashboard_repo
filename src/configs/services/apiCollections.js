@@ -72,6 +72,8 @@ const ApiCollections = {
   logoutUser: params => client.imgPut(`admin/user/log-out/${params.id}`, params),
   createChallenge: params => client.imgPost(`super-admin/challenge/create`, params),
   likeWeblist: params => client.get(`super-admin/likes/webinar?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),
+  getActiveCodelist: params => client.get(`super-admin/active-code/list?page=${params.skip}&limit=${params.limit}`, params),
+  getVideoViewlist: params => client.get(`super-admin/videos/total-views?page=${params.skip}&limit=${params.limit}`, params),
 };
 
 export { FILE_BASE_URL };

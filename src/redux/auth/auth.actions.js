@@ -879,6 +879,38 @@ export const likeWebFailure = error => ({
   payload: error,
 });
 
+// active codes
+export const activeCodeRequest = payload => ({
+  type: AuthActionTypes.ACTIVE_CODE_REQ,
+  payload: payload,
+});
+
+export const activeCodeSuccess = user => ({
+  type: AuthActionTypes.ACTIVE_CODE_SUC,
+  payload: user,
+});
+
+export const activeCodeFailure = error => ({
+  type: AuthActionTypes.ACTIVE_CODE_FAIL,
+  payload: error,
+});
+
+// VIDEO VIEWS
+export const videoViewRequest = payload => ({
+  type: AuthActionTypes.VIDEO_VIEW_REQ,
+  payload: payload,
+});
+
+export const videoViewSuccess = user => ({
+  type: AuthActionTypes.VIDEO_VIEW_SUC,
+  payload: user,
+});
+
+export const videoViewFailure = error => ({
+  type: AuthActionTypes.VIDEO_VIEW_FAIL,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQ,

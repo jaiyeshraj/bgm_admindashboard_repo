@@ -59,6 +59,8 @@ const INITIAL_STATE = {
   deleteUser: [],
   logoutUser: [],
   weblikeList: [],
+  activeCodeList: [],
+  videoViewist: [],
 };
 
 /*************************************************/
@@ -350,6 +352,16 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         weblikeList: action.payload,
+      };
+    case AuthActionTypes.ACTIVE_CODE_SUC:
+      return {
+        ...state,
+        activeCodeList: action.payload,
+      };
+    case AuthActionTypes.VIDEO_VIEW_SUC:
+      return {
+        ...state,
+        videoViewist: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

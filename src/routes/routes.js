@@ -22,3 +22,5 @@ export const ADD_USER = '/adduser';
 export const WEBINAR = '/webinar';
 export const ADD_WEBINAR = '/addwebinar';
 export const LIKE_WEBINAR = '/likewebinar';
+export const ACTIVE_CODES = '/activeCodes';
+export const VIDEO_VIEWS = '/videoViews';

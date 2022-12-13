@@ -29,7 +29,7 @@ export const MenuItem = styled.nav`
   cursor: pointer;
   border-radius: 25px;
   background: ${props => (props.toggled ? '#fff' : '#0990A6')};
-  height: 50px;
+  height: 45px;
   padding: ${props => (props.toggled ? '0 13px' : '0 30px')};
   margin-bottom: 12px;
   align-items: center;

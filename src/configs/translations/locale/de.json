@@ -94,5 +94,7 @@
   "drop_deptId": "Select Department Id",
   "code_required":"Total Codes Required",
   "webinar_likes":"Webinar Likes",
+  "active_codes":"Active Codes",
+  "video_view":"Video View",
   "department": "Department"
 }
