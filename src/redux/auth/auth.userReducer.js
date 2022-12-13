@@ -58,6 +58,7 @@ const INITIAL_STATE = {
   editWebinar: [],
   deleteUser: [],
   logoutUser: [],
+  weblikeList: [],
 };
 
 /*************************************************/
@@ -344,6 +345,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         ChallengeList: action.payload,
+      };
+    case AuthActionTypes.LIKE_WEB_SUC:
+      return {
+        ...state,
+        weblikeList: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {

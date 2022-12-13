@@ -863,6 +863,22 @@ export const createChallengeFailure = error => ({
   payload: error,
 });
 
+// LIKE WEBINAR
+export const likeWebRequest = payload => ({
+  type: AuthActionTypes.LIKE_WEB_REQ,
+  payload: payload,
+});
+
+export const likeWebSuccess = user => ({
+  type: AuthActionTypes.LIKE_WEB_SUC,
+  payload: user,
+});
+
+export const likeWebFailure = error => ({
+  type: AuthActionTypes.LIKE_WEB_FAIL,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQ,

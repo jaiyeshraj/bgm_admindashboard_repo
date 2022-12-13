@@ -27,6 +27,7 @@ import AddUser from 'pages/addUser/AddUser';
 import Webinar from 'pages/webinar/Webinar';
 import AddWebinar from 'pages/addWebinar/AddWebinar';
 import Challenges from 'pages/challenges/Challenges';
+import WebinarLikes from 'pages/webinarLikes/WebinarLikes';
 
 const App = () => {
   return (
@@ -54,6 +55,7 @@ const App = () => {
           <CustomRoute path={routes.WEBINAR} exact component={Webinar} />
           <CustomRoute path={routes.ADD_WEBINAR} exact component={AddWebinar} />
           <CustomRoute path={routes.CHALLENGES} exact component={Challenges} />
+          <CustomRoute path={routes.LIKE_WEBINAR} exact component={WebinarLikes} />
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>
       </Router>

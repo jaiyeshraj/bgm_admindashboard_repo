@@ -1313,6 +1313,26 @@ export function* createChallenge({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* likeWeblist({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.likeWeblist, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.likeWebSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.likeWebFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -1385,6 +1405,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.DELETE_USER_REQ, deleteUser),
     yield takeLatest(AuthActionTypes.LOGOUT_USER_REQ, logoutUser),
     yield takeLatest(AuthActionTypes.CREATE_CHLG_REQ, createChallenge),
+    yield takeLatest(AuthActionTypes.LIKE_WEB_REQ, likeWeblist),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }
