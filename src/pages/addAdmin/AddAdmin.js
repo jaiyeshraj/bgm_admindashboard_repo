@@ -48,34 +48,36 @@ const AddAdmin = props => {
     dispatch(AuthActions.listAllCompanyRequest());
   }, []);
 
-  const validationSchema = Yup.object({
-    firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    email: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    password: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-  });
+  let validationSchema;
+  if (!editData) {
+    validationSchema = Yup.object({
+      firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+      lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+      email: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+      password: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    });
+  } else {
+    validationSchema = Yup.object({
+      firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+      lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    });
+  }
 
   const onFormSubmit = (values, { resetForm }) => {
     const formData = new FormData();
-    console.log(editData, 'editdata');
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
 
     if (!editData) {
       formData.append('email', values.email);
-    }
-
-    if (!editData) {
       formData.append('password', values.password);
     }
 
     formData.append('companyId', companyIds);
+    console.log(formData, values.firstName, values.lastName, values.email, values.password, 'formData');
 
     if (editData) {
       formData.append('status', status);
-    }
-
-    if (editData) {
       formData.append('isVerified', isVerify);
     }
 
@@ -103,7 +105,7 @@ const AddAdmin = props => {
         <TranslationMessage id="heading.admin" />
       </S.Heading>
       <S.FormContainer>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
+        <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>

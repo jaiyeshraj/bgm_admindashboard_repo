@@ -14,16 +14,18 @@ import * as AuthActions from 'redux/auth/auth.actions';
 const AddUser = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const editData = props?.location?.state;
 
   const [departmentIds, setDepartmentIds] = useState('');
 
   const DeptUsersList = useSelector(state => state.auth.DeptUsersList);
 
-  const editData = props?.location?.state;
+  const [status, setStatus] = useState(editData ? editData?.status : status);
 
   useEffect(() => {
     if (editData) {
       setDepartmentIds(editData.departmentId);
+      setStatus(editData?.status);
     }
   }, [editData]);
 
@@ -57,6 +59,10 @@ const AddUser = props => {
     formData.append('accessCode', values.accessCode);
     formData.append('email', values.email);
     formData.append('departmentId', departmentIds);
+
+    if (editData) {
+      formData.append('status', status);
+    }
 
     if (editData) {
       dispatch(
@@ -155,7 +161,19 @@ const AddUser = props => {
                   <S.Head style={{ color: '#000' }}>Status</S.Head>
                   <div>
                     <S.CheckBoxWrapper>
-                      <S.CheckBox id="checkbox" type="checkbox" />
+                      <S.CheckBox
+                        id="checkbox"
+                        type="checkbox"
+                        checked={status}
+                        onChange={e => {
+                          console.log(e.target.checked, 'cccc');
+                          if (e.target.checked === true) {
+                            setStatus(true);
+                          } else {
+                            setStatus(false);
+                          }
+                        }}
+                      />
                       <S.CheckBoxLabel htmlFor="checkbox" />
                     </S.CheckBoxWrapper>
                   </div>
