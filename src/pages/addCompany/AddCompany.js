@@ -26,7 +26,7 @@ const AddCompany = props => {
 
   const uploadCompImg = useSelector(state => state.auth.uploadCompImg);
   console.log('uploadCompImg', uploadCompImg?.data?.logoPath);
-  // const [imgUpload, setImgUpload] = useState(editData ? editData.logo : uploadCompImg?.data?.logoPath);
+
   const [imgUpload, setImgUpload] = useState(editData ? editData.logo : []);
   console.log(imgUpload, 'imgUpload');
   console.log(props?.location, 'propss');

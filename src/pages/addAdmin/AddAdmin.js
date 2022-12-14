@@ -18,8 +18,9 @@ const AddAdmin = props => {
   const editData = props?.location?.state;
   console.log(editData, 'editData');
 
-  const [companyIds, setCompanyIds] = useState('');
+  const [companyIds, setCompanyIds] = useState(editData ? editData.company : '');
   const [status, setStatus] = useState(editData ? editData?.status : status);
+  const [isVerify, setIsVerify] = useState(editData ? editData.isVerified : isVerify);
 
   useEffect(() => {
     dispatch(AuthActions.getOneAdminRequest());
@@ -29,6 +30,7 @@ const AddAdmin = props => {
     if (editData) {
       setCompanyIds(editData.company);
       setStatus(editData?.status);
+      setIsVerify(editData?.isVerified);
     }
   }, [editData]);
 
@@ -39,7 +41,6 @@ const AddAdmin = props => {
     password: editData ? editData?.password : '',
     companyId: editData ? editData?.companyId : '',
   };
-  console.log(editData, 'editdata');
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
 
@@ -72,6 +73,10 @@ const AddAdmin = props => {
 
     if (editData) {
       formData.append('status', status);
+    }
+
+    if (editData) {
+      formData.append('isVerified', isVerify);
     }
 
     if (editData) {
@@ -194,6 +199,29 @@ const AddAdmin = props => {
                         }}
                       />
                       <S.CheckBoxLabel htmlFor="checkbox" />
+                    </S.CheckBoxWrapper>
+                  </div>
+                </S.EditInputContainer>
+              )}
+              {editData && (
+                <S.EditInputContainer>
+                  <S.Head style={{ color: '#000' }}>Is Verify</S.Head>
+                  <div>
+                    <S.CheckBoxWrapper>
+                      <S.CheckBox
+                        id="verify"
+                        type="checkbox"
+                        checked={isVerify}
+                        onChange={e => {
+                          console.log(e.target.checked, 'cccc');
+                          if (e.target.checked === true) {
+                            setIsVerify(true);
+                          } else {
+                            setIsVerify(false);
+                          }
+                        }}
+                      />
+                      <S.CheckBoxLabel htmlFor="verify" />
                     </S.CheckBoxWrapper>
                   </div>
                 </S.EditInputContainer>
