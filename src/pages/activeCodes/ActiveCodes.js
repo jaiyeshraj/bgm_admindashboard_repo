@@ -30,10 +30,6 @@ const ActiveCodes = () => {
     setPage(value);
   };
 
-  //   const handleChange = e => {
-  //     dispatch(AuthActions.likeWebRequest({ skip: page, limit: limit, keyword: e.target.value }));
-  //   };
-
   const names = ['Company', 'FirstName', 'LastName', 'UserId', 'Access Code', 'Department', 'Active'];
 
   return (
@@ -42,7 +38,7 @@ const ActiveCodes = () => {
         <input
           type="text"
           placeholder="Search"
-          style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          style={{ marginTop: '48px', padding: '6px', border: '1px solid black', width: '20%', borderRadius: '6px' }}
           onChange={e => handleChange(e)}
         />
       </S.buttonContainer>
@@ -50,22 +46,17 @@ const ActiveCodes = () => {
       <S.table className="table">
         <thead className="table-th">
           <S.tr>
-            {names.map(x => (
-              <S.th>{x}</S.th>
+            {names.map(code => (
+              <S.th>{code}</S.th>
             ))}
           </S.tr>
         </thead>
-        {activeCodeList?.map((x, i) => (
+        {activeCodeList?.map(code => (
           <S.tr>
-            <S.td>{x._id.company}</S.td>
+            <S.td>{code._id.company}</S.td>
 
-            {/* <S.td>{x.activeCodes[i].firstName}</S.td>
-            <S.td>{x.activeCodes[i].lastName}</S.td>
-            <S.td>{x.activeCodes[i].userId}</S.td>
-            <S.td>{x.activeCodes[i].ccessCode}</S.td>
-            <S.td>{x.activeCodes[i].department}</S.td> */}
             <S.td>
-              {x.active ? (
+              {code.active ? (
                 <>
                   <MdVerified />
                 </>

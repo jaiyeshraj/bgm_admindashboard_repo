@@ -95,13 +95,6 @@ const AddWebinar = props => {
     formData.append('startDate', startDate);
     formData.append('endDate', endDate);
 
-    // {
-    //   descVal.forEach((para, key) => {
-    //     formData.append(`description${[key]}[type]`, 'paragraph');
-    //     formData.append(`description${[key]}[content]`, para);
-    //   });
-    // }
-
     if (editData) {
       dispatch(
         AuthActions.editWebinarRequest({

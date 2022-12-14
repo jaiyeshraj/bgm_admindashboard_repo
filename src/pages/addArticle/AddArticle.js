@@ -24,9 +24,8 @@ const AddArticle = props => {
 
   const [val, setVal] = useState([]);
   const [contentVal, setContentVal] = useState([]);
-  console.log(contentVal, 'content');
+
   const [startDate, setStartDate] = useState(editData ? moment(editData.date).format('MM-DD-YYYY') : '');
-  const [dummy, setDummy] = useState([]);
 
   console.log(setStartDate, 'sgdgg');
 
@@ -35,7 +34,7 @@ const AddArticle = props => {
 
   const uploadListFile = useSelector(state => state.auth.uploadListFile);
   console.log('uploadListFile', uploadListFile);
-  console.log(dummy, 'dummy');
+
   useEffect(() => {
     dispatch(AuthActions.getOneArticleRequest());
   }, []);
@@ -80,26 +79,7 @@ const AddArticle = props => {
   const uploadArtImg = React.useRef(null);
   const imageArtUploader = React.useRef(null);
 
-  const handleArtImgUpd = (e, i) => {
-    let arr = [];
-    // const file = {};
-    // arr.push(e.target.files[i]);
-    // console.log(arr, 'files');
-
-    // setDummy(e.target.files);
-    // const file = e.target.files[0];
-    // let files = e.target.files;
-    // console.log(e.target.files[0], 'dfaefea');
-
-    // file[i] = e.target.files[i];
-    // console.log(file, 'files');
-
-    // let images = e.target.files;
-    // var i;
-    // for (i = 0; i < e.target.files.length; i++) {
-    //   arr.push(images[i].name);
-    // }
-    // console.log(arr, 'arrrr');
+  const handleArtImgUpd = e => {
     let files = e.target.files;
     const file = e.target.files[0];
 

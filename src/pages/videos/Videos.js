@@ -80,15 +80,15 @@ const Videos = () => {
       <CustomModal
         confirmBtn
         show={show}
+        heading={intl.formatMessage({ id: 'delete_warning' })}
         handleOk={handleDelete}
         handleCancel={handleCancel}
-        heading={intl.formatMessage({ id: 'delete_warning' })}
       />
       <S.buttonContainer>
         <input
           type="text"
           placeholder="Search"
-          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          style={{ marginTop: '14px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
           onChange={e => handleChange(e)}
         />
         <S.button onClick={() => history.push(ADD_VIDEOS)}>Add Videos</S.button>

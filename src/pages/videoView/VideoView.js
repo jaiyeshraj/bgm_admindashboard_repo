@@ -43,7 +43,7 @@ const VideoView = () => {
             ))}
           </S.tr>
         </thead>
-        {videoViewist?.map((x, i) => (
+        {videoViewist?.map(x => (
           <S.tr>
             <S.td>{x.title}</S.td>
             <S.td>{x.videoDuration}</S.td>

@@ -41,9 +41,9 @@ const WebinarLikes = () => {
     <Layout heading={intl.formatMessage({ id: 'webinar_likes' })}>
       <S.buttonContainer>
         <input
-          type="text"
           placeholder="Search"
-          style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          type="text"
+          style={{ padding: '6px', marginTop: '48px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
           onChange={e => handleChange(e)}
         />
       </S.buttonContainer>
@@ -51,18 +51,18 @@ const WebinarLikes = () => {
       <S.table className="table">
         <thead className="table-th">
           <S.tr>
-            {names.map(x => (
-              <S.th>{x}</S.th>
+            {names.map(likes => (
+              <S.th>{likes}</S.th>
             ))}
           </S.tr>
         </thead>
-        {weblikeList?.map(x => (
+        {weblikeList?.map(likes => (
           <S.tr>
-            <S.td>{x.title}</S.td>
-            <S.td>{moment(x.createdAt).format('MM/DD/YYYY')}</S.td>
-            <S.td>{moment(x.webStartDate).format('MM/DD/YYYY')}</S.td>
-            <S.td>{moment(x.webEndDate).format('MM/DD/YYYY')}</S.td>
-            <S.td>{x.totalLikes}</S.td>
+            <S.td>{likes.title}</S.td>
+            <S.td>{moment(likes.createdAt).format('MM/DD/YYYY')}</S.td>
+            <S.td>{moment(likes.webStartDate).format('MM/DD/YYYY')}</S.td>
+            <S.td>{moment(likes.webEndDate).format('MM/DD/YYYY')}</S.td>
+            <S.td>{likes.totalLikes}</S.td>
           </S.tr>
         ))}
         <tbody className="table-body"></tbody>
