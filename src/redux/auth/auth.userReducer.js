@@ -61,6 +61,9 @@ const INITIAL_STATE = {
   weblikeList: [],
   activeCodeList: [],
   videoViewist: [],
+  listAccess: [],
+  getOneAccess: [],
+  editAccess: [],
 };
 
 /*************************************************/
@@ -247,6 +250,21 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         accessList: action.payload,
+      };
+    case AuthActionTypes.LIST_ACCESS_SUC:
+      return {
+        ...state,
+        listAccess: action.payload,
+      };
+    case AuthActionTypes.GETONE_ACCESS_SUC:
+      return {
+        ...state,
+        getOneAccess: action.payload,
+      };
+    case AuthActionTypes.EDIT_ACCESS_SUC:
+      return {
+        ...state,
+        editAccess: action.payload,
       };
     case AuthActionTypes.CREATE_ARTICLE_SUC:
       return {

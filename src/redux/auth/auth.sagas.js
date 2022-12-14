@@ -1,7 +1,5 @@
 import { takeLatest, put, all, call, delay } from 'redux-saga/effects';
-
 import ApiCollections from 'configs/services/apiCollections';
-
 import AuthActionTypes from 'redux/auth/auth.types';
 import * as AuthActions from './auth.actions';
 import Swal from 'sweetalert2';
@@ -25,7 +23,6 @@ export function* signIn({ payload }) {
       Swal.fire({
         icon: 'error',
         title: 'Login Failed',
-        allowOutsideClick: false,
         text: response.message,
       });
     }
@@ -505,16 +502,24 @@ export function* createAdmin({ payload }) {
     const response = yield call(ApiCollections.createAdmin, payload.formData);
     yield put(AuthActions.createAdminSuccess(response));
     yield put(AuthActions.loadingStop());
-    Swal.fire({
-      icon: 'success',
-      title: '',
-      allowOutsideClick: false,
-      text: response.message,
-    }).then(result => {
-      if (result.isConfirmed) {
-        payload.redirect();
-      }
-    });
+    if (response && response.success) {
+      Swal.fire({
+        icon: 'success',
+        title: '',
+        allowOutsideClick: false,
+        text: response.message,
+      }).then(result => {
+        if (result.isConfirmed) {
+          payload.redirect();
+        }
+      });
+    } else {
+      Swal.fire({
+        icon: 'error',
+        timer: 5000,
+        text: response.error,
+      });
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -574,13 +579,22 @@ export function* editAdmin({ payload }) {
     const response = yield call(ApiCollections.editAdmin, payload);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editAdminSuccess(response?.data));
+    yield put(AuthActions.listAdminRequest());
     yield put(AuthActions.loadingStop());
-    Swal.fire({
-      icon: 'success',
-      title: '',
-      allowOutsideClick: false,
-      text: response.message,
-    });
+    if (response && response.success) {
+      Swal.fire({
+        icon: 'success',
+        title: '',
+        allowOutsideClick: false,
+        text: response.message,
+      });
+    } else {
+      Swal.fire({
+        text: response.error,
+        timer: 5000,
+        icon: 'error',
+      });
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());

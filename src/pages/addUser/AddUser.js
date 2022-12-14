@@ -15,16 +15,18 @@ const AddUser = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
   const editData = props?.location?.state;
+  console.log(editData, 'editData');
 
-  const [departmentIds, setDepartmentIds] = useState('');
+  const [departmentIds, setDepartmentIds] = useState(editData ? editData.department : '');
 
   const DeptUsersList = useSelector(state => state.auth.DeptUsersList);
+  console.log(DeptUsersList, 'DeptUsersList');
 
   const [status, setStatus] = useState(editData ? editData?.status : status);
 
   useEffect(() => {
     if (editData) {
-      setDepartmentIds(editData.departmentId);
+      setDepartmentIds(editData.department);
       setStatus(editData?.status);
     }
   }, [editData]);
@@ -42,7 +44,6 @@ const AddUser = props => {
     lastName: editData ? editData?.lastName : '',
     accessCode: editData ? editData?.accessCode : '',
     email: editData ? editData?.email : '',
-    departmentId: editData ? editData?.departmentId : '',
   };
 
   const validationSchema = Yup.object({
@@ -143,7 +144,6 @@ const AddUser = props => {
                   </S.Title>
                   <select
                     name="departmentId"
-                    value={departmentIds}
                     onChange={e => {
                       setDepartmentIds(e.target.value);
                     }}
@@ -151,7 +151,7 @@ const AddUser = props => {
                   >
                     <option value="">Select Department</option>
                     {DeptUsersList?.map(opt => (
-                      <option selected={opt?._id === departmentIds} value={opt?._id}>
+                      <option selected={opt?.name === departmentIds || opt?._id === departmentIds} value={opt?._id}>
                         {opt?.name}
                       </option>
                     ))}

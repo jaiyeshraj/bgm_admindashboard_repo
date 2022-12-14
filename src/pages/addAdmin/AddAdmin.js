@@ -48,6 +48,15 @@ const AddAdmin = props => {
     dispatch(AuthActions.listAllCompanyRequest());
   }, []);
 
+  useEffect(() => {
+    if (editData && editData.company) {
+      const compData = allCompanyList.filter(companyData => companyData.name === editData.company);
+      if (compData.length) {
+        setCompanyIds(compData[0]._id);
+      }
+    }
+  }, [allCompanyList]);
+
   let validationSchema;
   if (!editData) {
     validationSchema = Yup.object({

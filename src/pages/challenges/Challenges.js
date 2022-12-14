@@ -1,94 +1,131 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './challenges.styles';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
+
+import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
-import { Formik } from 'formik';
-import * as Yup from 'yup';
-import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
+import { MdVerified, MdCancel } from 'react-icons/md';
+
+//ROUTES
+import { ADD_CHALLENGES } from '../../routes/routes';
 
 const Challenges = () => {
   const intl = useIntl();
+  const history = useHistory();
   const dispatch = useDispatch();
+  const [page, setPage] = useState(1);
+  const limit = 10;
 
-  const onFormSubmit = (values, { resetForm }) => {
-    const formData = new FormData();
-    formData.append('type', values.type);
-    formData.append('targetSteps', values.targetSteps);
+  const totalCompanyCount = useSelector(state => state.auth.getCompanyList);
+  const totalPages_pre = totalCompanyCount / limit;
+  const totalPages = totalCompanyCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+
+  const getCompanyList = useSelector(state => state.auth.getCompanyList);
+  console.log('getCompanyList', getCompanyList);
+  const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Status', 'Actions'];
+
+  const handleChange = e => {
+    console.log(e.target.value, 'eeee');
+    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: e.target.value }));
+  };
+
+  const [show, setShow] = useState(false);
+
+  const handleCancel = () => setShow(false);
+  const [companyId, setCompanyId] = useState('');
+
+  const changePage = (_selected, value) => {
+    console.log('changePage', value);
+    setPage(Number(value));
+  };
+
+  const deleteItem = val => {
+    setCompanyId(val);
+    setShow(true);
+  };
+
+  const handleDelete = () => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listCompanyRequest());
+    };
 
     dispatch(
-      AuthActions.createChallengeRequest({
-        formData,
+      AuthActions.deleteCompanyRequest({
+        data: {
+          id: companyId,
+        },
+        functionStateUpdate,
       })
     );
-    resetForm();
+    setShow(false);
   };
 
-  const initialValues = {
-    type: '',
-    targetSteps: '',
+  const editCompany = editData => {
+    history.push({ pathname: ADD_COMPANY, state: editData });
   };
 
-  const validationSchema = Yup.object({
-    type: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    targetSteps: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-  });
+  useEffect(() => {
+    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: '' }));
+  }, [page]);
 
   return (
-    <Layout heading={intl.formatMessage({ id: 'challenges' })}>
-      <S.Heading>
-        <TranslationMessage id="challenges" />
-      </S.Heading>
+    <Layout heading={intl.formatMessage({ id: 'company' })}>
+      <S.buttonContainer>
+        <S.button onClick={() => history.push(ADD_CHALLENGES)}>Add Challenges</S.button>
+      </S.buttonContainer>
+      <S.table className="table">
+        <thead className="table-th">
+          <S.tr>
+            {names.map(x => (
+              <S.th>{x}</S.th>
+            ))}
+          </S.tr>
+        </thead>
 
-      <S.FormContainer>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
-          {({ handleSubmit, handleChange, values, errors }) => (
-            <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
-              <S.EditInputContainer>
-                <S.Title>
-                  <TranslationMessage id="type" />
-                </S.Title>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
-                  type="text"
-                  name="type"
-                  value={values.type}
-                  error={errors.type}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.type' })}
-                />
-                <S.ErrorMessage>{errors.type}</S.ErrorMessage>
-              </S.EditInputContainer>
-              <S.EditInputContainer>
-                <S.Title>
-                  <TranslationMessage id="target_steps" />
-                </S.Title>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
-                  type="number"
-                  name="targetSteps"
-                  value={values.targetSteps}
-                  error={errors.targetSteps}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.targetsteps' })}
-                />
-                <S.ErrorMessage>{errors.targetSteps}</S.ErrorMessage>
-              </S.EditInputContainer>
-              <S.ButtonDiv>
-                <S.Button type="submit">
-                  <TranslationMessage id="button.save" />
-                </S.Button>
-                <S.Button type="submit">
-                  <TranslationMessage id="button.edit" />
-                </S.Button>
-              </S.ButtonDiv>
-            </S.Form>
-          )}
-        </Formik>
-      </S.FormContainer>
+        <tbody className="table-body">
+          {getCompanyList?.map(x => (
+            <S.tr>
+              <S.td>{x.name}</S.td>
+              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.logo)} alt="companylogo-img" />
+              {console.log('data', x)}
+              <S.td>{x.companyCode}</S.td>
+              <S.td>{x.colorCode}</S.td>
+              <S.td>
+                {x.status ? (
+                  <>
+                    <MdVerified />
+                  </>
+                ) : (
+                  <>
+                    <MdCancel />
+                  </>
+                )}
+              </S.td>
+              <S.td>
+                <S.ActionDiv>
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editCompany(x)} />
+                  <AiOutlineDelete
+                    size={18}
+                    color={'#ff1931'}
+                    onClick={() => {
+                      deleteItem(x._id);
+                    }}
+                  />
+                </S.ActionDiv>
+              </S.td>
+            </S.tr>
+          ))}
+        </tbody>
+      </S.table>
+      {/* <S.Pagination>
+        <Pagination count={totalPages ? totalPages : 10} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+      </S.Pagination> */}
     </Layout>
   );
 };

@@ -30,6 +30,8 @@ import Challenges from 'pages/challenges/Challenges';
 import WebinarLikes from 'pages/webinarLikes/WebinarLikes';
 import ActiveCodes from 'pages/activeCodes/ActiveCodes';
 import VideoView from 'pages/videoView/VideoView';
+import AddAccessCode from 'pages/addAccessCode/AddAccessCode';
+import AddChallenges from 'pages/addChallanges/AddChallages';
 
 const App = () => {
   return (
@@ -60,6 +62,8 @@ const App = () => {
           <CustomRoute path={routes.LIKE_WEBINAR} exact component={WebinarLikes} />
           <CustomRoute path={routes.ACTIVE_CODES} exact component={ActiveCodes} />
           <CustomRoute path={routes.VIDEO_VIEWS} exact component={VideoView} />
+          <CustomRoute path={routes.ADD_ACCESS_CODE} exact component={AddAccessCode} />
+          <CustomRoute path={routes.ADD_CHALLENGES} exact component={AddChallenges} />
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>
       </Router>

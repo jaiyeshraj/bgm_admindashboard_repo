@@ -24,3 +24,5 @@ export const ADD_WEBINAR = '/addwebinar';
 export const LIKE_WEBINAR = '/likewebinar';
 export const ACTIVE_CODES = '/activeCodes';
 export const VIDEO_VIEWS = '/videoViews';
+export const ADD_ACCESS_CODE = '/addAccessCode';
+export const ADD_CHALLENGES = '/addChallanges';

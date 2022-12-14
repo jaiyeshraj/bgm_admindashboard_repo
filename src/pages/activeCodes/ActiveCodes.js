@@ -30,19 +30,10 @@ const ActiveCodes = () => {
     setPage(value);
   };
 
-  const names = ['Company', 'FirstName', 'LastName', 'UserId', 'Access Code', 'Department', 'Active'];
+  const names = ['Company', 'FirstName', 'LastName', 'Department', 'Access Code', 'Status', 'LoggedIn', 'Active'];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'active_codes' })}>
-      <S.buttonContainer>
-        <input
-          type="text"
-          placeholder="Search"
-          style={{ marginTop: '48px', padding: '6px', border: '1px solid black', width: '20%', borderRadius: '6px' }}
-          onChange={e => handleChange(e)}
-        />
-      </S.buttonContainer>
-
       <S.table className="table">
         <thead className="table-th">
           <S.tr>
@@ -53,8 +44,33 @@ const ActiveCodes = () => {
         </thead>
         {activeCodeList?.map(code => (
           <S.tr>
-            <S.td>{code._id.company}</S.td>
-
+            <S.td>{code.company}</S.td>
+            <S.td>{code.firstName}</S.td>
+            <S.td>{code.lastName}</S.td>
+            <S.td>{code.department}</S.td>
+            <S.td>{code.accessCode}</S.td>
+            <S.td>
+              {code.status ? (
+                <>
+                  <MdVerified />
+                </>
+              ) : (
+                <>
+                  <MdCancel />
+                </>
+              )}
+            </S.td>
+            <S.td>
+              {code.loggedIn ? (
+                <>
+                  <MdVerified />
+                </>
+              ) : (
+                <>
+                  <MdCancel />
+                </>
+              )}
+            </S.td>
             <S.td>
               {code.active ? (
                 <>

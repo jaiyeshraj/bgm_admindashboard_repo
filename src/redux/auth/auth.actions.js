@@ -543,6 +543,54 @@ export const createAccessFailure = error => ({
   payload: error,
 });
 
+// list Acesscodes
+export const listAccessRequest = payload => ({
+  type: AuthActionTypes.LIST_ACCESS_REQ,
+  payload: payload,
+});
+
+export const listAccessSuccess = user => ({
+  type: AuthActionTypes.LIST_ACCESS_SUC,
+  payload: user,
+});
+
+export const listAccessFailure = error => ({
+  type: AuthActionTypes.LIST_ACCESS_FAIL,
+  payload: error,
+});
+
+// getone ACESSCODES
+export const getOneAccessRequest = payload => ({
+  type: AuthActionTypes.GETONE_ACCESS_REQ,
+  payload: payload,
+});
+
+export const getOneAccessSuccess = user => ({
+  type: AuthActionTypes.GETONE_ACCESS_SUC,
+  payload: user,
+});
+
+export const getOneAccessFailure = error => ({
+  type: AuthActionTypes.GETONE_ACCESS_FAIL,
+  payload: error,
+});
+
+// edit Accesscode
+export const editAccessRequest = payload => ({
+  type: AuthActionTypes.EDIT_ACCESS_REQ,
+  payload: payload,
+});
+
+export const editAccessSuccess = user => ({
+  type: AuthActionTypes.EDIT_ACCESS_SUC,
+  payload: user,
+});
+
+export const editAccessFailure = error => ({
+  type: AuthActionTypes.EDIT_ACCESS_FAIL,
+  payload: error,
+});
+
 // upload file Article
 export const UpArticleRequest = payload => ({
   type: AuthActionTypes.CREATE_UPFILE_REQ,
