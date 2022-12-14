@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './addUser.styles';
 import { Grid } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -10,9 +11,11 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { USERS } from 'routes/routes';
 
 const AddUser = props => {
   const intl = useIntl();
+  const history = useHistory();
   const dispatch = useDispatch();
   const editData = props?.location?.state;
   console.log(editData, 'editData');
@@ -38,6 +41,15 @@ const AddUser = props => {
   useEffect(() => {
     dispatch(AuthActions.ListAllDeptUsersRequest());
   }, []);
+
+  useEffect(() => {
+    if (editData && editData.department) {
+      const compData = DeptUsersList.filter(departmentData => departmentData.name === editData.department);
+      if (compData.length) {
+        setDepartmentIds(compData[0]._id);
+      }
+    }
+  }, [DeptUsersList]);
 
   const initialValues = {
     firstName: editData ? editData?.firstName : '',
@@ -79,7 +91,7 @@ const AddUser = props => {
         })
       );
     }
-
+    history.push({ pathname: USERS });
     resetForm();
   };
 

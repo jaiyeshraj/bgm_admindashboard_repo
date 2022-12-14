@@ -29,6 +29,13 @@ export function* signIn({ payload }) {
   } catch (error) {
     yield put(AuthActions.signInFailure(error));
     yield put(AuthActions.loadingStop());
+    if (error?.response?.data?.message) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Login Failed',
+        text: error.response.data.message,
+      });
+    }
   }
 }
 
@@ -828,6 +835,72 @@ export function* createAccess({ payload }) {
 
 /*************************************************/
 
+export function* listAccess({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listAccess, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.listAccessSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listAccessFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* getOneAccess({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneAccess, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneAccessSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneAccessFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editAccess({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editAccess, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editAccessSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editAccessFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* uploadFileArticle({ payload }) {
   console.log(payload, 'payloadCreate');
 
@@ -1439,6 +1512,9 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.DELETE_VIDEO_REQ, deleteVideo),
     yield takeLatest(AuthActionTypes.GETALL_REPORT_REQ, getAllReport),
     yield takeLatest(AuthActionTypes.CREATE_ACCESS_REQ, createAccess),
+    yield takeLatest(AuthActionTypes.LIST_ACCESS_REQ, listAccess),
+    yield takeLatest(AuthActionTypes.GETONE_ACCESS_REQ, getOneAccess),
+    yield takeLatest(AuthActionTypes.EDIT_ACCESS_REQ, editAccess),
     yield takeLatest(AuthActionTypes.CREATE_UPFILE_REQ, uploadFileArticle),
     yield takeLatest(AuthActionTypes.CREATE_ARTICLE_REQ, createArticle),
     yield takeLatest(AuthActionTypes.LIST_ARTICLE_REQ, listArticle),

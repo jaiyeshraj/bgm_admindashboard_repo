@@ -47,6 +47,9 @@ const INITIAL_STATE = {
   getWebinarList: [],
   deleteWebinar: [],
   ChallengeList: [],
+  getChallengeList: [],
+  getOneChallengeList: [],
+  editChallengeList: [],
   getUserList: [],
   userList: [],
   getOneUser: [],
@@ -365,6 +368,21 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         ChallengeList: action.payload,
+      };
+    case AuthActionTypes.LIST_CHLG_SUC:
+      return {
+        ...state,
+        getChallengeList: action.payload,
+      };
+    case AuthActionTypes.GETONE_CHLG_SUC:
+      return {
+        ...state,
+        getOneChallengeList: action.payload,
+      };
+    case AuthActionTypes.EDIT_CHLG_SUC:
+      return {
+        ...state,
+        editChallengeList: action.payload,
       };
     case AuthActionTypes.LIKE_WEB_SUC:
       return {

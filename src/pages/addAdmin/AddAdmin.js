@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './addAdmin.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -10,10 +11,12 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { ADMIN } from '../../routes/routes';
 
 const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const history = useHistory();
 
   const editData = props?.location?.state;
   console.log(editData, 'editData');
@@ -104,7 +107,7 @@ const AddAdmin = props => {
         })
       );
     }
-
+    history.push({ pathname: ADMIN });
     resetForm();
   };
 

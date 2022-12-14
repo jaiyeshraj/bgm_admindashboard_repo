@@ -11,17 +11,33 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-const AddAccessCode = () => {
+const AddAccessCode = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const editData = props?.location?.state;
+  console.log('editData', editData);
 
-  const [companyIds, setCompanyIds] = useState('');
+  const [companyIds, setCompanyIds] = useState(editData ? editData.companyName : '');
 
-  const [departmentIds, setDepartmentIds] = useState('');
+  const getOneAccess = useSelector(state => state.auth.getOneAccess);
+  console.log('getOneAccess', getOneAccess);
+
+  const [departmentIds, setDepartmentIds] = useState(editData ? editData.departmentName : '');
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
 
   const allDepartmentList = useSelector(state => state.auth.allDepartmentList);
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneAccessRequest());
+  }, []);
+
+  useEffect(() => {
+    if (editData) {
+      setDepartmentIds(editData.departmentName);
+      setCompanyIds(editData?.companyName);
+    }
+  }, [editData]);
 
   useEffect(() => {
     dispatch(AuthActions.listAllCompanyRequest());
@@ -48,9 +64,7 @@ const AddAccessCode = () => {
   };
 
   const initialValues = {
-    length: '',
-    compId: '',
-    deptId: '',
+    length: editData ? editData?.accessCodeCount : '',
   };
 
   const validationSchema = Yup.object({

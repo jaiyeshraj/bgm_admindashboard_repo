@@ -911,6 +911,22 @@ export const createChallengeFailure = error => ({
   payload: error,
 });
 
+// list challenges
+export const listChallengesRequest = payload => ({
+  type: AuthActionTypes.LIST_CHLG_REQ,
+  payload: payload,
+});
+
+export const listChallengesSuccess = user => ({
+  type: AuthActionTypes.LIST_CHLG_SUC,
+  payload: user,
+});
+
+export const listChallengesFailure = error => ({
+  type: AuthActionTypes.LIST_CHLG_FAIL,
+  payload: error,
+});
+
 // LIKE WEBINAR
 export const likeWebRequest = payload => ({
   type: AuthActionTypes.LIKE_WEB_REQ,
