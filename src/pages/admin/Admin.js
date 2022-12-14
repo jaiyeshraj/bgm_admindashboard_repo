@@ -114,7 +114,7 @@ const Admin = () => {
                 )}
               </S.td>
               <S.td>
-                {x.active ? (
+                {x.isVerified ? (
                   <>
                     <MdVerified />
                   </>

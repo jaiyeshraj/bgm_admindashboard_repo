@@ -11,6 +11,7 @@ import { getImageUrl } from '../../configs/utils';
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
+import { MdVerified, MdCancel } from 'react-icons/md';
 
 //ROUTES
 import { ADD_COMPANY } from '../../routes/routes';
@@ -28,7 +29,7 @@ const Company = () => {
 
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
   console.log('getCompanyList', getCompanyList);
-  const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Actions'];
+  const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Status', 'Actions'];
 
   const handleChange = e => {
     console.log(e.target.value, 'eeee');
@@ -110,7 +111,17 @@ const Company = () => {
               {console.log('data', x)}
               <S.td>{x.companyCode}</S.td>
               <S.td>{x.colorCode}</S.td>
-
+              <S.td>
+                {x.status ? (
+                  <>
+                    <MdVerified />
+                  </>
+                ) : (
+                  <>
+                    <MdCancel />
+                  </>
+                )}
+              </S.td>
               <S.td>
                 <S.ActionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editCompany(x)} />

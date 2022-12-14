@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { createGlobalStyle } from 'styled-components';
 
 export const Button = styled.button`
 border: 0;
@@ -89,4 +89,14 @@ export const ErrorMessage = styled.p`
 export const Form = styled.form`
   background: white;
   margin-top: 50px;
+`;
+export const DatePickerWrapperStyles = createGlobalStyle`
+  .date_picker.full-width {
+    width: 100%;
+    input[type="text" i]{
+      padding: 8px;
+      border-radius: 8px;
+    border: 1px solid grey;
+    }
+}
 `;

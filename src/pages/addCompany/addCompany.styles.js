@@ -55,7 +55,7 @@ export const UploadContent = styled.div`
 `;
 
 export const UploadContentImg = styled.img`
-  height: 35px;
+  height: 30px;
 
   cursor: pointer;
 `;
@@ -121,6 +121,7 @@ export const CheckBox = styled.input`
   &:checked + ${CheckBoxLabel} {
     background: #4fbe79;
     &::after {
+      background: #4fbe79;
       content: '';
       display: block;
       border-radius: 50%;

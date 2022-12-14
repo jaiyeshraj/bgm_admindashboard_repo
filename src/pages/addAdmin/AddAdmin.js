@@ -15,13 +15,12 @@ const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
-  const getAdminList = useSelector(state => state.auth.getAdminList);
-
-  const getOneAdmin = useSelector(state => state.auth.getOneAdmin);
-
   const editData = props?.location?.state;
+  console.log(editData, 'editData');
 
-  const [companyIds, setCompanyIds] = useState('');
+  const [companyIds, setCompanyIds] = useState(editData ? editData.company : '');
+  const [status, setStatus] = useState(editData ? editData?.status : status);
+  const [isVerify, setIsVerify] = useState(editData ? editData.isVerified : isVerify);
 
   useEffect(() => {
     dispatch(AuthActions.getOneAdminRequest());
@@ -30,6 +29,8 @@ const AddAdmin = props => {
   useEffect(() => {
     if (editData) {
       setCompanyIds(editData.company);
+      setStatus(editData?.status);
+      setIsVerify(editData?.isVerified);
     }
   }, [editData]);
 
@@ -40,7 +41,6 @@ const AddAdmin = props => {
     password: editData ? editData?.password : '',
     companyId: editData ? editData?.companyId : '',
   };
-  console.log(editData, 'editdata');
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
 
@@ -70,6 +70,14 @@ const AddAdmin = props => {
     }
 
     formData.append('companyId', companyIds);
+
+    if (editData) {
+      formData.append('status', status);
+    }
+
+    if (editData) {
+      formData.append('isVerified', isVerify);
+    }
 
     if (editData) {
       dispatch(
@@ -177,12 +185,48 @@ const AddAdmin = props => {
                   <S.Head style={{ color: '#000' }}>Status</S.Head>
                   <div>
                     <S.CheckBoxWrapper>
-                      <S.CheckBox id="checkbox" type="checkbox" />
+                      <S.CheckBox
+                        id="checkbox"
+                        type="checkbox"
+                        checked={status}
+                        onChange={e => {
+                          console.log(e.target.checked, 'cccc');
+                          if (e.target.checked === true) {
+                            setStatus(true);
+                          } else {
+                            setStatus(false);
+                          }
+                        }}
+                      />
                       <S.CheckBoxLabel htmlFor="checkbox" />
                     </S.CheckBoxWrapper>
                   </div>
                 </S.EditInputContainer>
               )}
+              {editData && (
+                <S.EditInputContainer>
+                  <S.Head style={{ color: '#000' }}>Is Verify</S.Head>
+                  <div>
+                    <S.CheckBoxWrapper>
+                      <S.CheckBox
+                        id="verify"
+                        type="checkbox"
+                        checked={isVerify}
+                        onChange={e => {
+                          console.log(e.target.checked, 'cccc');
+                          if (e.target.checked === true) {
+                            setIsVerify(true);
+                          } else {
+                            setIsVerify(false);
+                          }
+                        }}
+                      />
+                      <S.CheckBoxLabel htmlFor="verify" />
+                    </S.CheckBoxWrapper>
+                  </div>
+                </S.EditInputContainer>
+              )}
+
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
               </S.Button>

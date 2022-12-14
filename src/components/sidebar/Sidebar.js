@@ -8,15 +8,31 @@ import { useHistory } from 'react-router-dom';
 import LogoOne from 'assets/images/logo.svg';
 
 //route
-import { ROOT, USERS, DEPARTMENT, REPORT, ACCESSCODES, ARTICLE, COMPANY, CONTACT_DETAILS, VIDEOS, ADMIN, WEBINAR, CHALLENGES } from 'routes/routes';
+import {
+  ROOT,
+  USERS,
+  DEPARTMENT,
+  REPORT,
+  ACCESSCODES,
+  ARTICLE,
+  COMPANY,
+  CONTACT_DETAILS,
+  VIDEOS,
+  ADMIN,
+  WEBINAR,
+  CHALLENGES,
+  LIKE_WEBINAR,
+  ACTIVE_CODES,
+  VIDEO_VIEWS,
+} from 'routes/routes';
 
 //icon
 import { MdDashboardCustomize, MdOutlineArticle, MdVideoLibrary } from 'react-icons/md';
 import { HiOutlineUsers, HiOutlineOfficeBuilding } from 'react-icons/hi';
-import { AiOutlineHome, AiFillTrophy } from 'react-icons/ai';
+import { AiOutlineHome, AiFillTrophy, AiFillLike, AiOutlineEye } from 'react-icons/ai';
 import { BiWebcam } from 'react-icons/bi';
 import { RiFeedbackLine, RiContactsLine, RiAdminLine } from 'react-icons/ri';
-import { TbLockAccess } from 'react-icons/tb';
+import { TbLockAccess, TbFileCode } from 'react-icons/tb';
 
 //redux
 import { useSelector } from 'react-redux';
@@ -88,6 +104,21 @@ const Sidebar = () => {
       src: <RiFeedbackLine />,
       title: intl.formatMessage({ id: 'report' }),
       route: REPORT,
+    },
+    {
+      src: <AiFillLike />,
+      title: intl.formatMessage({ id: 'webinar_likes' }),
+      route: LIKE_WEBINAR,
+    },
+    {
+      src: <TbFileCode />,
+      title: intl.formatMessage({ id: 'active_codes' }),
+      route: ACTIVE_CODES,
+    },
+    {
+      src: <AiOutlineEye />,
+      title: intl.formatMessage({ id: 'video_view' }),
+      route: VIDEO_VIEWS,
     },
   ];
 

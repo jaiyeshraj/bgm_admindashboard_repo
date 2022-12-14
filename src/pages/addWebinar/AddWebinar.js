@@ -3,7 +3,6 @@ import { useIntl } from 'react-intl';
 import * as S from './addWebinar.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import { Grid } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
 import { getImageUrl } from '../../configs/utils';
 
@@ -22,18 +21,18 @@ const AddWebinar = props => {
   const dispatch = useDispatch();
 
   const [val, setVal] = useState([]);
+  const [descVal, setDescVal] = useState([]);
+
+  const editData = props?.location?.state;
+  console.log(editData, 'webdata');
 
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
   const [webUpImg, setWebUpImg] = useState([]);
   console.log(webUpImg, 'webUpImg');
 
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  moment().format('MM/DD/YYYY');
-
-  const editData = props?.location?.state;
-  console.log(editData, 'webdata');
+  const [startDate, setStartDate] = useState(editData ? moment(editData.startDate).format('MM-DD-YYYY') : '');
+  const [endDate, setEndDate] = useState(editData ? moment(editData.endDate).format('MM-DD-YYYY') : '');
 
   const getOneWebinar = useSelector(state => state.auth.getOneWebinar);
   console.log('getOneWebinar', getOneWebinar);
@@ -50,32 +49,28 @@ const AddWebinar = props => {
     setVal(abc);
   };
 
+  const handleParaAdd = () => {
+    const paraDesc = [...descVal, []];
+    setDescVal(paraDesc);
+  };
+
   const handleTextChange = (onChangevalue, i) => {
     const inputdata = [...val];
     inputdata[i] = onChangevalue.target.value;
     setVal(inputdata);
   };
 
-  const [webList, setWebList] = useState([{ textWeb: '', para_web: '', id: 0 }]);
-
-  const handleRemoveIntro = index => {
-    const list = [...webList];
-    list.splice(index, 1);
-    setWebList(list);
-    setDisable(false);
+  const handleParaChange = (onChangevalue, i) => {
+    const inputParadata = [...descVal];
+    inputParadata[i] = onChangevalue.target.value;
+    setDescVal(inputParadata);
+  };
+  const handleParadelete = i => {
+    const deleteParaVal = [...descVal];
+    deleteParaVal.splice(i, 1);
+    setDescVal(deleteParaVal);
   };
 
-  const handleInputChange = (e, index) => {
-    const { name, value } = e.target;
-    list[index][name] = value;
-    const list = [...webList];
-    setWebList(list);
-  };
-
-  const handleAddIntro = () => {
-    setWebList([...webList, { textWeb: '', para_web: '', id: 0 }]);
-    setDisable(false);
-  };
   const handledelete = i => {
     const deleteVal = [...val];
     deleteVal.splice(i, 1);
@@ -180,16 +175,26 @@ const AddWebinar = props => {
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select Start Date</S.head>
-                <DatePicker value={startDate ? startDate : 'Click to Select Date'} selected={startDate} onChange={date => setStartDate(date)} />
+                <DatePicker
+                  wrapperClassName="date_picker full-width"
+                  value={startDate ? startDate : 'Click to Select Date'}
+                  onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
+                />
+                <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select End Date</S.head>
-                <DatePicker value={endDate ? endDate : 'Click to Select Date'} selected={endDate} onChange={date => setEndDate(date)} />
+                <DatePicker
+                  wrapperClassName="date_picker full-width"
+                  value={endDate ? endDate : 'Click to Select Date'}
+                  onChange={date => setEndDate(moment(date).format('MM-DD-YYYY'))}
+                />
+                <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
 
               <S.editInputContainers>
-                <button onClick={() => handleAdd()}>Text</button>
+                <button onClick={() => handleAdd()}>Add Speakers</button>
                 {val.map((data, i) => {
                   return (
                     <div>
@@ -199,59 +204,16 @@ const AddWebinar = props => {
                   );
                 })}
               </S.editInputContainers>
-
               <S.editInputContainers>
-                <Grid container spacing={3}>
-                  <Grid item xs={12} style={{ alignContent: 'center', alignIitems: 'center' }}>
-                    <S.head style={{ color: '#000' }}>
-                      <TranslationMessage id="description" />
-                    </S.head>
-                  </Grid>
-                  {webList.map((x, i) => {
-                    return (
-                      <>
-                        <Grid item xs={4}>
-                          <TextArea
-                            type="text"
-                            name="textWeb"
-                            value={x.textWeb}
-                            error={errors.textWeb}
-                            onChange={e => {
-                              handleInputChange(e, i);
-                              handleChange(e);
-                              setDisable(false);
-                            }}
-                          />
-                        </Grid>
-                        <Grid item xs={4}>
-                          <TextArea
-                            type="text"
-                            name="para_web"
-                            error={errors.para_web}
-                            value={x.para_web}
-                            onChange={e => {
-                              handleInputChange(e, i);
-                              setDisable(false);
-                              handleChange(e);
-                            }}
-                          />
-                        </Grid>
-                        <S.InputField>
-                          {webList.length !== 1 && (
-                            <S.IntroControl className="removeIntro" onClick={() => handleRemoveIntro(i)}>
-                              <TranslationMessage id="remove" />
-                            </S.IntroControl>
-                          )}
-                          {webList.length - 1 === i && (
-                            <S.IntroControl className="addIntro" onClick={handleAddIntro}>
-                              <TranslationMessage id="add" />
-                            </S.IntroControl>
-                          )}
-                        </S.InputField>
-                      </>
-                    );
-                  })}
-                </Grid>
+                <button onClick={() => handleParaAdd()}>Add Description</button>
+                {descVal.map((para, ind) => {
+                  return (
+                    <div>
+                      <TextArea type="text" value={para} onChange={e => handleParaChange(e, ind)} />
+                      <button onClick={() => handleParadelete(ind)}>Remove</button>
+                    </div>
+                  );
+                })}
               </S.editInputContainers>
 
               <S.Button type="submit">

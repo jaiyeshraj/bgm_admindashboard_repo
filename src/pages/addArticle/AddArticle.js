@@ -13,25 +13,28 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 import UploadImage from 'assets/images/uploadImg.svg';
+import moment from 'moment';
 
 const AddArticle = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
+  const editData = props?.location?.state;
+  console.log(editData, 'ediy777');
+
   const [val, setVal] = useState([]);
   const [contentVal, setContentVal] = useState([]);
-  console.log(contentVal, 'content');
-  const [startDate, setStartDate] = useState('');
-  const [dummy, setDummy] = useState([]);
 
-  const editData = props?.location?.state;
+  const [startDate, setStartDate] = useState(editData ? moment(editData.date).format('MM-DD-YYYY') : '');
+
+  console.log(setStartDate, 'sgdgg');
 
   const getOneArticle = useSelector(state => state.auth.getOneArticle);
   console.log('getOneArticle', getOneArticle);
 
   const uploadListFile = useSelector(state => state.auth.uploadListFile);
   console.log('uploadListFile', uploadListFile);
-  console.log(dummy, 'dummy');
+
   useEffect(() => {
     dispatch(AuthActions.getOneArticleRequest());
   }, []);
@@ -58,6 +61,7 @@ const AddArticle = props => {
     inputdata[i] = onChangevalue.target.value;
     setVal(inputdata);
   };
+
   const handledelete = i => {
     const deleteVal = [...val];
     deleteVal.splice(i, 1);
@@ -76,11 +80,7 @@ const AddArticle = props => {
   const imageArtUploader = React.useRef(null);
 
   const handleArtImgUpd = e => {
-    let arr = [];
-    arr.push = e.target.files;
-    console.log(arr, 'files');
-
-    setDummy(e.target.files);
+    let files = e.target.files;
     const file = e.target.files[0];
 
     if (file) {
@@ -148,6 +148,7 @@ const AddArticle = props => {
       });
     }
     if (editData) {
+      setStartDate(moment(editData.startDate).format('MM-DD-YYYY'));
       console.log('Edit step 2');
       dispatch(
         AuthActions.editArticleRequest({
@@ -209,11 +210,11 @@ const AddArticle = props => {
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select Date</S.head>
                 <DatePicker
+                  wrapperClassName="date_picker full-width"
                   value={startDate ? startDate : 'Click to Select Date'}
-                  wrapperClassName="datePicker"
-                  selected={startDate}
-                  onChange={date => setStartDate(date)}
+                  onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
                 />
+                <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
 
               <S.editInputContainer>
@@ -230,7 +231,7 @@ const AddArticle = props => {
 
               <S.editInputContainer>
                 <button onClick={() => handleContentAdd()}>Content</button>
-                {contentVal.map(i => {
+                {contentVal.map((i, ind) => {
                   return (
                     <div>
                       <S.uploadContent onClick={() => imageArtUploader.current.click()}>
@@ -244,6 +245,7 @@ const AddArticle = props => {
                             handleArtImgUpd(e);
                           }}
                           ref={imageArtUploader}
+                          multiple
                         />
                       </S.uploadContent>
                       <button onClick={() => handleContentdelete(i)}>Remove</button>

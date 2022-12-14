@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import styled, { createGlobalStyle } from 'styled-components';
 
 export const EditInputContainer = styled.div`
   color: white;
@@ -106,6 +106,7 @@ export const CheckBoxes = styled.input`
   &:checked + ${CheckBoxesLabel} {
     background: #4fbe79;
     &::after {
+      background: #4fbe79;
       content: '';
       display: block;
       border-radius: 50%;
@@ -139,4 +140,14 @@ export const CheckBoxesLabel = styled.label`
     box-shadow: 1px 3px 3px 1px rgba(0, 0, 0, 0.2);
     transition: 0.2s;
   }
+`;
+export const DatePickerWrapperStyles = createGlobalStyle`
+  .date_picker.full-width {
+    width: 100%;
+    input[type="text" i]{
+      padding: 8px;
+      border-radius: 8px;
+    border: 1px solid grey;
+    }
+}
 `;
