@@ -57,12 +57,6 @@ const AddAccessCode = props => {
     formData.append('deptId', departmentIds);
     console.log('error', 'errsss');
 
-    // dispatch(
-    //   AuthActions.createAccessRequest({
-    //     formData,
-    //   })
-    // );
-
     if (editData) {
       dispatch(
         AuthActions.editAccessRequest({

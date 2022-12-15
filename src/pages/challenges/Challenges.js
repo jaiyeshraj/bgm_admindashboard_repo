@@ -51,7 +51,7 @@ const Challenges = () => {
 
             <S.td>
               <S.ActionDiv>
-                <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editChallenge(getListChallenge._id)} />
+                <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editChallenge(getListChallenge)} />
               </S.ActionDiv>
             </S.td>
           </S.tr>
