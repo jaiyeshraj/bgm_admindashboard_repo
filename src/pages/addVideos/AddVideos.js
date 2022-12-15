@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { getImageUrl } from '../../configs/utils';
+import { useHistory } from 'react-router-dom';
 
 import UploadVideoImage from 'assets/images/videoIcon.png';
 
@@ -16,9 +17,13 @@ import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 import moment from 'moment';
 
+//ROUTES
+import { VIDEOS } from '../../routes/routes';
+
 const AddVideos = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const history = useHistory();
 
   const editData = props?.location?.state;
   console.log(editData, 'SHGDX');
@@ -74,7 +79,7 @@ const AddVideos = props => {
         })
       );
     }
-
+    history.push({ pathname: VIDEOS });
     resetForm();
   };
 

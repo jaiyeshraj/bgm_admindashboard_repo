@@ -1,141 +1,92 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './accessCodes.styles';
-import { Grid } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
+import Pagination from '@material-ui/lab/Pagination';
 
 //component
 import Layout from 'components/layout/Layout';
-import { Formik } from 'formik';
-import * as Yup from 'yup';
-import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { AiOutlineEdit } from 'react-icons/ai';
+import { MdVerified, MdCancel } from 'react-icons/md';
+
+//ROUTES
+import { ADD_ACCESS_CODE } from '../../routes/routes';
 
 const AccessCodes = () => {
   const intl = useIntl();
+  const history = useHistory();
   const dispatch = useDispatch();
+  const [page, setPage] = useState(1);
+  const limit = 10;
 
-  const [companyIds, setCompanyIds] = useState('');
+  const totalAccessCount = useSelector(state => state.auth.listAccess);
+  const totalPages_pre = totalAccessCount / limit;
+  const totalPages = totalAccessCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
-  const [departmentIds, setDepartmentIds] = useState('');
+  const listAccess = useSelector(state => state.auth.listAccess);
+  console.log('listAccess', listAccess);
+  const names = ['Company Name', 'Department Name', 'Access Codes First', 'Access Codes Last', 'Access Code Count', 'Status', 'Actions'];
 
-  const allCompanyList = useSelector(state => state.auth.allCompanyList);
-
-  const allDepartmentList = useSelector(state => state.auth.allDepartmentList);
-
-  useEffect(() => {
-    dispatch(AuthActions.listAllCompanyRequest());
-  }, []);
-
-  useEffect(() => {
-    dispatch(AuthActions.listAllDepartmentRequest({ id: companyIds }));
-  }, [companyIds]);
-
-  const onFormSubmit = (values, { resetForm }) => {
-    const formData = new FormData();
-    formData.append('length', values.length);
-    formData.append('compId', companyIds);
-    formData.append('deptId', departmentIds);
-    console.log('error', 'errsss');
-
-    dispatch(
-      AuthActions.createAccessRequest({
-        formData,
-      })
-    );
-
-    resetForm();
+  const changePage = (_selected, value) => {
+    console.log('changePage', value);
+    setPage(Number(value));
   };
 
-  const initialValues = {
-    length: '',
-    compId: '',
-    deptId: '',
+  const editAccess = editData => {
+    history.push({ pathname: ADD_ACCESS_CODE, state: editData });
   };
 
-  const validationSchema = Yup.object({
-    length: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-  });
+  useEffect(() => {
+    dispatch(AuthActions.listAccessRequest({ skip: page, limit: limit }));
+  }, [page]);
 
   return (
-    <Layout heading={intl.formatMessage({ id: 'accesscodes' })}>
-      <S.Heading>
-        <TranslationMessage id="heading.access" />
-      </S.Heading>
+    <Layout heading={intl.formatMessage({ id: 'company' })}>
+      <S.buttonContainer>
+        <S.button onClick={() => history.push(ADD_ACCESS_CODE)}>Add Access Code</S.button>
+      </S.buttonContainer>
+      <S.table className="table">
+        <thead className="table-th">
+          <S.tr>
+            {names.map(x => (
+              <S.th>{x}</S.th>
+            ))}
+          </S.tr>
+        </thead>
 
-      <S.FormContainer>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
-          {({ handleSubmit, handleChange, values, errors }) => (
-            <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
-              <S.dropInputContainer>
-                <Grid item xs={4}>
-                  <S.Title>
-                    <TranslationMessage id="drop_companyName" />
-                  </S.Title>
-
-                  <select
-                    name="compId"
-                    id="compId"
-                    onChange={e => {
-                      console.log(e.target.value);
-                      setCompanyIds(e.target.value);
-                    }}
-                    style={{ padding: '8px', borderRadius: '6px', width: '50%' }}
-                  >
-                    {allCompanyList?.map(opt => (
-                      <option value={opt?._id}>{opt?.name}</option>
-                    ))}
-                  </select>
-                </Grid>
-              </S.dropInputContainer>
-              <S.dropInputContainer>
-                <Grid item xs={4}>
-                  <S.Title>
-                    <TranslationMessage id="drop_deptId" />
-                  </S.Title>
-                  <select
-                    name="deptId"
-                    id="deptId"
-                    onChange={e => {
-                      console.log(e.target.value);
-                      setDepartmentIds(e.target.value);
-                    }}
-                    style={{ padding: '8px', borderRadius: '6px', width: '50%' }}
-                  >
-                    <option value="">Select company</option>
-                    {allDepartmentList?.map(opt => (
-                      <option value={opt?._id}>{opt?.name}</option>
-                    ))}
-                  </select>
-                </Grid>
-              </S.dropInputContainer>
-              <S.EditInputContainer>
-                <S.Title>
-                  <TranslationMessage id="code_required" />
-                </S.Title>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
-                  type="number"
-                  name="length"
-                  value={values.length}
-                  error={errors.length}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.Accesscode' })}
-                />
-                <S.ErrorMessage>{errors.length}</S.ErrorMessage>
-              </S.EditInputContainer>
-              <S.ButtonDiv>
-                <S.Button type="submit">
-                  <TranslationMessage id="button.save" />
-                </S.Button>
-                <S.Button type="submit">
-                  <TranslationMessage id="button.edit" />
-                </S.Button>
-              </S.ButtonDiv>
-            </S.Form>
-          )}
-        </Formik>
-      </S.FormContainer>
+        <tbody className="table-body">
+          {listAccess?.map(access => (
+            <S.tr>
+              <S.td>{access.companyName}</S.td>
+              <S.td>{access.departmentName}</S.td>
+              <S.td>{access.accessCodesfirst}</S.td>
+              <S.td>{access.accessCodeslast}</S.td>
+              <S.td>{access.accessCodeCount}</S.td>
+              <S.td>
+                {access.status ? (
+                  <>
+                    <MdVerified />
+                  </>
+                ) : (
+                  <>
+                    <MdCancel />
+                  </>
+                )}
+              </S.td>
+              <S.td>
+                <S.ActionDiv>
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editAccess(access)} />
+                </S.ActionDiv>
+              </S.td>
+            </S.tr>
+          ))}
+        </tbody>
+      </S.table>
+      <S.Pagination>
+        <Pagination count={totalPages ? totalPages : 10} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+      </S.Pagination>
     </Layout>
   );
 };

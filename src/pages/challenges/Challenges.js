@@ -1,94 +1,61 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './challenges.styles';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
-import { Formik } from 'formik';
-import * as Yup from 'yup';
-import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { AiOutlineEdit } from 'react-icons/ai';
+
+//ROUTES
+import { ADD_CHALLENGES } from '../../routes/routes';
 
 const Challenges = () => {
   const intl = useIntl();
+  const history = useHistory();
   const dispatch = useDispatch();
 
-  const onFormSubmit = (values, { resetForm }) => {
-    const formData = new FormData();
-    formData.append('type', values.type);
-    formData.append('targetSteps', values.targetSteps);
+  const getListChallenge = useSelector(state => state.auth.getListChallenge);
 
-    dispatch(
-      AuthActions.createChallengeRequest({
-        formData,
-      })
-    );
-    resetForm();
+  const names = ['Challenge Type', 'Target Step', 'Actions'];
+
+  const editChallenge = editData => {
+    history.push({ pathname: ADD_CHALLENGES, state: editData });
   };
 
-  const initialValues = {
-    type: '',
-    targetSteps: '',
-  };
-
-  const validationSchema = Yup.object({
-    type: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    targetSteps: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-  });
+  useEffect(() => {
+    dispatch(AuthActions.listChallengesRequest());
+  }, []);
 
   return (
-    <Layout heading={intl.formatMessage({ id: 'challenges' })}>
-      <S.Heading>
-        <TranslationMessage id="challenges" />
-      </S.Heading>
+    <Layout heading={intl.formatMessage({ id: 'company' })}>
+      <S.buttonContainer>
+        <S.button onClick={() => history.push(ADD_CHALLENGES)}>Add Challenges</S.button>
+      </S.buttonContainer>
+      <S.table className="table">
+        <thead className="table-th">
+          <S.tr>
+            {names.map(chlg => (
+              <S.th>{chlg}</S.th>
+            ))}
+          </S.tr>
+        </thead>
 
-      <S.FormContainer>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
-          {({ handleSubmit, handleChange, values, errors }) => (
-            <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
-              <S.EditInputContainer>
-                <S.Title>
-                  <TranslationMessage id="type" />
-                </S.Title>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
-                  type="text"
-                  name="type"
-                  value={values.type}
-                  error={errors.type}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.type' })}
-                />
-                <S.ErrorMessage>{errors.type}</S.ErrorMessage>
-              </S.EditInputContainer>
-              <S.EditInputContainer>
-                <S.Title>
-                  <TranslationMessage id="target_steps" />
-                </S.Title>
-                <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
-                  type="number"
-                  name="targetSteps"
-                  value={values.targetSteps}
-                  error={errors.targetSteps}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.targetsteps' })}
-                />
-                <S.ErrorMessage>{errors.targetSteps}</S.ErrorMessage>
-              </S.EditInputContainer>
-              <S.ButtonDiv>
-                <S.Button type="submit">
-                  <TranslationMessage id="button.save" />
-                </S.Button>
-                <S.Button type="submit">
-                  <TranslationMessage id="button.edit" />
-                </S.Button>
-              </S.ButtonDiv>
-            </S.Form>
-          )}
-        </Formik>
-      </S.FormContainer>
+        <tbody className="table-body">
+          <S.tr>
+            <S.td>{getListChallenge.type}</S.td>
+            <S.td>{getListChallenge.targetSteps}</S.td>
+
+            <S.td>
+              <S.ActionDiv>
+                <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editChallenge(getListChallenge._id)} />
+              </S.ActionDiv>
+            </S.td>
+          </S.tr>
+        </tbody>
+      </S.table>
     </Layout>
   );
 };

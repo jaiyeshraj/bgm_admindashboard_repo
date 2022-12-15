@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './addUser.styles';
 import { Grid } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -10,20 +11,26 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { USERS } from 'routes/routes';
 
 const AddUser = props => {
   const intl = useIntl();
+  const history = useHistory();
   const dispatch = useDispatch();
+  const editData = props?.location?.state;
+  console.log(editData, 'editData');
 
-  const [departmentIds, setDepartmentIds] = useState('');
+  const [departmentIds, setDepartmentIds] = useState(editData ? editData.department : '');
 
   const DeptUsersList = useSelector(state => state.auth.DeptUsersList);
+  console.log(DeptUsersList, 'DeptUsersList');
 
-  const editData = props?.location?.state;
+  const [status, setStatus] = useState(editData ? editData?.status : status);
 
   useEffect(() => {
     if (editData) {
-      setDepartmentIds(editData.departmentId);
+      setDepartmentIds(editData.department);
+      setStatus(editData?.status);
     }
   }, [editData]);
 
@@ -35,12 +42,20 @@ const AddUser = props => {
     dispatch(AuthActions.ListAllDeptUsersRequest());
   }, []);
 
+  useEffect(() => {
+    if (editData && editData.department) {
+      const compData = DeptUsersList.filter(departmentData => departmentData.name === editData.department);
+      if (compData.length) {
+        setDepartmentIds(compData[0]._id);
+      }
+    }
+  }, [DeptUsersList]);
+
   const initialValues = {
     firstName: editData ? editData?.firstName : '',
     lastName: editData ? editData?.lastName : '',
     accessCode: editData ? editData?.accessCode : '',
     email: editData ? editData?.email : '',
-    departmentId: editData ? editData?.departmentId : '',
   };
 
   const validationSchema = Yup.object({
@@ -59,6 +74,10 @@ const AddUser = props => {
     formData.append('departmentId', departmentIds);
 
     if (editData) {
+      formData.append('status', status);
+    }
+
+    if (editData) {
       dispatch(
         AuthActions.editUserRequest({
           id: editData?._id,
@@ -72,7 +91,7 @@ const AddUser = props => {
         })
       );
     }
-
+    history.push({ pathname: USERS });
     resetForm();
   };
 
@@ -137,7 +156,6 @@ const AddUser = props => {
                   </S.Title>
                   <select
                     name="departmentId"
-                    value={departmentIds}
                     onChange={e => {
                       setDepartmentIds(e.target.value);
                     }}
@@ -145,17 +163,28 @@ const AddUser = props => {
                   >
                     <option value="">Select Department</option>
                     {DeptUsersList?.map(opt => (
-                      <option selected={opt?._id === departmentIds} value={opt?._id}>
+                      <option selected={opt?.name === departmentIds || opt?._id === departmentIds} value={opt?._id}>
                         {opt?.name}
                       </option>
                     ))}
                   </select>
                 </Grid>
                 <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Status</S.Head>
+                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
                   <div>
                     <S.CheckBoxWrapper>
-                      <S.CheckBox id="checkbox" type="checkbox" />
+                      <S.CheckBox
+                        type="checkbox"
+                        id="checkbox"
+                        checked={status}
+                        onChange={e => {
+                          if (e.target.checked === true) {
+                            setStatus(true);
+                          } else {
+                            setStatus(false);
+                          }
+                        }}
+                      />
                       <S.CheckBoxLabel htmlFor="checkbox" />
                     </S.CheckBoxWrapper>
                   </div>

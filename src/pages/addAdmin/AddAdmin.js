@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './addAdmin.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -10,10 +11,12 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { ADMIN } from '../../routes/routes';
 
 const AddAdmin = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const history = useHistory();
 
   const editData = props?.location?.state;
   console.log(editData, 'editData');
@@ -48,34 +51,45 @@ const AddAdmin = props => {
     dispatch(AuthActions.listAllCompanyRequest());
   }, []);
 
-  const validationSchema = Yup.object({
-    firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    email: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    password: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-  });
+  useEffect(() => {
+    if (editData && editData.company) {
+      const compData = allCompanyList.filter(companyData => companyData.name === editData.company);
+      if (compData.length) {
+        setCompanyIds(compData[0]._id);
+      }
+    }
+  }, [allCompanyList]);
+
+  let validationSchema;
+  if (!editData) {
+    validationSchema = Yup.object({
+      firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+      lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+      email: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+      password: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    });
+  } else {
+    validationSchema = Yup.object({
+      firstName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+      lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    });
+  }
 
   const onFormSubmit = (values, { resetForm }) => {
     const formData = new FormData();
-    console.log(editData, 'editdata');
     formData.append('firstName', values.firstName);
     formData.append('lastName', values.lastName);
 
     if (!editData) {
       formData.append('email', values.email);
-    }
-
-    if (!editData) {
       formData.append('password', values.password);
     }
 
     formData.append('companyId', companyIds);
+    console.log(formData, values.firstName, values.lastName, values.email, values.password, 'formData');
 
     if (editData) {
       formData.append('status', status);
-    }
-
-    if (editData) {
       formData.append('isVerified', isVerify);
     }
 
@@ -93,7 +107,7 @@ const AddAdmin = props => {
         })
       );
     }
-
+    history.push({ pathname: ADMIN });
     resetForm();
   };
 
@@ -103,7 +117,7 @@ const AddAdmin = props => {
         <TranslationMessage id="heading.admin" />
       </S.Heading>
       <S.FormContainer>
-        <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
+        <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>

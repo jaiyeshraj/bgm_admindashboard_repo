@@ -47,6 +47,9 @@ const INITIAL_STATE = {
   getWebinarList: [],
   deleteWebinar: [],
   ChallengeList: [],
+  getListChallenge: [],
+  getOneChallengeList: [],
+  editChallengeList: [],
   getUserList: [],
   userList: [],
   getOneUser: [],
@@ -61,6 +64,9 @@ const INITIAL_STATE = {
   weblikeList: [],
   activeCodeList: [],
   videoViewist: [],
+  listAccess: [],
+  getOneAccess: [],
+  editAccess: [],
 };
 
 /*************************************************/
@@ -248,6 +254,21 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         accessList: action.payload,
       };
+    case AuthActionTypes.LIST_ACCESS_SUC:
+      return {
+        ...state,
+        listAccess: action.payload,
+      };
+    case AuthActionTypes.GETONE_ACCESS_SUC:
+      return {
+        ...state,
+        getOneAccess: action.payload,
+      };
+    case AuthActionTypes.EDIT_ACCESS_SUC:
+      return {
+        ...state,
+        editAccess: action.payload,
+      };
     case AuthActionTypes.CREATE_ARTICLE_SUC:
       return {
         ...state,
@@ -347,6 +368,21 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         ChallengeList: action.payload,
+      };
+    case AuthActionTypes.LIST_CHLG_SUC:
+      return {
+        ...state,
+        getListChallenge: action.payload,
+      };
+    case AuthActionTypes.GETONE_CHLG_SUC:
+      return {
+        ...state,
+        getOneChallengeList: action.payload,
+      };
+    case AuthActionTypes.EDIT_CHLG_SUC:
+      return {
+        ...state,
+        editChallengeList: action.payload,
       };
     case AuthActionTypes.LIKE_WEB_SUC:
       return {

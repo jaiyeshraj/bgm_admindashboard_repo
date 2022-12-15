@@ -4,6 +4,7 @@ import * as S from './addCompany.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { SketchPicker } from 'react-color';
 import { getImageUrl } from '../../configs/utils';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -13,8 +14,12 @@ import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 import UploadImage from 'assets/images/uploadImg.svg';
 
+//ROUTES
+import { COMPANY } from '../../routes/routes';
+
 const AddCompany = props => {
   const intl = useIntl();
+  const history = useHistory();
   const dispatch = useDispatch();
   const editData = props?.location?.state;
   console.log('editData :', editData);
@@ -123,6 +128,7 @@ const AddCompany = props => {
         })
       );
     }
+    history.push({ pathname: COMPANY });
     resetForm();
   };
 

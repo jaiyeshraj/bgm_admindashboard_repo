@@ -543,6 +543,54 @@ export const createAccessFailure = error => ({
   payload: error,
 });
 
+// list Acesscodes
+export const listAccessRequest = payload => ({
+  type: AuthActionTypes.LIST_ACCESS_REQ,
+  payload: payload,
+});
+
+export const listAccessSuccess = user => ({
+  type: AuthActionTypes.LIST_ACCESS_SUC,
+  payload: user,
+});
+
+export const listAccessFailure = error => ({
+  type: AuthActionTypes.LIST_ACCESS_FAIL,
+  payload: error,
+});
+
+// getone ACESSCODES
+export const getOneAccessRequest = payload => ({
+  type: AuthActionTypes.GETONE_ACCESS_REQ,
+  payload: payload,
+});
+
+export const getOneAccessSuccess = user => ({
+  type: AuthActionTypes.GETONE_ACCESS_SUC,
+  payload: user,
+});
+
+export const getOneAccessFailure = error => ({
+  type: AuthActionTypes.GETONE_ACCESS_FAIL,
+  payload: error,
+});
+
+// edit Accesscode
+export const editAccessRequest = payload => ({
+  type: AuthActionTypes.EDIT_ACCESS_REQ,
+  payload: payload,
+});
+
+export const editAccessSuccess = user => ({
+  type: AuthActionTypes.EDIT_ACCESS_SUC,
+  payload: user,
+});
+
+export const editAccessFailure = error => ({
+  type: AuthActionTypes.EDIT_ACCESS_FAIL,
+  payload: error,
+});
+
 // upload file Article
 export const UpArticleRequest = payload => ({
   type: AuthActionTypes.CREATE_UPFILE_REQ,
@@ -860,6 +908,54 @@ export const createChallengeSuccess = user => ({
 
 export const createChallengeFailure = error => ({
   type: AuthActionTypes.CREATE_CHLG_FAIL,
+  payload: error,
+});
+
+// list challenges
+export const listChallengesRequest = payload => ({
+  type: AuthActionTypes.LIST_CHLG_REQ,
+  payload: payload,
+});
+
+export const listChallengesSuccess = user => ({
+  type: AuthActionTypes.LIST_CHLG_SUC,
+  payload: user,
+});
+
+export const listChallengesFailure = error => ({
+  type: AuthActionTypes.LIST_CHLG_FAIL,
+  payload: error,
+});
+
+// getone Challenges
+export const getOneChallengesRequest = payload => ({
+  type: AuthActionTypes.GETONE_CHLG_REQ,
+  payload: payload,
+});
+
+export const getOneChallengesSuccess = user => ({
+  type: AuthActionTypes.GETONE_CHLG_SUC,
+  payload: user,
+});
+
+export const getOneChallengesFailure = error => ({
+  type: AuthActionTypes.GETONE_CHLG_FAIL,
+  payload: error,
+});
+
+// edit challenges
+export const editChallengesRequest = payload => ({
+  type: AuthActionTypes.EDIT_CHLG_REQ,
+  payload: payload,
+});
+
+export const editChallengesSuccess = user => ({
+  type: AuthActionTypes.EDIT_CHLG_SUC,
+  payload: user,
+});
+
+export const editChallengesFailure = error => ({
+  type: AuthActionTypes.EDIT_CHLG_FAIL,
   payload: error,
 });
 

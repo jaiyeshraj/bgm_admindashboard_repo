@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './addDepartment.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -11,8 +12,12 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 
+//ROUTES
+import { DEPARTMENT } from '../../routes/routes';
+
 const AddDepartment = props => {
   const intl = useIntl();
+  const history = useHistory();
   const dispatch = useDispatch();
   const [companyIds, setCompanyIds] = useState('');
   console.log('companyIds', companyIds);
@@ -87,7 +92,7 @@ const AddDepartment = props => {
         })
       );
     }
-
+    history.push({ pathname: DEPARTMENT });
     resetForm();
   };
 

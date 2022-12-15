@@ -31,6 +31,10 @@ const Admin = () => {
   const getAdminList = useSelector(state => state.auth.getAdminList);
   console.log(getAdminList, 'getAdminList');
 
+  const totalAdminCount = useSelector(state => state.auth.getAdminList);
+  const totalPages_pre = totalAdminCount / limit;
+  const totalPages = totalAdminCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+
   const handleCancel = () => setShow(false);
   const [adminId, setAdminId] = useState('');
   console.log(adminId, 'adminId');
@@ -63,7 +67,7 @@ const Admin = () => {
   };
 
   useEffect(() => {
-    dispatch(AuthActions.listAdminRequest({ skip: page, limit: limit, keyword: '' }));
+    dispatch(AuthActions.listAdminRequest({ skip: page, limit: limit }));
   }, [page]);
 
   return (
@@ -142,7 +146,7 @@ const Admin = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 10} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

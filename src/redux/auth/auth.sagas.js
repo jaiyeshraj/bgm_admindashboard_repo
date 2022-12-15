@@ -1,7 +1,5 @@
 import { takeLatest, put, all, call, delay } from 'redux-saga/effects';
-
 import ApiCollections from 'configs/services/apiCollections';
-
 import AuthActionTypes from 'redux/auth/auth.types';
 import * as AuthActions from './auth.actions';
 import Swal from 'sweetalert2';
@@ -25,13 +23,19 @@ export function* signIn({ payload }) {
       Swal.fire({
         icon: 'error',
         title: 'Login Failed',
-        allowOutsideClick: false,
         text: response.message,
       });
     }
   } catch (error) {
     yield put(AuthActions.signInFailure(error));
     yield put(AuthActions.loadingStop());
+    if (error?.response?.data?.message) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Login Failed',
+        text: error.response.data.message,
+      });
+    }
   }
 }
 
@@ -505,16 +509,24 @@ export function* createAdmin({ payload }) {
     const response = yield call(ApiCollections.createAdmin, payload.formData);
     yield put(AuthActions.createAdminSuccess(response));
     yield put(AuthActions.loadingStop());
-    Swal.fire({
-      icon: 'success',
-      title: '',
-      allowOutsideClick: false,
-      text: response.message,
-    }).then(result => {
-      if (result.isConfirmed) {
-        payload.redirect();
-      }
-    });
+    if (response && response.success) {
+      Swal.fire({
+        icon: 'success',
+        title: '',
+        allowOutsideClick: false,
+        text: response.message,
+      }).then(result => {
+        if (result.isConfirmed) {
+          payload.redirect();
+        }
+      });
+    } else {
+      Swal.fire({
+        icon: 'error',
+        timer: 5000,
+        text: response.error,
+      });
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -574,13 +586,22 @@ export function* editAdmin({ payload }) {
     const response = yield call(ApiCollections.editAdmin, payload);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editAdminSuccess(response?.data));
+    yield put(AuthActions.listAdminRequest());
     yield put(AuthActions.loadingStop());
-    Swal.fire({
-      icon: 'success',
-      title: '',
-      allowOutsideClick: false,
-      text: response.message,
-    });
+    if (response && response.success) {
+      Swal.fire({
+        icon: 'success',
+        title: '',
+        allowOutsideClick: false,
+        text: response.message,
+      });
+    } else {
+      Swal.fire({
+        text: response.error,
+        timer: 5000,
+        icon: 'error',
+      });
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -807,6 +828,72 @@ export function* createAccess({ payload }) {
       yield put(AuthActions.refreshTokenRequest());
     } else {
       yield put(AuthActions.createAccessFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* listAccess({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.listAccess, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.listAccessSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listAccessFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* getOneAccess({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneAccess, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneAccessSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneAccessFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editAccess({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editAccess, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editAccessSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editAccessFailure(error));
       yield put(AuthActions.loadingStop());
     }
   }
@@ -1315,6 +1402,72 @@ export function* createChallenge({ payload }) {
 
 /*************************************************/
 
+export function* getChallengeslist({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getChallengeslist, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.listChallengesSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listChallengesFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* getOneChallenge({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneChallenge, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneChallengesSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneChallengesFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editChallenge({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editChallenge, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editChallengesSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editChallengesFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* likeWeblist({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -1425,6 +1578,9 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.DELETE_VIDEO_REQ, deleteVideo),
     yield takeLatest(AuthActionTypes.GETALL_REPORT_REQ, getAllReport),
     yield takeLatest(AuthActionTypes.CREATE_ACCESS_REQ, createAccess),
+    yield takeLatest(AuthActionTypes.LIST_ACCESS_REQ, listAccess),
+    yield takeLatest(AuthActionTypes.GETONE_ACCESS_REQ, getOneAccess),
+    yield takeLatest(AuthActionTypes.EDIT_ACCESS_REQ, editAccess),
     yield takeLatest(AuthActionTypes.CREATE_UPFILE_REQ, uploadFileArticle),
     yield takeLatest(AuthActionTypes.CREATE_ARTICLE_REQ, createArticle),
     yield takeLatest(AuthActionTypes.LIST_ARTICLE_REQ, listArticle),
@@ -1445,6 +1601,9 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.DELETE_USER_REQ, deleteUser),
     yield takeLatest(AuthActionTypes.LOGOUT_USER_REQ, logoutUser),
     yield takeLatest(AuthActionTypes.CREATE_CHLG_REQ, createChallenge),
+    yield takeLatest(AuthActionTypes.LIST_CHLG_REQ, getChallengeslist),
+    yield takeLatest(AuthActionTypes.GETONE_CHLG_REQ, getOneChallenge),
+    yield takeLatest(AuthActionTypes.EDIT_CHLG_REQ, editChallenge),
     yield takeLatest(AuthActionTypes.LIKE_WEB_REQ, likeWeblist),
     yield takeLatest(AuthActionTypes.ACTIVE_CODE_REQ, getActiveCodelist),
     yield takeLatest(AuthActionTypes.VIDEO_VIEW_REQ, getVideoViewlist),
