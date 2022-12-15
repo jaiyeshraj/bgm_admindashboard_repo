@@ -71,11 +71,13 @@ const AddArticle = props => {
 
   const uploadArticleImg = React.useRef(null);
   const imageUploader = React.useRef(null);
+
   const [uploadImg, setUploadImg] = useState([]);
   console.log(uploadImg, 'uploadImg');
 
   const [upArticleImg, setUpArticleImg] = useState([]);
   console.log(upArticleImg, 'upArticleImg');
+
   const uploadArtImg = React.useRef(null);
   const imageArtUploader = React.useRef(null);
 

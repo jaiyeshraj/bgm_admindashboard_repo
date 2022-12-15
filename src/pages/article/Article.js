@@ -108,17 +108,19 @@ const Article = () => {
           {getArticleList?.map(article => (
             <S.tr>
               <S.td>{article.writtenBy}</S.td>
-              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(article?.image)} alt="Article-img" />
+              <S.td>
+                <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(article?.image)} alt="Article-img" />
+              </S.td>
               <S.td>{article.title}</S.td>
               <S.td>{moment(article.date).format('MM/DD/YYYY')}</S.td>
               <S.td>
                 {article.status ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>

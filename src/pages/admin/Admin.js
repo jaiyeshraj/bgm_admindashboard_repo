@@ -109,22 +109,22 @@ const Admin = () => {
               <S.td>
                 {x.status ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>
               <S.td>
                 {x.isVerified ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>

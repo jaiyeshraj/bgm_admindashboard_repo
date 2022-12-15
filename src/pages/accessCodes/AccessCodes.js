@@ -67,11 +67,11 @@ const AccessCodes = () => {
               <S.td>
                 {access.status ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>

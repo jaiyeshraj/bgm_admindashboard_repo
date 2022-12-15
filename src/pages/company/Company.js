@@ -107,18 +107,19 @@ const Company = () => {
           {getCompanyList?.map(x => (
             <S.tr>
               <S.td>{x.name}</S.td>
-              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.logo)} alt="companylogo-img" />
-              {console.log('data', x)}
+              <S.td>
+                <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.logo)} alt="companylogo-img" />
+              </S.td>
               <S.td>{x.companyCode}</S.td>
               <S.td>{x.colorCode}</S.td>
               <S.td>
                 {x.status ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>

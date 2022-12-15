@@ -115,11 +115,11 @@ const Department = () => {
             <S.td>
               {x.status ? (
                 <>
-                  <MdVerified />
+                  <MdVerified style={{ color: 'green' }} />
                 </>
               ) : (
                 <>
-                  <MdCancel />
+                  <MdCancel style={{ color: 'red' }} />
                 </>
               )}
             </S.td>

@@ -144,7 +144,7 @@ const Sidebar = () => {
   return (
     <S.SidebarContainer toggled={toggle}>
       <S.SidebarLogo toggled={toggle}>
-        <S.LogoImage toggled={toggle} src={LogoOne} aria-label="ResilYou Logo" />
+        <S.LogoImage toggled={toggle} src={LogoOne} aria-label="BGM Logo" />
       </S.SidebarLogo>
 
       <S.SidebarMenu>

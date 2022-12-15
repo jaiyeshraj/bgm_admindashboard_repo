@@ -108,7 +108,9 @@ const Videos = () => {
               <S.td>{x.uploaderFirstName}</S.td>
               <S.td>{x.uploaderLastName}</S.td>
               <S.td>{x.title}</S.td>
-              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="companylogo-img" />
+              <S.td>
+                <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="companylogo-img" />
+              </S.td>
               <S.td>{moment(x.date).format('MM/DD/YYYY')}</S.td>
 
               <S.td>
