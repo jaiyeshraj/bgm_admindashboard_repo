@@ -11,7 +11,7 @@ import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 import { CHALLENGES } from 'routes/routes';
 
-const AddChallenges = props => {
+const AddChallanges = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
@@ -110,4 +110,4 @@ const AddChallenges = props => {
   );
 };
 
-export default AddChallenges;
+export default AddChallanges;

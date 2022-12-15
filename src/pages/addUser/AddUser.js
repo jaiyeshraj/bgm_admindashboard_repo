@@ -170,15 +170,14 @@ const AddUser = props => {
                   </select>
                 </Grid>
                 <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Status</S.Head>
+                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
                   <div>
                     <S.CheckBoxWrapper>
                       <S.CheckBox
-                        id="checkbox"
                         type="checkbox"
+                        id="checkbox"
                         checked={status}
                         onChange={e => {
-                          console.log(e.target.checked, 'cccc');
                           if (e.target.checked === true) {
                             setStatus(true);
                           } else {

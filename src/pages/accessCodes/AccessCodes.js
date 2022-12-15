@@ -4,7 +4,6 @@ import * as S from './accessCodes.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import Pagination from '@material-ui/lab/Pagination';
-import { getImageUrl } from '../../configs/utils';
 
 //component
 import Layout from 'components/layout/Layout';
