@@ -39,7 +39,7 @@ const AddVideos = props => {
 
   const uploadedVideo = React.useRef(null);
   const videoUploader = React.useRef(null);
-  const [uploadVideo, setUploadVideo] = useState(editData ? editData.video : []);
+  const [uploadVideo, setUploadVideo] = useState(editData ? editData.video : '');
 
   const initialValues = {
     title: editData ? editData?.title : '',
@@ -56,8 +56,10 @@ const AddVideos = props => {
     formData.append('date', startDate);
 
     if (uploadListVideo) {
-      formData.append('video', uploadListVideo.data.url);
-      formData.append('videoDuration', uploadListVideo.data.length);
+      if (uploadListVideo?.data?.url) {
+        formData.append('video', uploadListVideo?.data?.url);
+        formData.append('videoDuration', uploadListVideo?.data?.length || 0);
+      }
     } else {
       if (editData) {
         formData.append('video', uploadVideo);
