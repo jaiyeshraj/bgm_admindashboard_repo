@@ -114,6 +114,7 @@ const AddVideos = props => {
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
+                <S.Head style={{ color: '#000' }}>Video Title:</S.Head>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"
@@ -126,7 +127,7 @@ const AddVideos = props => {
                 <S.ErrorMessage>{errors.title}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
-                <S.Head style={{ color: '#000' }}>Select Date</S.Head>
+                <S.Head style={{ color: '#000' }}>Select Date:</S.Head>
                 <DatePicker
                   wrapperClassName="date_picker full-width"
                   value={startDate ? startDate : 'Click to Select Date'}
@@ -134,7 +135,7 @@ const AddVideos = props => {
                 />
                 <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
-              <S.Head>Upload Video</S.Head>
+              <S.Head>Upload Video:</S.Head>
               <S.UploadContent onClick={() => videoUploader.current.click()}>
                 <S.UploadContentVideo alt="image" src={editData ? getImageUrl(editData?.image) : UploadVideoImage} />
                 <S.UploadContentVideoPlayer

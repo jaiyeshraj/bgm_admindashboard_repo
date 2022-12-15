@@ -170,9 +170,6 @@ const AddArticle = props => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'add_article' })}>
-      <S.Heading>
-        <TranslationMessage id="heading.article" />
-      </S.Heading>
       <S.FormContainer>
         <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (

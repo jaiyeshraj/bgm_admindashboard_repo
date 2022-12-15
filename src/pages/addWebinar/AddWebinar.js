@@ -149,6 +149,7 @@ const AddWebinar = props => {
                 </S.UploadContent>
               </S.EditInputContainer>
               <S.EditInputContainer>
+                <S.head style={{ color: '#000' }}>Title:</S.head>
                 <input
                   style={{ borderRadius: '8px', padding: '12px 12px', width: '70%', border: '1px solid grey' }}
                   type="text"
@@ -161,6 +162,7 @@ const AddWebinar = props => {
                 <S.ErrorMessage>{errors.title}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
+                <S.head style={{ color: '#000' }}>Video Link:</S.head>
                 <input
                   style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
                   type="url"
@@ -174,7 +176,7 @@ const AddWebinar = props => {
               </S.EditInputContainer>
 
               <S.EditInputContainer>
-                <S.head style={{ color: '#000' }}>Select Start Date</S.head>
+                <S.head style={{ color: '#000' }}>Select Start Date:</S.head>
                 <DatePicker
                   wrapperClassName="date_picker full-width"
                   value={startDate ? startDate : 'Click to Select Date'}
@@ -184,7 +186,7 @@ const AddWebinar = props => {
               </S.EditInputContainer>
 
               <S.EditInputContainer>
-                <S.head style={{ color: '#000' }}>Select End Date</S.head>
+                <S.head style={{ color: '#000' }}>Select End Date:</S.head>
                 <DatePicker
                   wrapperClassName="date_picker full-width"
                   value={endDate ? endDate : 'Click to Select Date'}

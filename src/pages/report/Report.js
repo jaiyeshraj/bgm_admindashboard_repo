@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './report.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import Pagination from '@material-ui/lab/Pagination';
+import moment from 'moment';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -47,7 +48,7 @@ const Report = () => {
             <S.td>{x.senderCompany}</S.td>
             <S.td>{x.senderDepartment}</S.td>
             <S.td>{x.email}</S.td>
-            <S.td>{x.date}</S.td>
+            <S.td>{moment(x.date).format('MM/DD/YYYY')}</S.td>
             <S.td>{x.subject}</S.td>
             <S.td>{x.message}</S.td>
           </S.tr>

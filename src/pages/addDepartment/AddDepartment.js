@@ -107,6 +107,7 @@ const AddDepartment = props => {
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
+                <S.Head style={{ color: '#000' }}>Department Name:</S.Head>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"
@@ -120,6 +121,7 @@ const AddDepartment = props => {
               </S.EditInputContainer>
 
               <S.EditInputContainer>
+                <S.Head style={{ color: '#000' }}>Department Code:</S.Head>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"

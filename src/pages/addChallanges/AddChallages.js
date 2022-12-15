@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addChallanges.styles';
 import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -14,6 +15,7 @@ import { CHALLENGES } from 'routes/routes';
 const AddChallanges = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const history = useHistory();
 
   const editData = props?.location?.state;
   console.log('editData ', editData);
@@ -22,7 +24,6 @@ const AddChallanges = props => {
   console.log('getOneChallengeList', getOneChallengeList);
 
   const initialValues = {
-    // type: editData ? editData?.type : '',
     targetSteps: editData ? editData?.targetSteps : '',
   };
 

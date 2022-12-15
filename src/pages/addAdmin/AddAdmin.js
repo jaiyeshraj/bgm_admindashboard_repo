@@ -121,6 +121,7 @@ const AddAdmin = props => {
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
+                <S.Head style={{ color: '#000' }}>First Name:</S.Head>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"
@@ -133,6 +134,7 @@ const AddAdmin = props => {
                 <S.ErrorMessage>{errors.firstName}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
+                <S.Head style={{ color: '#000' }}>Last Name:</S.Head>
                 <input
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"
@@ -145,6 +147,7 @@ const AddAdmin = props => {
                 <S.ErrorMessage>{errors.lastName}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
+                {!editData && <S.Head style={{ color: '#000' }}>Email:</S.Head>}
                 {!editData && (
                   <input
                     style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
@@ -159,6 +162,7 @@ const AddAdmin = props => {
                 {!editData && <S.ErrorMessage>{errors.email}</S.ErrorMessage>}
               </S.EditInputContainer>
               <S.EditInputContainer>
+                {!editData && <S.Head style={{ color: '#000' }}>Password:</S.Head>}
                 {!editData && (
                   <input
                     style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
@@ -196,7 +200,7 @@ const AddAdmin = props => {
               </S.DropContainer>
               {editData && (
                 <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Status</S.Head>
+                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
                   <div>
                     <S.CheckBoxWrapper>
                       <S.CheckBox
@@ -219,7 +223,7 @@ const AddAdmin = props => {
               )}
               {editData && (
                 <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Is Verify</S.Head>
+                  <S.Head style={{ color: '#000' }}>Is Verify:</S.Head>
                   <div>
                     <S.CheckBoxWrapper>
                       <S.CheckBox

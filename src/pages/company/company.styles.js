@@ -16,7 +16,7 @@ export const td = styled.td`
   border: 1px solid #dddddd;
   text-align: center;
   padding: 8px;
-  font-size: 16px;
+  font-size: 14px;
 `;
 
 export const tr = styled.tr`
@@ -24,7 +24,7 @@ export const tr = styled.tr`
   padding: 5px;
   text-align: left;
   font-family: Inter;
-  font-size: 20px;
+  font-size: 18px;
 `;
 
 export const th = styled.th`
