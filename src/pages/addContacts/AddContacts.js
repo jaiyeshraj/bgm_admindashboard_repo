@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addContacts.styles';
 import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -9,10 +10,12 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { CONTACT_DETAILS } from '../../routes/routes';
 
 const AddContacts = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const history = useHistory();
 
   const getOneContact = useSelector(state => state.auth.getOneContact);
   console.log('getOneContact:', getOneContact);
@@ -58,7 +61,7 @@ const AddContacts = props => {
         })
       );
     }
-
+    history.push({ pathname: CONTACT_DETAILS });
     resetForm();
   };
 
