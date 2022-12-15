@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './addAccessCode.styles';
 import { Grid } from '@material-ui/core';
 import { useDispatch, useSelector } from 'react-redux';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -10,19 +11,21 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { ACTIVE_CODES } from 'routes/routes';
 
 const AddAccessCode = props => {
   const intl = useIntl();
+  const history = useHistory();
   const dispatch = useDispatch();
   const editData = props?.location?.state;
   console.log('editData', editData);
 
-  const [companyIds, setCompanyIds] = useState(editData ? editData.companyName : '');
+  const [companyIds, setCompanyIds] = useState(editData ? editData.companyId : '');
 
   const getOneAccess = useSelector(state => state.auth.getOneAccess);
   console.log('getOneAccess', getOneAccess);
 
-  const [departmentIds, setDepartmentIds] = useState(editData ? editData.departmentName : '');
+  const [departmentIds, setDepartmentIds] = useState(editData ? editData.departmentId : '');
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
 
@@ -34,8 +37,8 @@ const AddAccessCode = props => {
 
   useEffect(() => {
     if (editData) {
-      setDepartmentIds(editData.departmentName);
-      setCompanyIds(editData?.companyName);
+      setDepartmentIds(editData.departmentId);
+      setCompanyIds(editData?.companyId);
     }
   }, [editData]);
 
@@ -54,11 +57,27 @@ const AddAccessCode = props => {
     formData.append('deptId', departmentIds);
     console.log('error', 'errsss');
 
-    dispatch(
-      AuthActions.createAccessRequest({
-        formData,
-      })
-    );
+    // dispatch(
+    //   AuthActions.createAccessRequest({
+    //     formData,
+    //   })
+    // );
+
+    if (editData) {
+      dispatch(
+        AuthActions.editAccessRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createAccessRequest({
+          formData,
+        })
+      );
+    }
+    history.push({ pathname: ACTIVE_CODES });
 
     resetForm();
   };
@@ -96,8 +115,11 @@ const AddAccessCode = props => {
                     }}
                     style={{ padding: '8px', borderRadius: '6px', width: '50%' }}
                   >
+                    <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
-                      <option value={opt?._id}>{opt?.name}</option>
+                      <option selected={opt?.name === companyIds || opt?._id === companyIds} value={opt?._id}>
+                        {opt?.name}
+                      </option>
                     ))}
                   </select>
                 </Grid>
@@ -116,9 +138,11 @@ const AddAccessCode = props => {
                     }}
                     style={{ padding: '8px', borderRadius: '6px', width: '50%' }}
                   >
-                    <option value="">Select company</option>
+                    <option value="">Select Department</option>
                     {allDepartmentList?.map(opt => (
-                      <option value={opt?._id}>{opt?.name}</option>
+                      <option selected={opt?.name === departmentIds || opt?._id === departmentIds} value={opt?._id}>
+                        {opt?.name}
+                      </option>
                     ))}
                   </select>
                 </Grid>

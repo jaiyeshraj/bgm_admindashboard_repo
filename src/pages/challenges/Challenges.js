@@ -18,6 +18,7 @@ const Challenges = () => {
   const dispatch = useDispatch();
 
   const getListChallenge = useSelector(state => state.auth.getListChallenge);
+  console.log('getListChallenge', getListChallenge);
 
   const names = ['Challenge Type', 'Target Step', 'Actions'];
 
@@ -30,7 +31,7 @@ const Challenges = () => {
   }, []);
 
   return (
-    <Layout heading={intl.formatMessage({ id: 'company' })}>
+    <Layout heading={intl.formatMessage({ id: 'challenges' })}>
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_CHALLENGES)}>Add Challenges</S.button>
       </S.buttonContainer>
