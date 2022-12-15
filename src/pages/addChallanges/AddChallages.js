@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addChallanges.styles';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -9,31 +9,55 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
+import { CHALLENGES } from 'routes/routes';
 
-const AddChallenges = () => {
+const AddChallenges = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
 
+  const editData = props?.location?.state;
+  console.log('editData ', editData);
+
+  const getOneChallengeList = useSelector(state => state.auth.getOneChallengeList);
+  console.log('getOneChallengeList', getOneChallengeList);
+
+  const initialValues = {
+    // type: editData ? editData?.type : '',
+    targetSteps: editData ? editData?.targetSteps : '',
+  };
+
+  useEffect(() => {
+    dispatch(AuthActions.getOneCompanyRequest());
+  }, []);
+
   const onFormSubmit = (values, { resetForm }) => {
     const formData = new FormData();
-    formData.append('type', values.type);
+    if (!editData) {
+      formData.append('type', values.type);
+    }
     formData.append('targetSteps', values.targetSteps);
 
-    dispatch(
-      AuthActions.createChallengeRequest({
-        formData,
-      })
-    );
+    if (editData) {
+      console.log('Edit step 2');
+      dispatch(
+        AuthActions.editChallengesRequest({
+          id: editData?._id,
+          data: formData,
+        })
+      );
+    } else {
+      dispatch(
+        AuthActions.createChallengeRequest({
+          formData,
+        })
+      );
+    }
+    history.push({ pathname: CHALLENGES });
+
     resetForm();
   };
 
-  const initialValues = {
-    type: '',
-    targetSteps: '',
-  };
-
   const validationSchema = Yup.object({
-    type: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     targetSteps: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
   });
 
@@ -55,12 +79,8 @@ const AddChallenges = () => {
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
                   type="text"
                   name="type"
-                  value={values.type}
-                  error={errors.type}
-                  onChange={handleChange}
-                  placeholder={intl.formatMessage({ id: 'ph.type' })}
+                  value="Steps"
                 />
-                <S.ErrorMessage>{errors.type}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <S.Title>

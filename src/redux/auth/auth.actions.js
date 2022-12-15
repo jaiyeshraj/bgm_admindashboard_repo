@@ -927,6 +927,38 @@ export const listChallengesFailure = error => ({
   payload: error,
 });
 
+// getone Challenges
+export const getOneChallengesRequest = payload => ({
+  type: AuthActionTypes.GETONE_CHLG_REQ,
+  payload: payload,
+});
+
+export const getOneChallengesSuccess = user => ({
+  type: AuthActionTypes.GETONE_CHLG_SUC,
+  payload: user,
+});
+
+export const getOneChallengesFailure = error => ({
+  type: AuthActionTypes.GETONE_CHLG_FAIL,
+  payload: error,
+});
+
+// edit challenges
+export const editChallengesRequest = payload => ({
+  type: AuthActionTypes.EDIT_CHLG_REQ,
+  payload: payload,
+});
+
+export const editChallengesSuccess = user => ({
+  type: AuthActionTypes.EDIT_CHLG_SUC,
+  payload: user,
+});
+
+export const editChallengesFailure = error => ({
+  type: AuthActionTypes.EDIT_CHLG_FAIL,
+  payload: error,
+});
+
 // LIKE WEBINAR
 export const likeWebRequest = payload => ({
   type: AuthActionTypes.LIKE_WEB_REQ,

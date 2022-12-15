@@ -1402,6 +1402,72 @@ export function* createChallenge({ payload }) {
 
 /*************************************************/
 
+export function* getChallengeslist({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getChallengeslist, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.listChallengesSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listChallengesFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* getOneChallenge({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOneChallenge, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.getOneChallengesSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.getOneChallengesFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
+export function* editChallenge({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.editChallenge, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.editChallengesSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.editChallengesFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
+/*************************************************/
+
 export function* likeWeblist({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
@@ -1535,6 +1601,9 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.DELETE_USER_REQ, deleteUser),
     yield takeLatest(AuthActionTypes.LOGOUT_USER_REQ, logoutUser),
     yield takeLatest(AuthActionTypes.CREATE_CHLG_REQ, createChallenge),
+    yield takeLatest(AuthActionTypes.LIST_CHLG_REQ, getChallengeslist),
+    yield takeLatest(AuthActionTypes.GETONE_CHLG_REQ, getOneChallenge),
+    yield takeLatest(AuthActionTypes.EDIT_CHLG_REQ, editChallenge),
     yield takeLatest(AuthActionTypes.LIKE_WEB_REQ, likeWeblist),
     yield takeLatest(AuthActionTypes.ACTIVE_CODE_REQ, getActiveCodelist),
     yield takeLatest(AuthActionTypes.VIDEO_VIEW_REQ, getVideoViewlist),
