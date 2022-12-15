@@ -24,7 +24,7 @@ export const tr = styled.tr`
   padding: 5px;
   text-align: left;
   font-family: Inter;
-  font-size: 20px;
+  font-size: 14px;
 `;
 
 export const th = styled.th`

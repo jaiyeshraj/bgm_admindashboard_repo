@@ -3,6 +3,7 @@ import { useIntl } from 'react-intl';
 import * as S from './report.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import Pagination from '@material-ui/lab/Pagination';
+import moment from 'moment';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -15,10 +16,16 @@ const Report = () => {
 
   const allReportList = useSelector(state => state.auth.allReportList);
 
-  useEffect(() => {
-    dispatch(AuthActions.getAllReportRequest());
-  }, []);
   const [page, setPage] = useState(1);
+  const limit = 10;
+
+  const totalReportCount = useSelector(state => state.auth.videoViewist);
+  const totalPages_pre = totalReportCount / limit;
+  const totalPages = totalReportCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+
+  useEffect(() => {
+    dispatch(AuthActions.getAllReportRequest({ skip: page, limit: limit }));
+  }, [page]);
 
   const changePage = (_selected, value) => {
     setPage(value);
@@ -28,17 +35,6 @@ const Report = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'report' })}>
-      <S.buttonContainer>
-        <input
-          type="text"
-          value=""
-          name="keyword"
-          placeholder="Search"
-          style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
-          onChange={() => {}}
-        />
-      </S.buttonContainer>
-
       <S.table className="table">
         <thead className="table-th">
           <S.tr>
@@ -52,7 +48,7 @@ const Report = () => {
             <S.td>{x.senderCompany}</S.td>
             <S.td>{x.senderDepartment}</S.td>
             <S.td>{x.email}</S.td>
-            <S.td>{x.date}</S.td>
+            <S.td>{moment(x.date).format('MM/DD/YYYY')}</S.td>
             <S.td>{x.subject}</S.td>
             <S.td>{x.message}</S.td>
           </S.tr>
@@ -60,7 +56,7 @@ const Report = () => {
         <tbody className="table-body"></tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 10} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

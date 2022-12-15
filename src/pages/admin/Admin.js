@@ -80,14 +80,6 @@ const Admin = () => {
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
       <S.buttonContainer>
-        <input
-          type="text"
-          value=""
-          placeholder="Search"
-          name="keyword"
-          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
-          onChange={() => {}}
-        />
         <S.button onClick={() => history.push(ADD_ADMIN)}>Create Admin</S.button>
       </S.buttonContainer>
       <S.table className="table">
@@ -109,22 +101,22 @@ const Admin = () => {
               <S.td>
                 {x.status ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>
               <S.td>
                 {x.isVerified ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>

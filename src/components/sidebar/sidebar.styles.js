@@ -29,7 +29,7 @@ export const MenuItem = styled.nav`
   cursor: pointer;
   border-radius: 25px;
   background: ${props => (props.toggled ? '#fff' : '#0990A6')};
-  height: 45px;
+  height: 40px;
   padding: ${props => (props.toggled ? '0 13px' : '0 30px')};
   margin-bottom: 12px;
   align-items: center;
@@ -40,6 +40,9 @@ export const MenuTitle = styled.h2`
   font-weight: 500;
   overflow: hidden;
   margin: -2px 0 0 15px;
+  :hover {
+    color: #1b0e0b;
+  }
 `;
 
 export const Icon = styled.div`

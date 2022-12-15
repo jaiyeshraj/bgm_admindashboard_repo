@@ -30,6 +30,16 @@ const Login = () => {
 
   const loginRedirection = () => history.push(ROOT);
 
+  React.useEffect(() => {
+    const isLoggedInLocal = window.localStorage.getItem('token');
+
+    console.log(isLoggedInLocal, 'isLoggedIn');
+
+    if (isLoggedInLocal) {
+      history.push('/');
+    }
+  }, []);
+
   const initialValues = {
     email: '',
     password: '',

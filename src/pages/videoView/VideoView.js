@@ -47,7 +47,9 @@ const VideoView = () => {
           <S.tr>
             <S.td>{x.title}</S.td>
             <S.td>{x.videoDuration}</S.td>
-            <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="Video-img" />
+            <S.td>
+              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.image)} alt="Video-img" />
+            </S.td>
             <S.td>{moment(x.createdAt).format('MM/DD/YYYY')}</S.td>
             <S.td>{x.totalViews}</S.td>
           </S.tr>

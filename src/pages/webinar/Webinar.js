@@ -108,7 +108,9 @@ const Webinar = () => {
               <S.td>{webinar.uploaderFirstName}</S.td>
               <S.td>{webinar.uploaderLastName}</S.td>
               <S.td>{webinar.title}</S.td>
-              <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(webinar?.image)} alt="Article-img" />
+              <S.td>
+                <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(webinar?.image)} alt="Article-img" />
+              </S.td>
               <S.td>{webinar.link}</S.td>
 
               <S.td>{moment(webinar.createdAt).format('MM/DD/YYYY')}</S.td>

@@ -52,33 +52,33 @@ const ActiveCodes = () => {
             <S.td>
               {code.status ? (
                 <>
-                  <MdVerified />
+                  <MdVerified style={{ color: 'green' }} />
                 </>
               ) : (
                 <>
-                  <MdCancel />
+                  <MdCancel style={{ color: 'red' }} />
                 </>
               )}
             </S.td>
             <S.td>
               {code.loggedIn ? (
                 <>
-                  <MdVerified />
+                  <MdVerified style={{ color: 'green' }} />
                 </>
               ) : (
                 <>
-                  <MdCancel />
+                  <MdCancel style={{ color: 'red' }} />
                 </>
               )}
             </S.td>
             <S.td>
               {code.active ? (
                 <>
-                  <MdVerified />
+                  <MdVerified style={{ color: 'green' }} />
                 </>
               ) : (
                 <>
-                  <MdCancel />
+                  <MdCancel style={{ color: 'red' }} />
                 </>
               )}
             </S.td>
