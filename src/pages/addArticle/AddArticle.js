@@ -144,12 +144,7 @@ const AddArticle = props => {
         formData.append(`description${[key]}[content]`, txt);
       });
     }
-    // {
-    //   upArticleImg.forEach((img, key) => {
-    //     formData.append(`description${[key]}[type]`, 'image');
-    //     formData.append(`description${[key]}[content]`, img);
-    //   });
-    // }
+
     if (editData) {
       setStartDate(moment(editData.startDate).format('MM-DD-YYYY'));
       console.log('Edit step 2');
