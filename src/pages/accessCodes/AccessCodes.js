@@ -43,7 +43,7 @@ const AccessCodes = () => {
   }, [page]);
 
   return (
-    <Layout heading={intl.formatMessage({ id: 'company' })}>
+    <Layout heading={intl.formatMessage({ id: 'accesscodes' })}>
       <S.buttonContainer>
         <S.button onClick={() => history.push(ADD_ACCESS_CODE)}>Add Access Code</S.button>
       </S.buttonContainer>

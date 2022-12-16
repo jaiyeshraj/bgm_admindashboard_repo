@@ -76,7 +76,7 @@ const Company = () => {
   }, [page]);
 
   return (
-    <Layout heading={intl.formatMessage({ id: 'challenges' })}>
+    <Layout heading={intl.formatMessage({ id: 'company' })}>
       <CustomModal
         confirmBtn
         show={show}

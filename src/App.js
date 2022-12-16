@@ -31,7 +31,7 @@ import WebinarLikes from 'pages/webinarLikes/WebinarLikes';
 import ActiveCodes from 'pages/activeCodes/ActiveCodes';
 import VideoView from 'pages/videoView/VideoView';
 import AddAccessCode from 'pages/addAccessCode/AddAccessCode';
-import AddChallenges from 'pages/addChallanges/AddChallages';
+import AddChallenges from 'pages/addChallanges/AddChallanges';
 
 const App = () => {
   return (
