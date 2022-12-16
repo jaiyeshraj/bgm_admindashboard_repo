@@ -61,11 +61,15 @@ const Users = () => {
   };
 
   const logoutUser = id => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listUserRequest());
+    };
     dispatch(
       AuthActions.logoutUserRequest({
         data: {
           id: id,
         },
+        functionStateUpdate,
       })
     );
   };
