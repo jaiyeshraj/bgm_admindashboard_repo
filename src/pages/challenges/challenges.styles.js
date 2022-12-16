@@ -16,7 +16,7 @@ export const td = styled.td`
   border: 1px solid #dddddd;
   text-align: center;
   padding: 8px;
-  font-size: 14px;
+  font-size: 18px;
   font-weight: bold;
 `;
 

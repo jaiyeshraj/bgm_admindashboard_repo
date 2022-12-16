@@ -51,12 +51,12 @@ const AddWebinar = props => {
   };
 
   const handleParaAdd = () => {
-    const paraDesc = [...descVal, []];
+    const paraDesc = [descVal];
     setDescVal(paraDesc);
   };
 
   const handleTxtAdd = () => {
-    const txtDesc = [...txtVal, []];
+    const txtDesc = [txtVal];
     setTxtVal(txtDesc);
   };
 
@@ -67,24 +67,25 @@ const AddWebinar = props => {
   };
 
   const handleTxtChange = (onChangevalue, i) => {
-    const inputTxtdata = [...txtVal];
+    const inputTxtdata = [txtVal];
     inputTxtdata[i] = onChangevalue.target.value;
     setTxtVal(inputTxtdata);
   };
 
   const handleParaChange = (onChangevalue, i) => {
-    const inputParadata = [...descVal];
+    const inputParadata = [descVal];
     inputParadata[i] = onChangevalue.target.value;
     setDescVal(inputParadata);
   };
+
   const handleParadelete = i => {
-    const deleteParaVal = [...descVal];
+    const deleteParaVal = [descVal];
     deleteParaVal.splice(i, 1);
     setDescVal(deleteParaVal);
   };
 
   const handleTxtdelete = i => {
-    const deleteParaVal = [...txtVal];
+    const deleteTxtVal = [txtVal];
     deleteTxtVal.splice(i, 1);
     setTxtVal(deleteTxtVal);
   };
@@ -112,6 +113,37 @@ const AddWebinar = props => {
     formData.append('link', values.link);
     formData.append('startDate', startDate);
     formData.append('endDate', endDate);
+
+    // {
+    //   txtVal.forEach((txt, key) => {
+    //     formData.append(`description${[key]}[type]`, 'text');
+    //     formData.append(`description${[key]}[content]`, txt);
+    //     formData.append(`description${[key]}[type]`, 'paragraph');
+    //     formData.append(`description${[key]}[content]`, txt);
+    //   });
+    // }
+
+    {
+      txtVal.forEach(txt => {
+        formData.append(`description[0][type]`, 'text');
+        formData.append(`description[0][content]`, txt);
+        // formData.append(`description${[1]}[type]`, 'paragraph');
+        // formData.append(`description${[1]}[content]`, txt);
+      });
+    }
+
+    {
+      descVal.forEach(para => {
+        formData.append(`description[1][type]`, 'paragraph');
+        formData.append(`description[1][content]`, para);
+      });
+    }
+
+    {
+      val.forEach((name, i) => {
+        formData.append(`speakers[${i}]`, name);
+      });
+    }
 
     if (editData) {
       dispatch(
@@ -214,29 +246,59 @@ const AddWebinar = props => {
               </S.EditInputContainer>
 
               <S.editInputContainers>
-                <button onClick={() => handleAdd()}>Add Speakers</button>
+                <button style={{ padding: '6px', marginBottom: '8px' }} onClick={() => handleAdd()}>
+                  Add Speakers
+                </button>
                 {val.map((data, i) => {
                   return (
                     <div>
-                      <input value={data} type="text" onChange={e => handleSpkChange(e, i)} />
+                      <input
+                        value={data}
+                        type="text"
+                        style={{
+                          borderRadius: '8px',
+                          width: '70%',
+                          border: '1px solid grey',
+                          padding: '12px 12px',
+                          marginRight: '8px',
+                          marginBottom: '8px',
+                        }}
+                        onChange={e => handleSpkChange(e, i)}
+                      />
                       <button onClick={() => handledelete(i)}>Remove</button>
                     </div>
                   );
                 })}
               </S.editInputContainers>
+
               <S.editInputContainers>
-                <button onClick={() => handleTxtAdd()}>Add Title Text</button>
-                {val.map((txt, index) => {
+                <button style={{ padding: '6px', marginBottom: '8px' }} onClick={() => handleTxtAdd()}>
+                  Add Title Text
+                </button>
+                {txtVal.map((txt, index) => {
                   return (
                     <div>
-                      <input value={txt} type="text" onChange={e => handleTxtChange(e, index)} />
+                      <input
+                        value={txt}
+                        type="text"
+                        style={{
+                          borderRadius: '8px',
+                          width: '70%',
+                          border: '1px solid grey',
+                          padding: '12px 12px',
+                          marginRight: '8px',
+                        }}
+                        onChange={e => handleTxtChange(e, index)}
+                      />
                       <button onClick={() => handleTxtdelete(index)}>Remove</button>
                     </div>
                   );
                 })}
               </S.editInputContainers>
               <S.editInputContainers>
-                <button onClick={() => handleParaAdd()}>Add Description</button>
+                <button style={{ padding: '6px', marginBottom: '8px' }} onClick={() => handleParaAdd()}>
+                  Add Description
+                </button>
                 {descVal.map((para, ind) => {
                   return (
                     <div>

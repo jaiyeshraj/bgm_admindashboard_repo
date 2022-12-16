@@ -69,7 +69,7 @@ const Department = () => {
     history.push({ pathname: ADD_DEPARTMENT, state: editData });
   };
 
-  const names = ['Department Name', 'Company Id', 'Department Code', 'Created At', 'Status', 'Actions'];
+  const names = ['Department Name', 'Department Code', 'Created At', 'Updated At', 'Status', 'Actions'];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
@@ -109,9 +109,10 @@ const Department = () => {
         {getDeptList?.map(x => (
           <S.tr>
             <S.td>{x.name}</S.td>
-            <S.td>{x.companyId}</S.td>
+
             <S.td>{x.departmentCode}</S.td>
             <S.td>{moment(x.createdAt).format('MM/DD/YYYY')}</S.td>
+            <S.td>{moment(x.updatedAt).format('MM/DD/YYYY')}</S.td>
             <S.td>
               {x.status ? (
                 <>
