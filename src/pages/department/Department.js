@@ -5,7 +5,7 @@ import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { Grid } from '@material-ui/core';
 import CustomModal from 'components/modal/Modal';
-import Multiselect from 'multiselect-react-dropdown';
+
 import Pagination from '@material-ui/lab/Pagination';
 import moment from 'moment';
 
@@ -23,12 +23,26 @@ const Department = () => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
+  const [page, setPage] = useState(1);
+  const limit = 10;
 
   const [show, setShow] = useState(false);
+  const [companyIds, setCompanyIds] = useState('');
 
   const handleCancel = () => setShow(false);
   const [departmentId, setDepartmentId] = useState('');
   console.log(departmentId, 'departmentId');
+
+  const allCompanyList = useSelector(state => state.auth.allCompanyList);
+  console.log(allCompanyList, 'allCompanyList');
+
+  const totalDepartmentCount = useSelector(state => state.auth.getDepartmentList);
+  const totalPages_pre = totalDepartmentCount / limit;
+  const totalPages = totalDepartmentCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+
+  useEffect(() => {
+    dispatch(AuthActions.listAllCompanyRequest());
+  }, []);
 
   const deleteItem = val => {
     setDepartmentId(val);
@@ -37,7 +51,6 @@ const Department = () => {
 
   const getDeptList = useSelector(state => state.auth.getDeptList);
   console.log(getDeptList, 'getDeptList');
-  const [page, setPage] = useState(1);
 
   const changePage = (_selected, value) => {
     setPage(value);
@@ -62,11 +75,16 @@ const Department = () => {
   const dropdowns = ['HCL ', 'samsung'];
 
   useEffect(() => {
-    dispatch(AuthActions.listDepartmentRequest());
-  }, []);
+    dispatch(AuthActions.listDepartmentRequest({ skip: page, limit: limit, keyword: '', companyId: companyIds }));
+  }, [page]);
 
   const editDepartment = editData => {
     history.push({ pathname: ADD_DEPARTMENT, state: editData });
+  };
+
+  const handleChange = e => {
+    console.log(e.target.value, 'eeee');
+    dispatch(AuthActions.listDepartmentRequest({ skip: page, limit: limit, keyword: e.target.value, companyId: companyIds }));
   };
 
   const names = ['Department Name', 'Department Code', 'Created At', 'Updated At', 'Status', 'Actions'];
@@ -83,18 +101,33 @@ const Department = () => {
       <S.buttonContainer>
         <input
           type="text"
-          value=""
           name="keyword"
           placeholder="Search"
           style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
-          onChange={() => {}}
+          onChange={e => handleChange(e)}
         />
         <Grid item xs={4}>
-          <S.Title>
+          <S.title>
             <TranslationMessage id="drop_companyName" />
-          </S.Title>
-          <Multiselect singleSelect isObject={false} options={dropdowns} />
+          </S.title>
+          <select
+            name="companyId"
+            value={companyIds}
+            style={{ padding: '8px', borderRadius: '6px' }}
+            onChange={e => {
+              console.log(e.target.value);
+              setCompanyIds(e.target.value);
+            }}
+          >
+            <option value="">Select company</option>
+            {allCompanyList?.map(opt => (
+              <option selected={opt?._id === companyIds} value={opt?._id}>
+                {opt?.name}
+              </option>
+            ))}
+          </select>
         </Grid>
+
         <S.button onClick={() => history.push(ADD_DEPARTMENT)}>Add Department</S.button>
       </S.buttonContainer>
 
@@ -141,7 +174,7 @@ const Department = () => {
         <tbody className="table-body"></tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 10} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

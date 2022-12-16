@@ -91,9 +91,9 @@ const AddDepartment = props => {
           formData,
         })
       );
+      resetForm();
     }
     history.push({ pathname: DEPARTMENT });
-    resetForm();
   };
 
   return (

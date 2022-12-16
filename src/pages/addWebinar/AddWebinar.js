@@ -5,6 +5,7 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { getImageUrl } from '../../configs/utils';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -16,6 +17,9 @@ import UploadImage from 'assets/images/uploadImg.svg';
 import * as AuthActions from 'redux/auth/auth.actions';
 import moment from 'moment';
 
+//ROUTES
+import { DEPARTMENT, WEBINAR } from '../../routes/routes';
+
 const AddWebinar = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
@@ -26,6 +30,9 @@ const AddWebinar = props => {
   const [val, setVal] = useState(editData ? editData?.speakers : []);
   const [descVal, setDescVal] = useState(editData ? editData?.description : []);
   const [txtVal, setTxtVal] = useState(editData ? editData?.description : []);
+  // const [text, setText] = useState(editData.description.filter((txt, i) => txt.type === 'text') || []);
+  // const [para, setPara] = useState(editData.description.filter((txt, i) => txt.type === 'paragraph') || []);
+
   console.log('val', val);
   const uploadedImage = React.useRef(null);
   const imageUploader = React.useRef(null);
@@ -42,6 +49,13 @@ const AddWebinar = props => {
     dispatch(AuthActions.getOneWebinarRequest());
   }, []);
 
+  // useEffect(() => {
+  //   const textType = editData.description.filter((txt, i) => txt.type === 'text');
+  //   const paraType = editData.description.filter((txt, i) => txt.type === 'paragraph');
+  //   setText(textType);
+  //   console.log(para, 'edededeede');
+  // }, []);
+
   const uploadListImg = useSelector(state => state.auth.uploadListImg);
   console.log('uploadListImg', uploadListImg);
 
@@ -51,7 +65,7 @@ const AddWebinar = props => {
   };
 
   const handleParaAdd = () => {
-    const paraDesc = [descVal];
+    const paraDesc = [...descVal, []];
     setDescVal(paraDesc);
   };
 
@@ -73,13 +87,13 @@ const AddWebinar = props => {
   };
 
   const handleParaChange = (onChangevalue, i) => {
-    const inputParadata = [descVal];
+    const inputParadata = [...descVal];
     inputParadata[i] = onChangevalue.target.value;
     setDescVal(inputParadata);
   };
 
   const handleParadelete = i => {
-    const deleteParaVal = [descVal];
+    const deleteParaVal = [...descVal];
     deleteParaVal.splice(i, 1);
     setDescVal(deleteParaVal);
   };
@@ -122,9 +136,9 @@ const AddWebinar = props => {
     }
 
     {
-      descVal.forEach(para => {
-        formData.append(`description[1][type]`, 'paragraph');
-        formData.append(`description[1][content]`, para);
+      descVal.forEach((para, i) => {
+        formData.append(`description[${i + 1}][type]`, 'paragraph');
+        formData.append(`description[${i + 1}][content]`, para);
       });
     }
 
@@ -147,9 +161,10 @@ const AddWebinar = props => {
           formData,
         })
       );
+      resetForm();
     }
     e.preventDefault();
-    resetForm();
+    history.push({ pathname: WEBINAR });
   };
 
   const handleWebImageUpload = e => {
