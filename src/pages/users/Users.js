@@ -61,11 +61,15 @@ const Users = () => {
   };
 
   const logoutUser = id => {
+    const functionStateUpdate = () => {
+      dispatch(AuthActions.listUserRequest());
+    };
     dispatch(
       AuthActions.logoutUserRequest({
         data: {
           id: id,
         },
+        functionStateUpdate,
       })
     );
   };
@@ -120,33 +124,33 @@ const Users = () => {
               <S.td>
                 {user.status ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>
               <S.td>
                 {user.active ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>
               <S.td>
                 {user.isLogin ? (
                   <>
-                    <MdVerified />
+                    <MdVerified style={{ color: 'green' }} />
                   </>
                 ) : (
                   <>
-                    <MdCancel />
+                    <MdCancel style={{ color: 'red' }} />
                   </>
                 )}
               </S.td>

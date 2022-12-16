@@ -31,8 +31,10 @@ export const TextContainer = styled.div`
 export const button = styled.button`
   background-color: #0990a6;
   color: white;
+  padding: 8px;
+  border-radius: 6px;
   height: 40px;
-  border-radius: 5px;
+  border: none;
   font-family: 'Inter';
 `;
 

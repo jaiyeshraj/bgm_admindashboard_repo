@@ -1347,11 +1347,14 @@ export function* logoutUser({ payload }) {
     console.log('payload.data', payload);
     const response = yield call(ApiCollections.logoutUser, payload.data);
     if (response && response.success) {
-      payload.functionStateUpdate();
+      setTimeout(() => {
+        payload.functionStateUpdate();
+      }, '2000');
     }
     console.log(response, 'rexxxsss');
     yield put(AuthActions.logoutUserSuccess(response?.data));
     yield put(AuthActions.loadingStop());
+
     Swal.fire({
       icon: 'success',
       title: '',

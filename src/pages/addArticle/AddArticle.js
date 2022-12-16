@@ -132,6 +132,7 @@ const AddArticle = props => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
+    e.preventDefault();
     const formData = new FormData();
     formData.append('image', uploadListFile.data.path);
     formData.append('title', values.title);
@@ -143,12 +144,7 @@ const AddArticle = props => {
         formData.append(`description${[key]}[content]`, txt);
       });
     }
-    // {
-    //   upArticleImg.forEach((img, key) => {
-    //     formData.append(`description${[key]}[type]`, 'image');
-    //     formData.append(`description${[key]}[content]`, img);
-    //   });
-    // }
+
     if (editData) {
       setStartDate(moment(editData.startDate).format('MM-DD-YYYY'));
       console.log('Edit step 2');
@@ -165,6 +161,7 @@ const AddArticle = props => {
         })
       );
     }
+    e.preventDefault();
     resetForm();
   };
 

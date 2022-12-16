@@ -9,7 +9,9 @@ export const button = styled.button`
   background-color: #0990a6;
   color: white;
   height: 40px;
-  border-radius: 5px;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
   font-family: 'Inter';
 `;
 export const td = styled.td`
