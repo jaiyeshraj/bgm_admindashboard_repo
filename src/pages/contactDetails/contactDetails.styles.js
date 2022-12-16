@@ -17,11 +17,13 @@ export const TextContainer = styled.div`
 `;
 
 export const button = styled.button`
-  background-color: #0990a6;
   color: white;
-  height: 40px;
-  border-radius: 5px;
+  background-color: #0990a6;
+  border-radius: 6px;
   font-family: 'Inter';
+  border: none;
+  padding: 8px;
+  height: 40px;
 `;
 export const buttonContainer = styled.div`
   display: flex;

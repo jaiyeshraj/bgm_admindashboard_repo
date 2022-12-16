@@ -132,6 +132,7 @@ const AddArticle = props => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
+    e.preventDefault();
     const formData = new FormData();
     formData.append('image', uploadListFile.data.path);
     formData.append('title', values.title);
@@ -165,6 +166,7 @@ const AddArticle = props => {
         })
       );
     }
+    e.preventDefault();
     resetForm();
   };
 
