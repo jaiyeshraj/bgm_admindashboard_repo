@@ -151,13 +151,13 @@ const AddWebinar = props => {
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Title:</S.head>
                 <input
-                  style={{ borderRadius: '8px', padding: '12px 12px', width: '70%', border: '1px solid grey' }}
+                  style={{ padding: '12px 12px', borderRadius: '8px', width: '70%', border: '1px solid grey' }}
                   type="text"
                   name="title"
-                  value={values.title}
                   error={errors.title}
-                  onChange={handleChange}
+                  value={values.title}
                   placeholder={intl.formatMessage({ id: 'ph.title' })}
+                  onChange={handleChange}
                 />
                 <S.ErrorMessage>{errors.title}</S.ErrorMessage>
               </S.EditInputContainer>
