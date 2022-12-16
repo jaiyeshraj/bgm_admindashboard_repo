@@ -22,6 +22,7 @@ const AddWebinar = props => {
 
   const [val, setVal] = useState([]);
   const [descVal, setDescVal] = useState([]);
+  const [txtVal, setTxtVal] = useState([]);
 
   const editData = props?.location?.state;
   console.log(editData, 'webdata');
@@ -54,10 +55,21 @@ const AddWebinar = props => {
     setDescVal(paraDesc);
   };
 
-  const handleTextChange = (onChangevalue, i) => {
+  const handleTxtAdd = () => {
+    const txtDesc = [...txtVal, []];
+    setTxtVal(txtDesc);
+  };
+
+  const handleSpkChange = (onChangevalue, i) => {
     const inputdata = [...val];
     inputdata[i] = onChangevalue.target.value;
     setVal(inputdata);
+  };
+
+  const handleTxtChange = (onChangevalue, i) => {
+    const inputTxtdata = [...txtVal];
+    inputTxtdata[i] = onChangevalue.target.value;
+    setTxtVal(inputTxtdata);
   };
 
   const handleParaChange = (onChangevalue, i) => {
@@ -69,6 +81,12 @@ const AddWebinar = props => {
     const deleteParaVal = [...descVal];
     deleteParaVal.splice(i, 1);
     setDescVal(deleteParaVal);
+  };
+
+  const handleTxtdelete = i => {
+    const deleteParaVal = [...txtVal];
+    deleteTxtVal.splice(i, 1);
+    setTxtVal(deleteTxtVal);
   };
 
   const handledelete = i => {
@@ -200,8 +218,19 @@ const AddWebinar = props => {
                 {val.map((data, i) => {
                   return (
                     <div>
-                      <input value={data} type="text" onChange={e => handleTextChange(e, i)} />
+                      <input value={data} type="text" onChange={e => handleSpkChange(e, i)} />
                       <button onClick={() => handledelete(i)}>Remove</button>
+                    </div>
+                  );
+                })}
+              </S.editInputContainers>
+              <S.editInputContainers>
+                <button onClick={() => handleTxtAdd()}>Add Title Text</button>
+                {val.map((txt, index) => {
+                  return (
+                    <div>
+                      <input value={txt} type="text" onChange={e => handleTxtChange(e, index)} />
+                      <button onClick={() => handleTxtdelete(index)}>Remove</button>
                     </div>
                   );
                 })}

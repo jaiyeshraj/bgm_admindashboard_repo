@@ -143,12 +143,12 @@ const AddArticle = props => {
         formData.append(`description${[key]}[content]`, txt);
       });
     }
-    {
-      upArticleImg.forEach((img, key) => {
-        formData.append(`description${[key]}[type]`, 'image');
-        formData.append(`description${[key]}[content]`, img);
-      });
-    }
+    // {
+    //   upArticleImg.forEach((img, key) => {
+    //     formData.append(`description${[key]}[type]`, 'image');
+    //     formData.append(`description${[key]}[content]`, img);
+    //   });
+    // }
     if (editData) {
       setStartDate(moment(editData.startDate).format('MM-DD-YYYY'));
       console.log('Edit step 2');
@@ -182,11 +182,11 @@ const AddArticle = props => {
               <S.EditInputContainer>
                 <S.head style={{ color: 'black' }}>Title:</S.head>
                 <input
-                  style={{ borderRadius: '8px', padding: '12px 12px', width: '70%', border: '1px solid grey' }}
+                  style={{ borderRadius: '8px', width: '70%', padding: '12px 12px', border: '1px solid grey' }}
                   type="text"
                   name="title"
-                  value={values.title}
                   error={errors.title}
+                  value={values.title}
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.ArticleTitle' })}
                 />
@@ -230,7 +230,7 @@ const AddArticle = props => {
 
               <S.editInputContainer>
                 <button onClick={() => handleContentAdd()}>Content</button>
-                {contentVal.map((i, ind) => {
+                {contentVal.map(i => {
                   return (
                     <div>
                       <S.uploadContent onClick={() => imageArtUploader.current.click()}>
