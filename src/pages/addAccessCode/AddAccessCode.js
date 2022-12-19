@@ -70,10 +70,9 @@ const AddAccessCode = props => {
           formData,
         })
       );
+      resetForm();
     }
     history.push({ pathname: ACTIVE_CODES });
-
-    resetForm();
   };
 
   const initialValues = {

@@ -127,9 +127,9 @@ const AddCompany = props => {
           formData,
         })
       );
+      resetForm();
     }
     history.push({ pathname: COMPANY });
-    resetForm();
   };
 
   return (

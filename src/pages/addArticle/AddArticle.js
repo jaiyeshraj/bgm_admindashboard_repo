@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, createRef } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addArticle.styles';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { getImageUrl } from '../../configs/utils';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -15,19 +16,23 @@ import * as AuthActions from 'redux/auth/auth.actions';
 import UploadImage from 'assets/images/uploadImg.svg';
 import moment from 'moment';
 
+//ROUTES
+import { ARTICLE } from '../../routes/routes';
+
 const AddArticle = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const history = useHistory();
 
   const editData = props?.location?.state;
-  console.log(editData, 'ediy777');
+  const [status, setStatus] = useState(true);
+  const [parentImage, setParentImage] = useState(UploadImage);
+  const [deletedImages, setDeletedImages] = useState([]);
 
   const [val, setVal] = useState([]);
-  const [contentVal, setContentVal] = useState([]);
 
-  const [startDate, setStartDate] = useState(editData ? moment(editData.date).format('MM-DD-YYYY') : '');
-
-  console.log(setStartDate, 'sgdgg');
+  const [startDate, setStartDate] = useState('');
+  const [imageUploadType, setImageUploadType] = useState('');
 
   const getOneArticle = useSelector(state => state.auth.getOneArticle);
   console.log('getOneArticle', getOneArticle);
@@ -39,35 +44,50 @@ const AddArticle = props => {
     dispatch(AuthActions.getOneArticleRequest());
   }, []);
 
-  const handleAdd = () => {
-    console.log('handleAdd');
-    const abc = [...val, []];
+  useEffect(() => {
+    if (uploadListFile.data && uploadListFile.data.path) {
+      if (imageUploadType === 'parent') {
+        setParentImage(uploadListFile.data.path);
+      } else {
+        let valData = [...val];
+        valData[imageUploadType].content = uploadListFile.data.path;
+        setVal(valData);
+      }
+    }
+  }, [uploadListFile]);
+
+  useEffect(() => {
+    console.log(editData, 'ediy777');
+    if (editData) {
+      setStatus(editData?.status);
+      setVal(editData?.description);
+      setStartDate(moment(editData.date).format('MM-DD-YYYY'));
+      setParentImage(editData?.image);
+    }
+  }, [editData]);
+
+  const handleAdd = (type = 'text') => {
+    const abc = [...val];
+    abc.push({ type, content: '' });
     setVal(abc);
-  };
-
-  const handleContentAdd = () => {
-    const content = [...contentVal, []];
-    setContentVal(content);
-  };
-
-  const handleContentdelete = i => {
-    const deleteContentVal = [...contentVal];
-    deleteContentVal.splice(i, 1);
-    setContentVal(deleteContentVal);
   };
 
   const handleTxtChange = (onChangevalue, i) => {
     const inputdata = [...val];
-    inputdata[i] = onChangevalue.target.value;
+    inputdata[i].content = onChangevalue.target.value;
     setVal(inputdata);
   };
 
   const handledelete = i => {
     const deleteVal = [...val];
+    if (deleteVal[i].type === 'image') {
+      let imageToDelete = [...deletedImages];
+      imageToDelete.push(deleteVal[i].content);
+      setDeletedImages(imageToDelete);
+    }
     deleteVal.splice(i, 1);
     setVal(deleteVal);
   };
-  console.log(val, 'data');
 
   const uploadArticleImg = React.useRef(null);
   const imageUploader = React.useRef(null);
@@ -78,16 +98,29 @@ const AddArticle = props => {
   const [upArticleImg, setUpArticleImg] = useState([]);
   console.log(upArticleImg, 'upArticleImg');
 
-  const uploadArtImg = React.useRef(null);
-  const imageArtUploader = React.useRef(null);
+  const imageArtUploader = React.useRef([]);
+  const uploadArtImg = React.useRef([]);
 
-  const handleArtImgUpd = e => {
+  React.useEffect(() => {
+    // add or remove refs
+    imageArtUploader.current = Array(val.length)
+      .fill()
+      .map((_, i) => imageArtUploader.current[i] || createRef());
+
+    uploadArtImg.current = Array(val.length)
+      .fill()
+      .map((_, i) => uploadArtImg.current[i] || createRef());
+
+    console.log(val, 'data');
+  }, [val]);
+
+  const handleArtImgUpd = (e, key) => {
     let files = e.target.files;
     const file = e.target.files[0];
 
     if (file) {
       const reader = new FileReader();
-      const { current } = uploadArtImg;
+      const { current } = uploadArtImg.current[key];
       current.file = file;
       reader.onload = event => {
         current.src = event.target.result;
@@ -98,6 +131,7 @@ const AddArticle = props => {
     const formData = new FormData();
     formData.append('file', files[0]);
     setUpArticleImg(files);
+    setImageUploadType(`${key}`);
     dispatch(AuthActions.UpArticleRequest({ formData }));
   };
 
@@ -118,6 +152,7 @@ const AddArticle = props => {
     const formData = new FormData();
     formData.append('file', files[0]);
     setUploadImg(files);
+    setImageUploadType('parent');
     dispatch(AuthActions.UpArticleRequest({ formData }));
   };
 
@@ -132,37 +167,110 @@ const AddArticle = props => {
   });
 
   const onFormSubmit = (values, { resetForm }) => {
-    e.preventDefault();
     const formData = new FormData();
-    formData.append('image', uploadListFile.data.path);
+    formData.append('image', parentImage);
     formData.append('title', values.title);
     formData.append('writtenBy', values.writtenBy);
     formData.append('date', startDate);
-    {
-      val.forEach((txt, key) => {
-        formData.append(`description${[key]}[type]`, 'text');
-        formData.append(`description${[key]}[content]`, txt);
-      });
+    if (editData) {
+      formData.append('status', status);
     }
 
+    val.forEach((data, key) => {
+      formData.append(`description[${key}][type]`, data.type);
+      formData.append(`description[${key}][content]`, data.content);
+    });
+    deletedImages.forEach((data, key) => {
+      formData.append(`deletedImages[${key}]`, data);
+    });
+
     if (editData) {
-      setStartDate(moment(editData.startDate).format('MM-DD-YYYY'));
       console.log('Edit step 2');
       dispatch(
         AuthActions.editArticleRequest({
-          id: editData?._id,
-          data: formData,
+          dataToSave: {
+            id: editData?._id,
+            data: formData,
+          },
+          nextFunc: () => {
+            history.push({ pathname: ARTICLE });
+          },
         })
       );
     } else {
       dispatch(
         AuthActions.createArticleRequest({
-          formData,
+          dataToSave: {
+            formData,
+            redirect: () => {
+              history.push({ pathname: ARTICLE });
+              resetForm();
+            },
+          },
         })
       );
     }
-    e.preventDefault();
-    resetForm();
+  };
+
+  const imageSkeleton = (key, value) => {
+    return (
+      <div>
+        <S.uploadContent onClick={() => imageArtUploader.current[key].current.click()}>
+          <S.UploadContentImg ref={uploadArtImg.current[key]} alt="image" src={value ? getImageUrl(value) : UploadImage} />
+          <input
+            hidden
+            type="file"
+            name="image"
+            accept="image/*"
+            onChange={e => {
+              handleArtImgUpd(e, key);
+            }}
+            ref={imageArtUploader.current[key]}
+          />
+          {console.log('imageArtUploader', imageArtUploader)}
+        </S.uploadContent>
+        <button type="button" onClick={() => handledelete(key)}>
+          Remove
+        </button>
+      </div>
+    );
+  };
+
+  const paragraphSkeleton = (key, value) => {
+    return (
+      <div>
+        <textarea type="text" onChange={e => handleTxtChange(e, key)}>
+          {value}
+        </textarea>
+        <button type="button" onClick={() => handledelete(key)}>
+          Remove
+        </button>
+      </div>
+    );
+  };
+
+  const textSkeleton = (key, value) => {
+    return (
+      <div>
+        <input value={value} type="text" onChange={e => handleTxtChange(e, key)}></input>
+        <button type="button" onClick={() => handledelete(key)}>
+          Remove
+        </button>
+      </div>
+    );
+  };
+
+  const parentSkeleton = (dataAppended, index) => {
+    switch (dataAppended.type) {
+      case 'text':
+        return textSkeleton(index, dataAppended.content);
+      case 'image':
+        return imageSkeleton(index, dataAppended.content);
+      case 'paragraph':
+        return paragraphSkeleton(index, dataAppended.content);
+      default:
+        return;
+    }
   };
 
   return (
@@ -173,7 +281,7 @@ const AddArticle = props => {
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.head>Company Image:</S.head>
               <S.uploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(parentImage) : parentImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
               </S.uploadContent>
               <S.EditInputContainer>
@@ -214,48 +322,37 @@ const AddArticle = props => {
               </S.EditInputContainer>
 
               <S.editInputContainer>
-                <button onClick={() => handleAdd()}>Text</button>
-                {val.map((data, i) => {
-                  return (
-                    <div>
-                      <input value={data} type="text" onChange={e => handleTxtChange(e, i)} />
-                      <button onClick={() => handledelete(i)}>Remove</button>
-                    </div>
-                  );
-                })}
+                <button type="button" onClick={() => handleAdd()}>
+                  Text
+                </button>
+                <button type="button" onClick={() => handleAdd('paragraph')}>
+                  Paragraph
+                </button>
+                <button type="button" onClick={() => handleAdd('image')}>
+                  Image
+                </button>
               </S.editInputContainer>
 
-              <S.editInputContainer>
-                <button onClick={() => handleContentAdd()}>Content</button>
-                {contentVal.map(i => {
-                  return (
-                    <div>
-                      <S.uploadContent onClick={() => imageArtUploader.current.click()}>
-                        <S.UploadContentImg ref={uploadArtImg} alt="image" src={editData ? getImageUrl(editData?.image) : UploadImage} />
-                        <input
-                          hidden
-                          type="file"
-                          name="image"
-                          accept="image/*"
-                          onChange={e => {
-                            handleArtImgUpd(e);
-                          }}
-                          ref={imageArtUploader}
-                          multiple
-                        />
-                      </S.uploadContent>
-                      <button onClick={() => handleContentdelete(i)}>Remove</button>
-                    </div>
-                  );
-                })}
-              </S.editInputContainer>
+              <S.editInputContainer>{val.map((dataAppended, index) => parentSkeleton(dataAppended, index))}</S.editInputContainer>
 
               {editData && (
                 <S.EditInputContainer>
                   <S.Head style={{ color: '#000' }}>Status:</S.Head>
                   <div>
                     <S.CheckBoxesWrapper>
-                      <S.CheckBoxes id="checkbox" type="checkbox" />
+                      <S.CheckBoxes
+                        id="checkbox"
+                        checked={status}
+                        type="checkbox"
+                        onChange={e => {
+                          console.log(e.target.checked, 'cccc');
+                          if (e.target.checked === true) {
+                            setStatus(true);
+                          } else {
+                            setStatus(false);
+                          }
+                        }}
+                      />
                       <S.CheckBoxesLabel htmlFor="checkbox" />
                     </S.CheckBoxesWrapper>
                   </div>

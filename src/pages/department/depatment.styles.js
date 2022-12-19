@@ -14,6 +14,7 @@ export const button = styled.button`
   font-family: 'Inter';
   border: none;
   padding: 8px;
+  margin-top: 38px;
 `;
 export const td = styled.td`
   border: 1px solid #dddddd;
@@ -76,4 +77,19 @@ export const dropInputContainer = styled.div`
 `;
 export const Pagination = styled.div`
   margin-top: 20px;
+`;
+export const title = styled.h2`
+  margin-bottom: 8px;
+  font-weight: 500;
+
+  font-size: 18px;
+  color: #000;
+  &.firstTitle {
+    margin-top: -10px;
+  }
+  &.title {
+    margin-bottom: -15px;
+  }
+
+  font-family: Inter;
 `;

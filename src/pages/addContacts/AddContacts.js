@@ -60,9 +60,9 @@ const AddContacts = props => {
           formData,
         })
       );
+      resetForm();
     }
     history.push({ pathname: CONTACT_DETAILS });
-    resetForm();
   };
 
   return (

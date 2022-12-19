@@ -19,9 +19,13 @@ const ApiCollections = {
   login: params => client.post('auth/login', params),
   singOut: params => client.get('auth/logout', params),
   createDepartment: params => client.imgPost(`super-admin/department/save`, params),
-  listDepartment: params => client.get(`super-admin/department/list?page=1&limit=10`, params),
-  // listDepartment: params =>
-  //   client.get(`super-admin/department/list?page=${params.skip}&limit=${params.limit}&companyId=${params.keyword}&dname=${params.keyword}`),
+  //listDepartment: params => client.get(`super-admin/department/list?page=1&limit=10`, params),
+  listDepartment: params =>
+    client.get(
+      `super-admin/department/list?page=${params.skip}&limit=${params.limit}${params.companyId ? '&companyId=' + params.companyId : ''}${
+        params.keyword ? '&dname=' + params.keyword : ''
+      }`
+    ),
   getOneDepartment: params => client.get(`super-admin/department/${params.id}`, params),
   editDepartment: params => client.imgPut(`super-admin/department/modify/${params.id}`, params.data),
   deleteDepartment: params => client.delete(`super-admin/department/remove/${params.id}`),
