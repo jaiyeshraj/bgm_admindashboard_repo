@@ -925,8 +925,9 @@ export function* createArticle({ payload }) {
   console.log(payload, 'payloadCreate');
   yield put(AuthActions.loadingStart());
   try {
-    const response = yield call(ApiCollections.createArticle, payload.formData);
+    const response = yield call(ApiCollections.createArticle, payload.dataToSave.formData);
     yield put(AuthActions.createArticleSuccess(response));
+    yield put(AuthActions.UpArticleSuccess({}));
     yield put(AuthActions.loadingStop());
     Swal.fire({
       icon: 'success',
@@ -994,9 +995,10 @@ export function* editArticle({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editArticle, payload);
+    const response = yield call(ApiCollections.editArticle, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editArticleSuccess(response?.data));
+    yield put(AuthActions.UpArticleSuccess({}));
     yield put(AuthActions.loadingStop());
     Swal.fire({
       icon: 'success',
@@ -1004,6 +1006,9 @@ export function* editArticle({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    if (payload.nextFunc) {
+      payload.nextFunc();
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());

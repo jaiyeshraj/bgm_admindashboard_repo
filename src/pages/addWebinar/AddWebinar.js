@@ -28,6 +28,8 @@ const AddWebinar = props => {
   const editData = props?.location?.state;
   console.log(editData, 'webdata');
 
+  const [status, setStatus] = useState(editData ? editData?.status : status);
+
   const [val, setVal] = useState(editData ? editData?.speakers : []);
   const [descVal, setDescVal] = useState(editData ? editData?.description : []);
   const [txtVal, setTxtVal] = useState(editData ? editData?.description : []);
@@ -39,6 +41,12 @@ const AddWebinar = props => {
   const imageUploader = React.useRef(null);
   const [webUpImg, setWebUpImg] = useState([]);
   console.log(webUpImg, 'webUpImg');
+
+  useEffect(() => {
+    if (editData) {
+      setStatus(editData?.status);
+    }
+  }, [editData]);
 
   const [startDate, setStartDate] = useState(editData ? moment(editData.startDate).format('MM-DD-YYYY') : '');
   const [endDate, setEndDate] = useState(editData ? moment(editData.endDate).format('MM-DD-YYYY') : '');
@@ -128,6 +136,10 @@ const AddWebinar = props => {
     formData.append('link', values.link);
     formData.append('startDate', startDate);
     formData.append('endDate', endDate);
+
+    if (editData) {
+      formData.append('status', status);
+    }
 
     {
       txtVal.forEach(txt => {
@@ -342,6 +354,30 @@ const AddWebinar = props => {
                   );
                 })}
               </S.editInputContainers>
+
+              {editData && (
+                <S.EditInputContainer>
+                  <S.Head style={{ color: '#000' }}>Status</S.Head>
+                  <div>
+                    <S.CheckBoxWrapper>
+                      <S.CheckBox
+                        id="checkbox"
+                        checked={status}
+                        type="checkbox"
+                        onChange={e => {
+                          console.log(e.target.checked, 'cccc');
+                          if (e.target.checked === true) {
+                            setStatus(true);
+                          } else {
+                            setStatus(false);
+                          }
+                        }}
+                      />
+                      <S.CheckBoxLabel htmlFor="checkbox" />
+                    </S.CheckBoxWrapper>
+                  </div>
+                </S.EditInputContainer>
+              )}
 
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
