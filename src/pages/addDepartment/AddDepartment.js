@@ -81,19 +81,28 @@ const AddDepartment = props => {
       console.log('Edit step 2');
       dispatch(
         AuthActions.editDepartmentRequest({
-          id: editData?._id,
-          data: formData,
+          dataToSave: {
+            id: editData?._id,
+            data: formData,
+          },
+          nextFunc: () => {
+            history.push({ pathname: DEPARTMENT });
+          },
         })
       );
     } else {
       dispatch(
         AuthActions.createDepartmentRequest({
-          formData,
+          dataToSave: {
+            formData,
+          },
+          redirect: () => {
+            history.push({ pathname: DEPARTMENT });
+            resetForm();
+          },
         })
       );
-      resetForm();
     }
-    history.push({ pathname: DEPARTMENT });
   };
 
   return (

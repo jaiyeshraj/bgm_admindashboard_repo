@@ -38,6 +38,9 @@ const Login = () => {
     if (isLoggedInLocal) {
       history.push('/');
     }
+    if (!isLoggedInLocal) {
+      history.push('/login');
+    }
   }, []);
 
   const initialValues = {

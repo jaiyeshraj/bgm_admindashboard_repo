@@ -70,19 +70,28 @@ const AddVideos = props => {
       console.log('Edit step 2');
       dispatch(
         AuthActions.editVideoRequest({
-          id: editData?._id,
-          data: formData,
+          dataToSave: {
+            id: editData?._id,
+            data: formData,
+          },
+          nextFunc: () => {
+            history.push({ pathname: VIDEOS });
+          },
         })
       );
     } else {
       dispatch(
         AuthActions.createVideoRequest({
-          formData,
+          dataToSave: {
+            formData,
+          },
+          redirect: () => {
+            history.push({ pathname: VIDEOS });
+            resetForm();
+          },
         })
       );
-      resetForm();
     }
-    history.push({ pathname: VIDEOS });
   };
 
   const onChangefunc = e => {

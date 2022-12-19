@@ -102,8 +102,7 @@ const AddArticle = props => {
   const imageArtUploader = React.useRef([]);
   const uploadArtImg = React.useRef([]);
 
-  React.useEffect(() => {
-    // add or remove refs
+  const multiRef = () => {
     imageArtUploader.current = Array(val.length)
       .fill()
       .map((_, i) => imageArtUploader.current[i] || createRef());
@@ -111,6 +110,10 @@ const AddArticle = props => {
     uploadArtImg.current = Array(val.length)
       .fill()
       .map((_, i) => uploadArtImg.current[i] || createRef());
+  };
+  React.useEffect(() => {
+    // add or remove refs
+    multiRef();
 
     console.log(val, 'data');
   }, [val]);
@@ -203,10 +206,10 @@ const AddArticle = props => {
         AuthActions.createArticleRequest({
           dataToSave: {
             formData,
-            redirect: () => {
-              history.push({ pathname: ARTICLE });
-              resetForm();
-            },
+          },
+          redirect: () => {
+            history.push({ pathname: ARTICLE });
+            resetForm();
           },
         })
       );
@@ -214,6 +217,7 @@ const AddArticle = props => {
   };
 
   const imageSkeleton = (key, value) => {
+    multiRef();
     return (
       <div>
         <S.uploadContent onClick={() => imageArtUploader.current[key].current.click()}>
