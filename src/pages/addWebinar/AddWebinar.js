@@ -18,11 +18,12 @@ import * as AuthActions from 'redux/auth/auth.actions';
 import moment from 'moment';
 
 //ROUTES
-import { DEPARTMENT, WEBINAR } from '../../routes/routes';
+import { WEBINAR } from '../../routes/routes';
 
 const AddWebinar = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const history = useHistory();
 
   const editData = props?.location?.state;
   console.log(editData, 'webdata');

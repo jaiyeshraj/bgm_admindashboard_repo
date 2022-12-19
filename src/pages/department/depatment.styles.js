@@ -14,6 +14,7 @@ export const button = styled.button`
   font-family: 'Inter';
   border: none;
   padding: 8px;
+  margin-top: 38px;
 `;
 export const td = styled.td`
   border: 1px solid #dddddd;

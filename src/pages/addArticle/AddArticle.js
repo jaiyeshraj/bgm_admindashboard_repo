@@ -5,6 +5,7 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { getImageUrl } from '../../configs/utils';
+import { useHistory } from 'react-router-dom';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -15,9 +16,13 @@ import * as AuthActions from 'redux/auth/auth.actions';
 import UploadImage from 'assets/images/uploadImg.svg';
 import moment from 'moment';
 
+//ROUTES
+import { ARTICLE } from '../../routes/routes';
+
 const AddArticle = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
+  const history = useHistory();
 
   const editData = props?.location?.state;
   console.log(editData, 'ediy777');
@@ -160,9 +165,11 @@ const AddArticle = props => {
           formData,
         })
       );
+      resetForm();
     }
     e.preventDefault();
-    resetForm();
+
+    history.push({ pathname: ARTICLE });
   };
 
   return (

@@ -106,9 +106,9 @@ const AddAdmin = props => {
           formData,
         })
       );
+      resetForm();
     }
     history.push({ pathname: ADMIN });
-    resetForm();
   };
 
   return (

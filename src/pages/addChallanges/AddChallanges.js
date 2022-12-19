@@ -52,10 +52,9 @@ const AddChallanges = props => {
           formData,
         })
       );
+      resetForm();
     }
     history.push({ pathname: CHALLENGES });
-
-    resetForm();
   };
 
   const validationSchema = Yup.object({

@@ -80,9 +80,9 @@ const AddVideos = props => {
           formData,
         })
       );
+      resetForm();
     }
     history.push({ pathname: VIDEOS });
-    resetForm();
   };
 
   const onChangefunc = e => {
