@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, createRef } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addArticle.styles';
 import DatePicker from 'react-datepicker';
@@ -18,7 +18,6 @@ import moment from 'moment';
 
 //ROUTES
 import { ARTICLE } from '../../routes/routes';
-import { createRef } from 'react';
 
 const AddArticle = props => {
   const intl = useIntl();
@@ -269,7 +268,7 @@ const AddArticle = props => {
         return imageSkeleton(index, dataAppended.content);
       case 'paragraph':
         return paragraphSkeleton(index, dataAppended.content);
-      case defaultValue:
+      default:
         return;
     }
   };

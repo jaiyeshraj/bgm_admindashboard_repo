@@ -109,11 +109,11 @@ const AddDepartment = props => {
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Department Name:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
                   type="text"
                   name="name"
-                  value={values.name}
                   error={errors.name}
+                  value={values.name}
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.DepartmentName' })}
                 />
@@ -123,7 +123,7 @@ const AddDepartment = props => {
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Department Code:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ border: '1px solid grey', width: '70%', borderRadius: '8px', padding: '12px 12px' }}
                   type="text"
                   name="departmentCode"
                   value={values.departmentCode}

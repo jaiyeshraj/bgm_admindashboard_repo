@@ -72,8 +72,6 @@ const Department = () => {
     setShow(false);
   };
 
-  const dropdowns = ['HCL ', 'samsung'];
-
   useEffect(() => {
     dispatch(AuthActions.listDepartmentRequest({ skip: page, limit: limit, keyword: '', companyId: companyIds }));
   }, [page]);

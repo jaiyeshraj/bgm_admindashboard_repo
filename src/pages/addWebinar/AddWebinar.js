@@ -90,9 +90,9 @@ const AddWebinar = props => {
     setVal(inputdata);
   };
 
-  const handledelete = i => {
+  const handledelete = ind => {
     const deleteVal = [...contentVal];
-    deleteVal.splice(i, 1);
+    deleteVal.splice(ind, 1);
     setContentVal(deleteVal);
   };
 
@@ -225,7 +225,7 @@ const AddWebinar = props => {
         return textSkeleton(index, dataAppended.content);
       case 'paragraph':
         return paragraphSkeleton(index, dataAppended.content);
-      case defaultValue:
+      default:
         return;
     }
   };
@@ -354,87 +354,6 @@ const AddWebinar = props => {
               </S.editInputContainers>
 
               <S.editInputContainers>{contentVal.map((dataAppended, index) => parentSkeleton(dataAppended, index))}</S.editInputContainers>
-
-              {/* <S.editInputContainers>
-                <button
-                  type="button"
-                  style={{ padding: '8px', marginBottom: '8px', background: '#7ad97a', color: '#181616', borderRadius: '6px', border: 'none' }}
-                  onClick={() => handleTxtAdd()}
-                >
-                  Add Title Text
-                </button>
-                {txtVal.map((txt, index) => {
-                  return (
-                    <div>
-                      <input
-                        value={txt}
-                        type="text"
-                        style={{
-                          borderRadius: '8px',
-                          width: '70%',
-                          border: '1px solid grey',
-                          padding: '12px 12px',
-                          marginRight: '8px',
-                          marginBottom: '8px',
-                        }}
-                        onChange={e => handleTxtChange(e, index)}
-                      />
-                      <button
-                        style={{ padding: '6px', marginBottom: '8px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
-                        onClick={() => handleTxtdelete(index)}
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  );
-                })}
-              </S.editInputContainers>
-              <S.editInputContainers>
-                <button
-                  type="button"
-                  style={{ padding: '8px', marginBottom: '8px', background: '#7ad97a', color: '#181616', borderRadius: '6px', border: 'none' }}
-                  onClick={() => handleParaAdd()}
-                >
-                  Add Description
-                </button>
-                {descVal.map((para, ind) => {
-                  return (
-                    <div>
-                      <TextArea type="text" value={para} onChange={e => handleParaChange(e, ind)} />
-                      <button
-                        style={{ padding: '6px', marginTop: '8px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
-                        onClick={() => handleParadelete(ind)}
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  );
-                })}
-              </S.editInputContainers> */}
-
-              {/* {editData && (
-                <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
-                  <div>
-                    <S.CheckBoxWrapper>
-                      <S.CheckBox
-                        id="checkbox"
-                        checked={status}
-                        type="checkbox"
-                        onChange={e => {
-                          console.log(e.target.checked, 'cccc');
-                          if (e.target.checked === true) {
-                            setStatus(true);
-                          } else {
-                            setStatus(false);
-                          }
-                        }}
-                      />
-                      <S.CheckBoxLabel htmlFor="checkbox" />
-                    </S.CheckBoxWrapper>
-                  </div>
-                </S.EditInputContainer>
-              )} */}
 
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
