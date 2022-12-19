@@ -1126,9 +1126,10 @@ export function* editWebinar({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editWebinar, payload);
+    const response = yield call(ApiCollections.editWebinar, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editWebinarSuccess(response?.data));
+    yield put(AuthActions.UpImageWebSuccess({}));
     yield put(AuthActions.loadingStop());
     Swal.fire({
       icon: 'success',
@@ -1136,6 +1137,9 @@ export function* editWebinar({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    if (payload.nextFunc) {
+      payload.nextFunc();
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());

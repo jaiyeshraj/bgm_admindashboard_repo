@@ -28,6 +28,7 @@ const AddArticle = props => {
   const editData = props?.location?.state;
   const [status, setStatus] = useState(true);
   const [parentImage, setParentImage] = useState(UploadImage);
+  const [deletedImages, setDeletedImages] = useState([]);
 
   const [val, setVal] = useState([]);
 
@@ -51,7 +52,7 @@ const AddArticle = props => {
         setParentImage(uploadListFile.data.path);
       } else {
         let valData = [...val];
-        valData[imageUploadType].value = uploadListFile.data.path;
+        valData[imageUploadType].content = uploadListFile.data.path;
         setVal(valData);
       }
     }
@@ -81,6 +82,11 @@ const AddArticle = props => {
 
   const handledelete = i => {
     const deleteVal = [...val];
+    if (deleteVal[i].type === 'image') {
+      let imageToDelete = [...deletedImages];
+      imageToDelete.push(deleteVal[i].content);
+      setDeletedImages(imageToDelete);
+    }
     deleteVal.splice(i, 1);
     setVal(deleteVal);
   };
@@ -171,14 +177,14 @@ const AddArticle = props => {
     if (editData) {
       formData.append('status', status);
     }
-    console.log('valval', val);
+
     val.forEach((data, key) => {
       formData.append(`description[${key}][type]`, data.type);
       formData.append(`description[${key}][content]`, data.content);
     });
-    // deletedImages.forEach((data, key) => {
-    //   formData.append(`deletedImages[${key}]`, data);
-    // });
+    deletedImages.forEach((data, key) => {
+      formData.append(`deletedImages[${key}]`, data);
+    });
 
     if (editData) {
       console.log('Edit step 2');
