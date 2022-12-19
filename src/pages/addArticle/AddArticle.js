@@ -6,6 +6,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { getImageUrl } from '../../configs/utils';
 import { useHistory } from 'react-router-dom';
+import TextArea from 'components/formComponents/textArea/TextArea';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -229,7 +230,11 @@ const AddArticle = props => {
           />
           {console.log('imageArtUploader', imageArtUploader)}
         </S.uploadContent>
-        <button type="button" onClick={() => handledelete(key)}>
+        <button
+          type="button"
+          style={{ padding: '6px', marginBottom: '8px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
+          onClick={() => handledelete(key)}
+        >
           Remove
         </button>
       </div>
@@ -239,10 +244,12 @@ const AddArticle = props => {
   const paragraphSkeleton = (key, value) => {
     return (
       <div>
-        <textarea type="text" onChange={e => handleTxtChange(e, key)}>
-          {value}
-        </textarea>
-        <button type="button" onClick={() => handledelete(key)}>
+        <TextArea type="text" value={value} onChange={e => handleTxtChange(e, key)} />
+        <button
+          type="button"
+          style={{ padding: '6px', marginBottom: '8px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
+          onClick={() => handledelete(key)}
+        >
           Remove
         </button>
       </div>
@@ -252,8 +259,24 @@ const AddArticle = props => {
   const textSkeleton = (key, value) => {
     return (
       <div>
-        <input value={value} type="text" onChange={e => handleTxtChange(e, key)}></input>
-        <button type="button" onClick={() => handledelete(key)}>
+        <input
+          value={value}
+          type="text"
+          style={{
+            borderRadius: '8px',
+            width: '70%',
+            border: '1px solid grey',
+            padding: '12px 12px',
+            marginRight: '8px',
+            marginBottom: '8px',
+          }}
+          onChange={e => handleTxtChange(e, key)}
+        ></input>
+        <button
+          type="button"
+          style={{ padding: '6px', marginBottom: '8px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
+          onClick={() => handledelete(key)}
+        >
           Remove
         </button>
       </div>
@@ -322,14 +345,42 @@ const AddArticle = props => {
               </S.EditInputContainer>
 
               <S.editInputContainer>
-                <button type="button" onClick={() => handleAdd()}>
-                  Text
+                <button
+                  type="button"
+                  style={{
+                    padding: '8px',
+                    marginBottom: '8px',
+                    background: '#7ad97a',
+                    color: '#181616',
+                    borderRadius: '6px',
+                    border: 'none',
+                    marginRight: '16px',
+                  }}
+                  onClick={() => handleAdd()}
+                >
+                  Add Text
                 </button>
-                <button type="button" onClick={() => handleAdd('paragraph')}>
-                  Paragraph
+                <button
+                  type="button"
+                  style={{
+                    padding: '8px',
+                    marginBottom: '8px',
+                    background: '#7ad97a',
+                    color: '#181616',
+                    borderRadius: '6px',
+                    border: 'none',
+                    marginRight: '16px',
+                  }}
+                  onClick={() => handleAdd('paragraph')}
+                >
+                  Add Paragraph
                 </button>
-                <button type="button" onClick={() => handleAdd('image')}>
-                  Image
+                <button
+                  type="button"
+                  style={{ padding: '8px', marginBottom: '8px', background: '#7ad97a', color: '#181616', borderRadius: '6px', border: 'none' }}
+                  onClick={() => handleAdd('image')}
+                >
+                  Add Image
                 </button>
               </S.editInputContainer>
 
