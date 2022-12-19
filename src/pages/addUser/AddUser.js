@@ -25,12 +25,9 @@ const AddUser = props => {
   const DeptUsersList = useSelector(state => state.auth.DeptUsersList);
   console.log(DeptUsersList, 'DeptUsersList');
 
-  const [status, setStatus] = useState(editData ? editData?.status : status);
-
   useEffect(() => {
     if (editData) {
       setDepartmentIds(editData.department);
-      setStatus(editData?.status);
     }
   }, [editData]);
 
@@ -74,25 +71,30 @@ const AddUser = props => {
     formData.append('departmentId', departmentIds);
 
     if (editData) {
-      formData.append('status', status);
-    }
-
-    if (editData) {
       dispatch(
         AuthActions.editUserRequest({
-          id: editData?._id,
-          data: formData,
+          dataToSave: {
+            id: editData?._id,
+            data: formData,
+          },
+          nextFunc: () => {
+            history.push({ pathname: USERS });
+          },
         })
       );
     } else {
       dispatch(
         AuthActions.createUserRequest({
-          formData,
+          dataToSave: {
+            formData,
+          },
+          redirect: () => {
+            history.push({ pathname: USERS });
+            resetForm();
+          },
         })
       );
     }
-    history.push({ pathname: USERS });
-    resetForm();
   };
 
   return (
@@ -169,26 +171,6 @@ const AddUser = props => {
                     ))}
                   </select>
                 </Grid>
-                <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
-                  <div>
-                    <S.CheckBoxWrapper>
-                      <S.CheckBox
-                        type="checkbox"
-                        id="checkbox"
-                        checked={status}
-                        onChange={e => {
-                          if (e.target.checked === true) {
-                            setStatus(true);
-                          } else {
-                            setStatus(false);
-                          }
-                        }}
-                      />
-                      <S.CheckBoxLabel htmlFor="checkbox" />
-                    </S.CheckBoxWrapper>
-                  </div>
-                </S.EditInputContainer>
               </S.dropInputContainer>
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />

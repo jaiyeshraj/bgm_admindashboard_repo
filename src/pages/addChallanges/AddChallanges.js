@@ -42,19 +42,28 @@ const AddChallanges = props => {
       console.log('Edit step 2');
       dispatch(
         AuthActions.editChallengesRequest({
-          id: editData?._id,
-          data: formData,
+          dataToSave: {
+            id: editData?._id,
+            data: formData,
+          },
+          nextFunc: () => {
+            history.push({ pathname: CHALLENGES });
+          },
         })
       );
     } else {
       dispatch(
         AuthActions.createChallengeRequest({
-          formData,
+          dataToSave: {
+            formData,
+          },
+          redirect: () => {
+            history.push({ pathname: CHALLENGES });
+            resetForm();
+          },
         })
       );
-      resetForm();
     }
-    history.push({ pathname: CHALLENGES });
   };
 
   const validationSchema = Yup.object({

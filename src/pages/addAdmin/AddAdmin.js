@@ -96,19 +96,28 @@ const AddAdmin = props => {
     if (editData) {
       dispatch(
         AuthActions.editAdminRequest({
-          id: editData?._id,
-          data: formData,
+          dataToSave: {
+            id: editData?._id,
+            data: formData,
+          },
+          nextFunc: () => {
+            history.push({ pathname: ADMIN });
+          },
         })
       );
     } else {
       dispatch(
         AuthActions.createAdminRequest({
-          formData,
+          dataToSave: {
+            formData,
+          },
+          redirect: () => {
+            history.push({ pathname: ADMIN });
+            resetForm();
+          },
         })
       );
-      resetForm();
     }
-    history.push({ pathname: ADMIN });
   };
 
   return (

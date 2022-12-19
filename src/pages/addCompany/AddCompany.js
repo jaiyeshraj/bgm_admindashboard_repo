@@ -117,19 +117,28 @@ const AddCompany = props => {
 
       dispatch(
         AuthActions.editCompanyRequest({
-          id: editData?._id,
-          data: formData,
+          dataToSave: {
+            id: editData?._id,
+            data: formData,
+          },
+          nextFunc: () => {
+            history.push({ pathname: COMPANY });
+          },
         })
       );
     } else {
       dispatch(
         AuthActions.createCompanyRequest({
-          formData,
+          dataToSave: {
+            formData,
+          },
+          redirect: () => {
+            history.push({ pathname: COMPANY });
+            resetForm();
+          },
         })
       );
-      resetForm();
     }
-    history.push({ pathname: COMPANY });
   };
 
   return (

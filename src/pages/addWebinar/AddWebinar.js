@@ -151,10 +151,10 @@ const AddWebinar = props => {
         AuthActions.createWebinarRequest({
           dataToSave: {
             formData,
-            redirect: () => {
-              history.push({ pathname: WEBINAR });
-              resetForm();
-            },
+          },
+          redirect: () => {
+            history.push({ pathname: WEBINAR });
+            resetForm();
           },
         })
       );

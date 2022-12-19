@@ -56,7 +56,7 @@ export function* createDepartment({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.createDepartment, payload.formData);
+    const response = yield call(ApiCollections.createDepartment, payload.dataToSave.formData);
     yield put(AuthActions.createDepartmentSuccess(response));
     yield put(AuthActions.loadingStop());
     Swal.fire({
@@ -125,7 +125,7 @@ export function* editDepartment({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editDepartment, payload);
+    const response = yield call(ApiCollections.editDepartment, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editDepartmentSuccess(response?.data));
     yield put(AuthActions.loadingStop());
@@ -135,6 +135,9 @@ export function* editDepartment({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    if (payload.nextFunc) {
+      payload.nextFunc();
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -229,8 +232,9 @@ export function* createCompany({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.createCompany, payload.formData);
+    const response = yield call(ApiCollections.createCompany, payload.dataToSave.formData);
     yield put(AuthActions.createCompanySuccess(response));
+    yield put(AuthActions.uploadCompImgSuccess({}));
     yield put(AuthActions.loadingStop());
     Swal.fire({
       icon: 'success',
@@ -318,9 +322,10 @@ export function* editCompany({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editCompany, payload);
+    const response = yield call(ApiCollections.editCompany, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editCompanySuccess(response?.data));
+    yield put(AuthActions.uploadCompImgSuccess({}));
     yield put(AuthActions.loadingStop());
     Swal.fire({
       icon: 'success',
@@ -328,6 +333,9 @@ export function* editCompany({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    if (payload.nextFunc) {
+      payload.nextFunc();
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -378,7 +386,7 @@ export function* createContact({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.createContact, payload.formData);
+    const response = yield call(ApiCollections.createContact, payload.dataToSave.formData);
     yield put(AuthActions.createContactSuccess(response));
     yield put(AuthActions.loadingStop());
     Swal.fire({
@@ -447,7 +455,7 @@ export function* editContact({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editContact, payload);
+    const response = yield call(ApiCollections.editContact, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editContactSuccess(response?.data));
     yield put(AuthActions.loadingStop());
@@ -457,6 +465,9 @@ export function* editContact({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    if (payload.nextFunc) {
+      payload.nextFunc();
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -506,7 +517,7 @@ export function* createAdmin({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.createAdmin, payload.formData);
+    const response = yield call(ApiCollections.createAdmin, payload.dataToSave.formData);
     yield put(AuthActions.createAdminSuccess(response));
     yield put(AuthActions.loadingStop());
     if (response && response.success) {
@@ -583,7 +594,7 @@ export function* editAdmin({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editAdmin, payload);
+    const response = yield call(ApiCollections.editAdmin, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editAdminSuccess(response?.data));
     yield put(AuthActions.listAdminRequest());
@@ -601,6 +612,9 @@ export function* editAdmin({ payload }) {
         timer: 5000,
         icon: 'error',
       });
+    }
+    if (payload.nextFunc) {
+      payload.nextFunc();
     }
   } catch (error) {
     if (error?.response?.status === 401) {
@@ -669,8 +683,9 @@ export function* createVideo({ payload }) {
   console.log(payload, 'payloadCreate');
   yield put(AuthActions.loadingStart());
   try {
-    const response = yield call(ApiCollections.createVideo, payload.formData);
+    const response = yield call(ApiCollections.createVideo, payload.dataToSave.formData);
     yield put(AuthActions.createVideoSuccess(response));
+    yield put(AuthActions.createUploadVideoSuccess({}));
     yield put(AuthActions.loadingStop());
     Swal.fire({
       icon: 'success',
@@ -736,9 +751,10 @@ export function* editVideo({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editVideo, payload);
+    const response = yield call(ApiCollections.editVideo, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editVideoSuccess(response?.data));
+    yield put(AuthActions.createUploadVideoSuccess({}));
     yield put(AuthActions.loadingStop());
     Swal.fire({
       icon: 'success',
@@ -746,6 +762,9 @@ export function* editVideo({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    if (payload.nextFunc) {
+      payload.nextFunc();
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -810,7 +829,7 @@ export function* getAllReport({ payload }) {
 export function* createAccess({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
-    const response = yield call(ApiCollections.createAccess, payload.formData);
+    const response = yield call(ApiCollections.createAccess, payload.dataToSave.formData);
     yield put(AuthActions.createAccessSuccess(response));
     yield put(AuthActions.loadingStop());
     Swal.fire({
@@ -879,7 +898,7 @@ export function* editAccess({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editAccess, payload);
+    const response = yield call(ApiCollections.editAccess, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editAccessSuccess(response?.data));
     yield put(AuthActions.loadingStop());
@@ -889,6 +908,9 @@ export function* editAccess({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    if (payload.nextFunc) {
+      payload.nextFunc();
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -1229,7 +1251,7 @@ export function* createUser({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.createUser, payload.formData);
+    const response = yield call(ApiCollections.createUser, payload.dataToSave.formData);
     yield put(AuthActions.createUserSuccess(response));
     yield put(AuthActions.loadingStop());
     Swal.fire({
@@ -1298,7 +1320,7 @@ export function* editUser({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editUser, payload);
+    const response = yield call(ApiCollections.editUser, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editUserSuccess(response?.data));
     yield put(AuthActions.loadingStop());
@@ -1308,6 +1330,9 @@ export function* editUser({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    if (payload.nextFunc) {
+      payload.nextFunc();
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
@@ -1390,7 +1415,7 @@ export function* createChallenge({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.createChallenge, payload.formData);
+    const response = yield call(ApiCollections.createChallenge, payload.dataToSave.formData);
     yield put(AuthActions.createChallengeSuccess(response));
     yield put(AuthActions.loadingStop());
     Swal.fire({
@@ -1459,7 +1484,7 @@ export function* editChallenge({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.editChallenge, payload);
+    const response = yield call(ApiCollections.editChallenge, payload.dataToSave);
     console.log(response, 'rexxxsss');
     yield put(AuthActions.editChallengesSuccess(response?.data));
     yield put(AuthActions.loadingStop());
@@ -1469,6 +1494,9 @@ export function* editChallenge({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
+    if (payload.nextFunc) {
+      payload.nextFunc();
+    }
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());

@@ -11,7 +11,7 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
-import { ACTIVE_CODES } from 'routes/routes';
+import { ACCESSCODES } from 'routes/routes';
 
 const AddAccessCode = props => {
   const intl = useIntl();
@@ -60,19 +60,28 @@ const AddAccessCode = props => {
     if (editData) {
       dispatch(
         AuthActions.editAccessRequest({
-          id: editData?._id,
-          data: formData,
+          dataToSave: {
+            id: editData?._id,
+            data: formData,
+          },
+          nextFunc: () => {
+            history.push({ pathname: ACCESSCODES });
+          },
         })
       );
     } else {
       dispatch(
         AuthActions.createAccessRequest({
-          formData,
+          dataToSave: {
+            formData,
+          },
+          redirect: () => {
+            history.push({ pathname: ACCESSCODES });
+            resetForm();
+          },
         })
       );
-      resetForm();
     }
-    history.push({ pathname: ACTIVE_CODES });
   };
 
   const initialValues = {

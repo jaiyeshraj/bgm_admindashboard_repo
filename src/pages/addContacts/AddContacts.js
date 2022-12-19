@@ -50,19 +50,28 @@ const AddContacts = props => {
     if (editData) {
       dispatch(
         AuthActions.editContactRequest({
-          id: editData?._id,
-          data: formData,
+          dataToSave: {
+            id: editData?._id,
+            data: formData,
+          },
+          nextFunc: () => {
+            history.push({ pathname: CONTACT_DETAILS });
+          },
         })
       );
     } else {
       dispatch(
         AuthActions.createContactRequest({
-          formData,
+          dataToSave: {
+            formData,
+          },
+          redirect: () => {
+            history.push({ pathname: CONTACT_DETAILS });
+            resetForm();
+          },
         })
       );
-      resetForm();
     }
-    history.push({ pathname: CONTACT_DETAILS });
   };
 
   return (

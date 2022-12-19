@@ -121,17 +121,7 @@ const Users = () => {
               <S.td>{user.department}</S.td>
               <S.td>{user.accessCode}</S.td>
               <S.td>{user.email}</S.td>
-              <S.td>
-                {user.status ? (
-                  <>
-                    <MdVerified style={{ color: 'green' }} />
-                  </>
-                ) : (
-                  <>
-                    <MdCancel style={{ color: 'red' }} />
-                  </>
-                )}
-              </S.td>
+
               <S.td>
                 {user.active ? (
                   <>
