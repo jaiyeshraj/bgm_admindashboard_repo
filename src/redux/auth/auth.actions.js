@@ -735,7 +735,7 @@ export const getOneWebinarFailure = error => ({
   payload: error,
 });
 
-// edit Article
+// edit Webinar
 export const editWebinarRequest = payload => ({
   type: AuthActionTypes.EDIT_WEB_REQ,
   payload: payload,
