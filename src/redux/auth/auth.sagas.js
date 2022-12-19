@@ -1057,8 +1057,9 @@ export function* createWebinar({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
     console.log('payload.data', payload);
-    const response = yield call(ApiCollections.createWebinar, payload.formData);
+    const response = yield call(ApiCollections.createWebinar, payload.dataToSave.formData);
     yield put(AuthActions.createWebinarSuccess(response));
+    yield put(AuthActions.UpImageWebSuccess({}));
     yield put(AuthActions.loadingStop());
     Swal.fire({
       icon: 'success',

@@ -28,15 +28,12 @@ const AddWebinar = props => {
   const editData = props?.location?.state;
   console.log(editData, 'webdata');
 
-  const [status, setStatus] = useState(editData ? editData?.status : status);
+  const [imgUpload, setImgUpload] = useState(editData ? editData.image : []);
+  console.log(imgUpload, 'imgUpload');
 
   const [contentVal, setContentVal] = useState([]);
 
   const [val, setVal] = useState(editData ? editData?.speakers : []);
-  const [descVal, setDescVal] = useState(editData ? editData?.description : []);
-  const [txtVal, setTxtVal] = useState(editData ? editData?.description : []);
-  // const [text, setText] = useState(editData.description.filter((txt, i) => txt.type === 'text') || []);
-  // const [para, setPara] = useState(editData.description.filter((txt, i) => txt.type === 'paragraph') || []);
 
   console.log('val', val);
   const uploadedImage = React.useRef(null);
@@ -46,7 +43,8 @@ const AddWebinar = props => {
 
   useEffect(() => {
     if (editData) {
-      setStatus(editData?.status);
+      setContentVal(editData?.description);
+      setImgUpload(editData?.image);
     }
   }, [editData]);
 
@@ -59,13 +57,6 @@ const AddWebinar = props => {
   useEffect(() => {
     dispatch(AuthActions.getOneWebinarRequest());
   }, []);
-
-  // useEffect(() => {
-  //   const textType = editData.description.filter((txt, i) => txt.type === 'text');
-  //   const paraType = editData.description.filter((txt, i) => txt.type === 'paragraph');
-  //   setText(textType);
-  //   console.log(para, 'edededeede');
-  // }, []);
 
   const uploadListImg = useSelector(state => state.auth.uploadListImg);
   console.log('uploadListImg', uploadListImg);
@@ -93,45 +84,11 @@ const AddWebinar = props => {
     setContentVal(deleteVal);
   };
 
-  // const handleParaAdd = () => {
-  //   const paraDesc = [...descVal, []];
-  //   setDescVal(paraDesc);
-  // };
-
-  // const handleTxtAdd = () => {
-  //   const txtDesc = [txtVal];
-  //   setTxtVal(txtDesc);
-  // };
-
   const handleSpkChange = (onChangevalue, i) => {
     const inputdata = [...val];
     inputdata[i] = onChangevalue.target.value;
     setVal(inputdata);
   };
-
-  // const handleTxtChange = (onChangevalue, i) => {
-  //   const inputTxtdata = [txtVal];
-  //   inputTxtdata[i] = onChangevalue.target.value;
-  //   setTxtVal(inputTxtdata);
-  // };
-
-  // const handleParaChange = (onChangevalue, i) => {
-  //   const inputParadata = [...descVal];
-  //   inputParadata[i] = onChangevalue.target.value;
-  //   setDescVal(inputParadata);
-  // };
-
-  // const handleParadelete = i => {
-  //   const deleteParaVal = [...descVal];
-  //   deleteParaVal.splice(i, 1);
-  //   setDescVal(deleteParaVal);
-  // };
-
-  // const handleTxtdelete = i => {
-  //   const deleteTxtVal = [txtVal];
-  //   deleteTxtVal.splice(i, 1);
-  //   setTxtVal(deleteTxtVal);
-  // };
 
   const handledelete = i => {
     const deleteVal = [...contentVal];
@@ -151,31 +108,21 @@ const AddWebinar = props => {
 
   const onFormSubmit = (values, { resetForm }) => {
     const formData = new FormData();
-    formData.append('image', uploadListImg.data.webinarImagepath);
+
+    if (uploadListImg?.data?.webinarImagepath) {
+      formData.append('image', uploadListImg.data.webinarImagepath);
+    } else {
+      if (editData) {
+        formData.append('image', imgUpload);
+      }
+    }
+
     formData.append('title', values.title);
     formData.append('link', values.link);
     formData.append('startDate', startDate);
     formData.append('endDate', endDate);
 
-    if (editData) {
-      formData.append('status', status);
-    }
-
-    // {
-    //   txtVal.forEach(txt => {
-    //     formData.append(`description[0][type]`, 'text');
-    //     formData.append(`description[0][content]`, txt);
-    //   });
-    // }
-
-    // {
-    //   descVal.forEach((para, i) => {
-    //     formData.append(`description[${i + 1}][type]`, 'paragraph');
-    //     formData.append(`description[${i + 1}][content]`, para);
-    //   });
-    // }
-
-    val.forEach((data, key) => {
+    contentVal.forEach((data, key) => {
       formData.append(`description[${key}][type]`, data.type);
       formData.append(`description[${key}][content]`, data.content);
     });
@@ -212,23 +159,6 @@ const AddWebinar = props => {
         })
       );
     }
-
-    // if (editData) {
-    //   dispatch(
-    //     AuthActions.editWebinarRequest({
-    //       id: editData?._id,
-    //       data: formData,
-    //     })
-    //   );
-    // } else {
-    //   dispatch(
-    //     AuthActions.createWebinarRequest({
-    //       formData,
-    //     })
-    //   );
-    //   resetForm();
-    // }
-    // history.push({ pathname: WEBINAR });
   };
 
   const handleWebImageUpload = e => {
@@ -281,9 +211,7 @@ const AddWebinar = props => {
   const paragraphSkeleton = (key, value) => {
     return (
       <div>
-        <textarea type="text" onChange={e => handleContentChange(e, key)}>
-          {value}
-        </textarea>
+        <TextArea type="text" value={value} onChange={e => handleContentChange(e, key)} />
         <button type="button" onClick={() => handleContentDelete(key)}>
           Remove
         </button>
@@ -403,17 +331,25 @@ const AddWebinar = props => {
               <S.editInputContainers>
                 <button
                   type="button"
-                  style={{ padding: '8px', marginBottom: '8px', background: '#7ad97a', color: '#181616', borderRadius: '6px', border: 'none' }}
+                  style={{
+                    padding: '8px',
+                    marginBottom: '8px',
+                    background: '#7ad97a',
+                    color: '#181616',
+                    borderRadius: '6px',
+                    border: 'none',
+                    marginRight: '16px',
+                  }}
                   onClick={() => handleContentAdd()}
                 >
-                  Text
+                  Add Text
                 </button>
                 <button
                   type="button"
                   style={{ padding: '8px', marginBottom: '8px', background: '#7ad97a', color: '#181616', borderRadius: '6px', border: 'none' }}
                   onClick={() => handleContentAdd('paragraph')}
                 >
-                  Paragraph
+                  Add Paragraph
                 </button>
               </S.editInputContainers>
 
@@ -476,9 +412,9 @@ const AddWebinar = props => {
                 })}
               </S.editInputContainers> */}
 
-              {editData && (
+              {/* {editData && (
                 <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Status</S.Head>
+                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
                   <div>
                     <S.CheckBoxWrapper>
                       <S.CheckBox
@@ -498,7 +434,7 @@ const AddWebinar = props => {
                     </S.CheckBoxWrapper>
                   </div>
                 </S.EditInputContainer>
-              )}
+              )} */}
 
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />

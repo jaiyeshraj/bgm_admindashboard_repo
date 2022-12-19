@@ -47,7 +47,6 @@ const AddArticle = props => {
 
   useEffect(() => {
     if (uploadListFile.data && uploadListFile.data.path) {
-      console.log('uploadListFileuploadListFile', uploadListFile);
       if (imageUploadType === 'parent') {
         setParentImage(uploadListFile.data.path);
       } else {
