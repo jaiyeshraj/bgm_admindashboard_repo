@@ -196,7 +196,11 @@ const AddCompany = props => {
                   placeholder={intl.formatMessage({ id: 'ph.colorCode' })}
                   disabled
                 />
-                <button type="button" style={{ marginLeft: '12px' }} onClick={() => setShowColor(!showColor)}>
+                <button
+                  type="button"
+                  style={{ marginLeft: '12px', padding: '8px', border: 'none', borderRadius: '6px', color: 'white', background: '#e50909' }}
+                  onClick={() => setShowColor(!showColor)}
+                >
                   {showColor ? 'Close Color' : 'Select Color'}
                 </button>
 

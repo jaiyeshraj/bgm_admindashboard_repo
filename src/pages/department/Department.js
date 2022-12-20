@@ -27,7 +27,6 @@ const Department = () => {
   const limit = 10;
 
   const [show, setShow] = useState(false);
-  const [companyIds, setCompanyIds] = useState('');
 
   const handleCancel = () => setShow(false);
   const [departmentId, setDepartmentId] = useState('');
@@ -35,6 +34,7 @@ const Department = () => {
 
   const allCompanyList = useSelector(state => state.auth.allCompanyList);
   console.log(allCompanyList, 'allCompanyList');
+  const [companyIds, setCompanyIds] = useState('');
 
   const totalDepartmentCount = useSelector(state => state.auth.getDepartmentList);
   const totalPages_pre = totalDepartmentCount / limit;
@@ -43,6 +43,10 @@ const Department = () => {
   useEffect(() => {
     dispatch(AuthActions.listAllCompanyRequest());
   }, []);
+
+  useEffect(() => {
+    setCompanyIds(allCompanyList && allCompanyList.length ? allCompanyList[0]._id : '');
+  }, [allCompanyList]);
 
   const deleteItem = val => {
     setDepartmentId(val);
@@ -73,8 +77,17 @@ const Department = () => {
   };
 
   useEffect(() => {
-    dispatch(AuthActions.listDepartmentRequest({ skip: page, limit: limit, keyword: '', companyId: companyIds }));
+    if (companyIds) {
+      dispatch(AuthActions.listDepartmentRequest({ skip: page, limit: limit, keyword: '', companyId: companyIds }));
+    }
   }, [page]);
+
+  useEffect(() => {
+    if (companyIds) {
+      dispatch(AuthActions.listDepartmentRequest({ skip: 1, limit: limit, keyword: '', companyId: companyIds }));
+      setPage(1);
+    }
+  }, [companyIds]);
 
   const editDepartment = editData => {
     history.push({ pathname: ADD_DEPARTMENT, state: editData });
@@ -116,7 +129,6 @@ const Department = () => {
               setCompanyIds(e.target.value);
             }}
           >
-            <option value="">Select company</option>
             {allCompanyList?.map(opt => (
               <option selected={opt?._id === companyIds} value={opt?._id}>
                 {opt?.name}

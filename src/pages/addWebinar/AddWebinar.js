@@ -266,7 +266,7 @@ const AddWebinar = props => {
                 <S.ErrorMessage>{errors.title}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
-                <S.head style={{ color: '#000' }}>Video Link:</S.head>
+                <S.head style={{ color: '#000' }}>Webinar Link:</S.head>
                 <input
                   style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
                   type="url"

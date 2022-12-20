@@ -10,6 +10,7 @@ import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import { AiOutlineEdit } from 'react-icons/ai';
 import { MdVerified, MdCancel } from 'react-icons/md';
+import { FiDownload } from 'react-icons/fi';
 
 //ROUTES
 import { ADD_ACCESS_CODE } from '../../routes/routes';
@@ -27,7 +28,16 @@ const AccessCodes = () => {
 
   const listAccess = useSelector(state => state.auth.listAccess);
   console.log('listAccess', listAccess);
-  const names = ['Company Name', 'Department Name', 'Access Codes First', 'Access Codes Last', 'Access Code Count', 'Status', 'Actions'];
+  const names = [
+    'Company Name',
+    'Department Name',
+    'Access Codes First',
+    'Access Codes Last',
+    'Access Code Count',
+    'Status',
+    'Actions',
+    'Download Codes',
+  ];
 
   const changePage = (_selected, value) => {
     console.log('changePage', value);
@@ -41,6 +51,19 @@ const AccessCodes = () => {
   useEffect(() => {
     dispatch(AuthActions.listAccessRequest({ skip: page, limit: limit }));
   }, [page]);
+
+  const exportCodes = id => {
+    // const functionStateUpdate = () => {
+    //   dispatch(AuthActions.listUserRequest());
+    // };
+    dispatch(
+      AuthActions.exportCodesRequest({
+        data: {
+          id: id,
+        },
+      })
+    );
+  };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'accesscodes' })}>
@@ -79,6 +102,9 @@ const AccessCodes = () => {
                 <S.ActionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editAccess(access)} />
                 </S.ActionDiv>
+              </S.td>
+              <S.td>
+                <FiDownload onClick={() => exportCodes(access._id)} />
               </S.td>
             </S.tr>
           ))}
