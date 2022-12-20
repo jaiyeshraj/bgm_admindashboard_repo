@@ -15,7 +15,7 @@ export function* signIn({ payload }) {
     localStorage.setItem('token', response.data.accessToken);
     localStorage.setItem('user_role', response.data.user_role);
     console.log(response.data.user_role, 'user_role');
-    payload.func();
+    payload.func(response.data.user_role);
     yield put(AuthActions.loadingStop());
     if (response && response.success) {
       Swal.fire('Welcome!', 'You have successfully logged in!', 'success');

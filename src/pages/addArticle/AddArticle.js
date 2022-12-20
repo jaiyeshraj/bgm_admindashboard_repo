@@ -306,7 +306,7 @@ const AddArticle = props => {
         <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
-              <S.head>Company Image:</S.head>
+              <S.head>Title Image:</S.head>
               <S.uploadContent onClick={() => imageUploader.current.click()}>
                 <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(parentImage) : parentImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
@@ -339,7 +339,7 @@ const AddArticle = props => {
               </S.EditInputContainer>
 
               <S.EditInputContainer>
-                <S.head style={{ color: '#000' }}>Select Date</S.head>
+                <S.head style={{ color: '#000' }}>Select Date:</S.head>
                 <DatePicker
                   wrapperClassName="date_picker full-width"
                   value={startDate ? startDate : 'Click to Select Date'}
