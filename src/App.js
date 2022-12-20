@@ -39,31 +39,31 @@ const App = () => {
       <Router>
         <Switch>
           <CustomRoute path={routes.LOGIN} exact component={Login} />
-          <CustomRoute path={routes.ROOT} exact component={Dashboard} />
-          <CustomRoute path={routes.USERS} exact component={Users} />
-          <CustomRoute path={routes.DEPARTMENT} exact component={Department} />
-          <CustomRoute path={routes.REPORT} exact component={Report} />
-          <CustomRoute path={routes.ACCESSCODES} exact component={AccessCodes} />
-          <CustomRoute path={routes.ARTICLE} exact component={Article} />
-          <CustomRoute path={routes.COMPANY} exact component={Company} />
-          <CustomRoute path={routes.CONTACT_DETAILS} exact component={ContactDetails} />
-          <CustomRoute path={routes.VIDEOS} exact component={Videos} />
-          <CustomRoute path={routes.ADD_CONTACT} exact component={AddContacts} />
-          <CustomRoute path={routes.ADD_COMPANY} exact component={AddCompany} />
-          <CustomRoute path={routes.ADD_DEPARTMENT} exact component={AddDepartment} />
-          <CustomRoute path={routes.ADD_VIDEOS} exact component={AddVideos} />
-          <CustomRoute path={routes.ADMIN} exact component={Admin} />
-          <CustomRoute path={routes.ADD_ADMIN} exact component={AddAdmin} />
-          <CustomRoute path={routes.ADD_ARTICLE} exact component={AddArticle} />
-          <CustomRoute path={routes.ADD_USER} exact component={AddUser} />
-          <CustomRoute path={routes.WEBINAR} exact component={Webinar} />
-          <CustomRoute path={routes.ADD_WEBINAR} exact component={AddWebinar} />
-          <CustomRoute path={routes.CHALLENGES} exact component={Challenges} />
-          <CustomRoute path={routes.LIKE_WEBINAR} exact component={WebinarLikes} />
-          <CustomRoute path={routes.ACTIVE_CODES} exact component={ActiveCodes} />
-          <CustomRoute path={routes.VIDEO_VIEWS} exact component={VideoView} />
-          <CustomRoute path={routes.ADD_ACCESS_CODE} exact component={AddAccessCode} />
-          <CustomRoute path={routes.ADD_CHALLENGES} exact component={AddChallenges} />
+          <CustomRoute path={routes.ROOT} restricted={true} exact component={Dashboard} />
+          <CustomRoute path={routes.USERS} restricted={true} exact component={Users} />
+          <CustomRoute path={routes.DEPARTMENT} restricted={true} exact component={Department} />
+          <CustomRoute path={routes.REPORT} restricted={true} exact component={Report} />
+          <CustomRoute path={routes.ACCESSCODES} restricted={true} exact component={AccessCodes} />
+          <CustomRoute path={routes.ARTICLE} restricted={true} exact component={Article} />
+          <CustomRoute path={routes.COMPANY} restricted={true} exact component={Company} />
+          <CustomRoute path={routes.CONTACT_DETAILS} restricted={true} exact component={ContactDetails} />
+          <CustomRoute path={routes.VIDEOS} restricted={true} exact component={Videos} />
+          <CustomRoute path={routes.ADD_CONTACT} restricted={true} exact component={AddContacts} />
+          <CustomRoute path={routes.ADD_COMPANY} restricted={true} exact component={AddCompany} />
+          <CustomRoute path={routes.ADD_DEPARTMENT} restricted={true} exact component={AddDepartment} />
+          <CustomRoute path={routes.ADD_VIDEOS} restricted={true} exact component={AddVideos} />
+          <CustomRoute path={routes.ADMIN} restricted={true} exact component={Admin} />
+          <CustomRoute path={routes.ADD_ADMIN} restricted={true} exact component={AddAdmin} />
+          <CustomRoute path={routes.ADD_ARTICLE} restricted={true} exact component={AddArticle} />
+          <CustomRoute path={routes.ADD_USER} restricted={true} exact component={AddUser} />
+          <CustomRoute path={routes.WEBINAR} restricted={true} exact component={Webinar} />
+          <CustomRoute path={routes.ADD_WEBINAR} restricted={true} exact component={AddWebinar} />
+          <CustomRoute path={routes.CHALLENGES} restricted={true} exact component={Challenges} />
+          <CustomRoute path={routes.LIKE_WEBINAR} restricted={true} exact component={WebinarLikes} />
+          <CustomRoute path={routes.ACTIVE_CODES} restricted={true} exact component={ActiveCodes} />
+          <CustomRoute path={routes.VIDEO_VIEWS} restricted={true} exact component={VideoView} />
+          <CustomRoute path={routes.ADD_ACCESS_CODE} restricted={true} exact component={AddAccessCode} />
+          <CustomRoute path={routes.ADD_CHALLENGES} restricted={true} exact component={AddChallenges} />
           <Route path="/" render={() => 'Route Not Found'} />
         </Switch>
       </Router>

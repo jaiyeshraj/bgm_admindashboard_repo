@@ -26,9 +26,16 @@ const Login = () => {
 
   const token = useSelector(state => state.auth.token);
   const authenticated = token?.token;
+
   if (authenticated) history.push(ROOT);
 
-  const loginRedirection = () => history.push(ROOT);
+  const loginRedirection = data => {
+    if (data === 3) {
+      history.push('/');
+    } else {
+      history.push('/users');
+    }
+  };
 
   React.useEffect(() => {
     const isLoggedInLocal = window.localStorage.getItem('token');
