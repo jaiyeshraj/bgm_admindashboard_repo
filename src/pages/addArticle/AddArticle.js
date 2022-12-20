@@ -17,6 +17,10 @@ import * as AuthActions from 'redux/auth/auth.actions';
 import UploadImage from 'assets/images/uploadImg.svg';
 import moment from 'moment';
 
+//Modal
+import LoaderModal from 'components/loaderModal/LoaderModal';
+import Loader from 'components/loader/Loader';
+
 //ROUTES
 import { ARTICLE } from '../../routes/routes';
 
@@ -24,6 +28,8 @@ const AddArticle = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
   const history = useHistory();
+
+  const loading = useSelector(state => state.auth.loading);
 
   const editData = props?.location?.state;
   const [status, setStatus] = useState(true);
@@ -421,6 +427,9 @@ const AddArticle = props => {
           )}
         </Formik>
       </S.FormContainer>
+      <LoaderModal show={loading} closeModal={loading === false}>
+        <Loader loading={loading} />
+      </LoaderModal>
     </Layout>
   );
 };

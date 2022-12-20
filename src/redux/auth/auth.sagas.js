@@ -1384,7 +1384,7 @@ export function* logoutUser({ payload }) {
     if (response && response.success) {
       setTimeout(() => {
         payload.functionStateUpdate();
-      }, '2000');
+      }, '3000');
     }
     console.log(response, 'rexxxsss');
     yield put(AuthActions.logoutUserSuccess(response?.data));
@@ -1396,7 +1396,9 @@ export function* logoutUser({ payload }) {
       allowOutsideClick: false,
       text: response.message,
     });
-    window.location.reload();
+    setTimeout(() => {
+      window.location.reload();
+    }, '2000');
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
