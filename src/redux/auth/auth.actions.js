@@ -1007,6 +1007,22 @@ export const videoViewFailure = error => ({
   payload: error,
 });
 
+// EXPORT ACCESS CODES
+export const exportCodesRequest = payload => ({
+  type: AuthActionTypes.EXPORT_CODES_REQ,
+  payload: payload,
+});
+
+export const exportCodesSuccess = user => ({
+  type: AuthActionTypes.EXPORT_CODES_SUC,
+  payload: user,
+});
+
+export const exportCodesFailure = error => ({
+  type: AuthActionTypes.EXPORT_CODES_FAIL,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQ,

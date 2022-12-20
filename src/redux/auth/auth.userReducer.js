@@ -67,6 +67,7 @@ const INITIAL_STATE = {
   listAccess: [],
   getOneAccess: [],
   editAccess: [],
+  exportAccessCodes: [],
 };
 
 /*************************************************/
@@ -398,6 +399,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         videoViewist: action.payload,
+      };
+    case AuthActionTypes.EXPORT_CODES_SUC:
+      return {
+        ...state,
+        exportAccessCodes: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {
