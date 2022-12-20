@@ -43,7 +43,7 @@ const ApiCollections = {
   editContact: params => client.imgPut(`super-admin/contact-support/modify/${params.id}`, params.data),
   deleteContact: params => client.delete(`super-admin/contact-support/remove/${params.id}`),
   createAdmin: params => client.imgPost(`super-admin/admin/save`, params),
-  listAdmin: params => client.get(`super-admin/admin/list?page=${params.skip}&limit=${params.limit}`, params),
+  listAdmin: params => client.get(`super-admin/admin/list?page=${params.skip}&limit=${params.limit}&company=${params.keyword}`, params),
   getOneAdmin: params => client.get(`super-admin/admin/${params.id}`, params),
   editAdmin: params => client.imgPut(`super-admin/admin/modify/${params.id}`, params.data),
   deleteAdmin: params => client.delete(`super-admin/admin/remove/${params.id}`),

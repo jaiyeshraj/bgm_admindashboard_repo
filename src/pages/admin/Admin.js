@@ -39,10 +39,15 @@ const Admin = () => {
   const [adminId, setAdminId] = useState('');
   console.log(adminId, 'adminId');
 
-  const names = ['Frist Name', 'Last Name', 'company Id', 'Email Address', 'Status', 'Active', 'Date', 'Actions'];
+  const names = ['Frist Name', 'Last Name', 'Company', 'Email Address', 'Status', 'Active', 'Date', 'Actions'];
 
   const editAdmin = editData => {
     history.push({ pathname: ADD_ADMIN, state: editData });
+  };
+
+  const handleChange = e => {
+    console.log(e.target.value, 'eeee');
+    dispatch(AuthActions.listAdminRequest({ skip: page, limit: limit, keyword: e.target.value }));
   };
 
   const deleteItem = val => {
@@ -67,7 +72,7 @@ const Admin = () => {
   };
 
   useEffect(() => {
-    dispatch(AuthActions.listAdminRequest({ skip: page, limit: limit }));
+    dispatch(AuthActions.listAdminRequest({ skip: page, limit: limit, keyword: '' }));
   }, [page]);
 
   return (
@@ -80,6 +85,12 @@ const Admin = () => {
         heading={intl.formatMessage({ id: 'delete_warning' })}
       />
       <S.buttonContainer>
+        <input
+          type="text"
+          placeholder="Search"
+          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          onChange={e => handleChange(e)}
+        />
         <S.button onClick={() => history.push(ADD_ADMIN)}>Create Admin</S.button>
       </S.buttonContainer>
       <S.table className="table">
@@ -92,14 +103,14 @@ const Admin = () => {
         </thead>
 
         <tbody className="table-body">
-          {getAdminList.map(x => (
+          {getAdminList?.map(x => (
             <S.tr>
-              <S.td>{x.firstName}</S.td>
-              <S.td>{x.lastName}</S.td>
-              <S.td>{x._id}</S.td>
-              <S.td>{x.email}</S.td>
+              <S.td>{x?.firstName}</S.td>
+              <S.td>{x?.lastName}</S.td>
+              <S.td>{x?.company}</S.td>
+              <S.td>{x?.email}</S.td>
               <S.td>
-                {x.status ? (
+                {x?.status ? (
                   <>
                     <MdVerified style={{ color: 'green' }} />
                   </>
@@ -110,7 +121,7 @@ const Admin = () => {
                 )}
               </S.td>
               <S.td>
-                {x.isVerified ? (
+                {x?.isVerified ? (
                   <>
                     <MdVerified style={{ color: 'green' }} />
                   </>
@@ -120,7 +131,7 @@ const Admin = () => {
                   </>
                 )}
               </S.td>
-              <S.td>{x.date}</S.td>
+              <S.td>{x?.date}</S.td>
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} color={'#2196f3'} size={18} onClick={() => editAdmin(x)} />
