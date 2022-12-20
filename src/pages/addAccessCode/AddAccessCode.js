@@ -13,18 +13,12 @@ import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 import { ACCESSCODES } from 'routes/routes';
 
-//Modal
-import LoaderModal from 'components/loaderModal/LoaderModal';
-import Loader from 'components/loader/Loader';
-
 const AddAccessCode = props => {
   const intl = useIntl();
   const history = useHistory();
   const dispatch = useDispatch();
   const editData = props?.location?.state;
   console.log('editData', editData);
-
-  const loading = useSelector(state => state.auth.loading);
 
   const [companyIds, setCompanyIds] = useState(editData ? editData.companyId : '');
 
@@ -179,9 +173,6 @@ const AddAccessCode = props => {
           )}
         </Formik>
       </S.FormContainer>
-      <LoaderModal show={loading} closeModal={loading === false}>
-        <Loader loading={loading} />
-      </LoaderModal>
     </Layout>
   );
 };
