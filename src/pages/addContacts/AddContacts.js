@@ -12,10 +12,16 @@ import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 import { CONTACT_DETAILS } from '../../routes/routes';
 
+//Modal
+import LoaderModal from 'components/loaderModal/LoaderModal';
+import Loader from 'components/loader/Loader';
+
 const AddContacts = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
   const history = useHistory();
+
+  const loading = useSelector(state => state.auth.loading);
 
   const getOneContact = useSelector(state => state.auth.getOneContact);
   console.log('getOneContact:', getOneContact);
@@ -144,6 +150,9 @@ const AddContacts = props => {
           )}
         </Formik>
       </S.FormContainer>
+      <LoaderModal show={loading} closeModal={loading === false}>
+        <Loader loading={loading} />
+      </LoaderModal>
     </Layout>
   );
 };

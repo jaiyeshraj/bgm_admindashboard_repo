@@ -21,7 +21,7 @@ const Users = () => {
   const history = useHistory();
   const dispatch = useDispatch();
 
-  const names = ['First Name', 'Last Name', 'Department', 'AccessCode', 'Email', 'Status', 'Active', 'IsLogin ', 'Actions', 'logout'];
+  const names = ['First Name', 'Last Name', 'Department', 'AccessCode', 'Email', 'Active', 'IsLogin ', 'Actions', 'logout'];
   const [page, setPage] = useState(1);
   const limit = 10;
 

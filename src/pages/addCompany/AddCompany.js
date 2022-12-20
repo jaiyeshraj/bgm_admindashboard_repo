@@ -14,6 +14,10 @@ import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 import UploadImage from 'assets/images/uploadImg.svg';
 
+//Modal
+import LoaderModal from 'components/loaderModal/LoaderModal';
+import Loader from 'components/loader/Loader';
+
 //ROUTES
 import { COMPANY } from '../../routes/routes';
 
@@ -23,6 +27,8 @@ const AddCompany = props => {
   const dispatch = useDispatch();
   const editData = props?.location?.state;
   console.log('editData :', editData);
+
+  const loading = useSelector(state => state.auth.loading);
 
   const [status, setStatus] = useState(editData ? editData?.status : status);
 
@@ -226,6 +232,9 @@ const AddCompany = props => {
           )}
         </Formik>
       </S.FormContainer>
+      <LoaderModal show={loading} closeModal={loading === false}>
+        <Loader loading={loading} />
+      </LoaderModal>
     </Layout>
   );
 };

@@ -12,6 +12,10 @@ import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
 
+//Modal
+import LoaderModal from 'components/loaderModal/LoaderModal';
+import Loader from 'components/loader/Loader';
+
 //ROUTES
 import { DEPARTMENT } from '../../routes/routes';
 
@@ -21,6 +25,8 @@ const AddDepartment = props => {
   const dispatch = useDispatch();
   const [companyIds, setCompanyIds] = useState('');
   console.log('companyIds', companyIds);
+
+  const loading = useSelector(state => state.auth.loading);
 
   const [status, setStatus] = useState(editData ? editData?.status : status);
 
@@ -195,6 +201,9 @@ const AddDepartment = props => {
           )}
         </Formik>
       </S.FormContainer>
+      <LoaderModal show={loading} closeModal={loading === false}>
+        <Loader loading={loading} />
+      </LoaderModal>
     </Layout>
   );
 };

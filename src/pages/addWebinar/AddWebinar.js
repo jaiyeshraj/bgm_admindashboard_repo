@@ -17,6 +17,10 @@ import UploadImage from 'assets/images/uploadImg.svg';
 import * as AuthActions from 'redux/auth/auth.actions';
 import moment from 'moment';
 
+//Modal
+import LoaderModal from 'components/loaderModal/LoaderModal';
+import Loader from 'components/loader/Loader';
+
 //ROUTES
 import { WEBINAR } from '../../routes/routes';
 
@@ -24,6 +28,8 @@ const AddWebinar = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
   const history = useHistory();
+
+  const loading = useSelector(state => state.auth.loading);
 
   const editData = props?.location?.state;
   console.log(editData, 'webdata');
@@ -362,6 +368,9 @@ const AddWebinar = props => {
           )}
         </Formik>
       </S.FormContainer>
+      <LoaderModal show={loading} closeModal={loading === false}>
+        <Loader loading={loading} />
+      </LoaderModal>
     </Layout>
   );
 };

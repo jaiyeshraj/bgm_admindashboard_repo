@@ -9,6 +9,10 @@ import { useHistory } from 'react-router-dom';
 
 import UploadVideoImage from 'assets/images/videoIcon.png';
 
+//Modal
+import LoaderModal from 'components/loaderModal/LoaderModal';
+import Loader from 'components/loader/Loader';
+
 //component
 import Layout from 'components/layout/Layout';
 import { Formik } from 'formik';
@@ -24,6 +28,8 @@ const AddVideos = props => {
   const intl = useIntl();
   const dispatch = useDispatch();
   const history = useHistory();
+
+  const loading = useSelector(state => state.auth.loading);
 
   const editData = props?.location?.state;
   console.log(editData, 'SHGDX');
@@ -147,11 +153,13 @@ const AddVideos = props => {
               <S.Head>Upload Video:</S.Head>
               <S.UploadContent onClick={() => videoUploader.current.click()}>
                 <S.UploadContentVideo alt="image" src={editData ? getImageUrl(editData?.image) : UploadVideoImage} />
+
                 <S.UploadContentVideoPlayer
                   style={uploadVideo && uploadVideo.length ? { display: 'block' } : { display: 'none' }}
                   ref={uploadedVideo}
                   alt="video"
                 />
+
                 <input hidden type="file" name="file" onChange={e => onChangefunc(e)} ref={videoUploader} />
               </S.UploadContent>
 
@@ -162,6 +170,9 @@ const AddVideos = props => {
           )}
         </Formik>
       </S.FormContainer>
+      <LoaderModal show={loading} closeModal={loading === false}>
+        <Loader loading={loading} />
+      </LoaderModal>
     </Layout>
   );
 };
