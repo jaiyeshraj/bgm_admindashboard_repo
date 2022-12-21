@@ -24,8 +24,8 @@ const Company = () => {
   const limit = 30;
 
   const totalCompanyCount = useSelector(state => state.auth.getCompanyList);
-  const totalPages_pre = totalCompanyCount.totalCount / limit;
-  const totalPages = totalCompanyCount.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalCompanyCount?.totalCount / limit;
+  const totalPages = totalCompanyCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
   console.log('getCompanyList', getCompanyList);

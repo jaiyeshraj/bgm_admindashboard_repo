@@ -23,8 +23,8 @@ const AccessCodes = () => {
   const limit = 10;
 
   const totalAccessCount = useSelector(state => state.auth.listAccess);
-  const totalPages_pre = totalAccessCount / limit;
-  const totalPages = totalAccessCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalAccessCount?.totalAccessCodes / limit;
+  const totalPages = totalAccessCount?.totalAccessCodes % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const listAccess = useSelector(state => state.auth.listAccess);
   console.log('listAccess', listAccess);
@@ -80,7 +80,7 @@ const AccessCodes = () => {
         </thead>
 
         <tbody className="table-body">
-          {listAccess?.map(access => (
+          {listAccess?.data?.map(access => (
             <S.tr>
               <S.td>{access.companyName}</S.td>
               <S.td>{access.departmentName}</S.td>
