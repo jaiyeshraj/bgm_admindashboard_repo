@@ -25,7 +25,7 @@ const Article = () => {
   const [page, setPage] = useState(1);
   const limit = 10;
 
-  const totalArticleCount = useSelector(state => state.auth.getCompanyList);
+  const totalArticleCount = useSelector(state => state.auth.getArticleList);
   const totalPages_pre = totalArticleCount?.totalCount / limit;
   const totalPages = totalArticleCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
