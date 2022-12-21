@@ -131,7 +131,7 @@ const Webinar = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 10} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 3} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

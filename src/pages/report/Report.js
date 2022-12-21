@@ -56,7 +56,7 @@ const Report = () => {
         <tbody className="table-body"></tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 10} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

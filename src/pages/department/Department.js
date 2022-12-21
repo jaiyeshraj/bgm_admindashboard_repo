@@ -24,7 +24,8 @@ const Department = () => {
   const history = useHistory();
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
-  const limit = 10;
+
+  const limit = 30;
 
   const [show, setShow] = useState(false);
 
@@ -37,8 +38,8 @@ const Department = () => {
   const [companyIds, setCompanyIds] = useState('');
 
   const totalDepartmentCount = useSelector(state => state.auth.getDepartmentList);
-  const totalPages_pre = totalDepartmentCount / limit;
-  const totalPages = totalDepartmentCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalDepartmentCount?.totalCount / limit;
+  const totalPages = totalDepartmentCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   useEffect(() => {
     dispatch(AuthActions.listAllCompanyRequest());
@@ -148,7 +149,7 @@ const Department = () => {
             ))}
           </S.tr>
         </thead>
-        {getDeptList?.map(x => (
+        {getDeptList?.data?.map(x => (
           <S.tr>
             <S.td>{x.name}</S.td>
 
@@ -182,8 +183,9 @@ const Department = () => {
         ))}
         <tbody className="table-body"></tbody>
       </S.table>
+
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 10} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );
