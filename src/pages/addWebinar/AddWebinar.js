@@ -97,9 +97,9 @@ const AddWebinar = props => {
   };
 
   const handledelete = ind => {
-    const deleteVal = [...contentVal];
+    const deleteVal = [...val];
     deleteVal.splice(ind, 1);
-    setContentVal(deleteVal);
+    setVal(deleteVal);
   };
 
   const initialValues = {
