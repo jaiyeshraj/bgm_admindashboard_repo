@@ -82,9 +82,6 @@ const AddContacts = props => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_contact' })}>
-      <S.Heading>
-        <TranslationMessage id="heading.contact" />
-      </S.Heading>
       <S.FormContainer>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (

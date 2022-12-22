@@ -248,9 +248,6 @@ const AddWebinar = props => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'add_webinar' })}>
-      <S.Heading>
-        <TranslationMessage id="heading.webinar" />
-      </S.Heading>
       <S.FormContainer>
         <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (

@@ -20,8 +20,8 @@ const VideoView = () => {
   const videoViewist = useSelector(state => state.auth.videoViewist);
 
   const totalViewsCount = useSelector(state => state.auth.videoViewist);
-  const totalPages_pre = totalViewsCount / limit;
-  const totalPages = totalViewsCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalViewsCount?.totalCount / limit;
+  const totalPages = totalViewsCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   useEffect(() => {
     dispatch(AuthActions.videoViewRequest({ skip: page, limit: limit }));
@@ -43,7 +43,7 @@ const VideoView = () => {
             ))}
           </S.tr>
         </thead>
-        {videoViewist?.map(x => (
+        {videoViewist?.data?.map(x => (
           <S.tr>
             <S.td>{x.title}</S.td>
             <S.td>{x.videoDuration}</S.td>

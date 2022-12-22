@@ -25,8 +25,8 @@ const Videos = () => {
   const names = ['First Name', 'Last Name', 'Title', 'Video', 'Date', 'Actions'];
 
   const totalVideoCount = useSelector(state => state.auth.getVideoList);
-  const totalPages_pre = totalVideoCount / limit;
-  const totalPages = totalVideoCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalVideoCount?.totalCount / limit;
+  const totalPages = totalVideoCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const [show, setShow] = useState(false);
 
@@ -103,7 +103,7 @@ const Videos = () => {
         </thead>
 
         <tbody className="table-body">
-          {getVideoList.map(x => (
+          {getVideoList?.data?.map(x => (
             <S.tr>
               <S.td>{x.uploaderFirstName}</S.td>
               <S.td>{x.uploaderLastName}</S.td>

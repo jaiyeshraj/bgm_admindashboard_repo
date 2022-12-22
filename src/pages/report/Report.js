@@ -17,11 +17,11 @@ const Report = () => {
   const allReportList = useSelector(state => state.auth.allReportList);
 
   const [page, setPage] = useState(1);
-  const limit = 10;
+  const limit = 15;
 
   const totalReportCount = useSelector(state => state.auth.videoViewist);
-  const totalPages_pre = totalReportCount / limit;
-  const totalPages = totalReportCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalReportCount?.totalCount / limit;
+  const totalPages = totalReportCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   useEffect(() => {
     dispatch(AuthActions.getAllReportRequest({ skip: page, limit: limit }));
@@ -43,7 +43,7 @@ const Report = () => {
             ))}
           </S.tr>
         </thead>
-        {allReportList?.map(x => (
+        {allReportList?.data?.map(x => (
           <S.tr>
             <S.td>{x.senderCompany}</S.td>
             <S.td>{x.senderDepartment}</S.td>

@@ -121,9 +121,6 @@ const AddVideos = props => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_Video' })}>
-      <S.Heading>
-        <TranslationMessage id="heading.video" />
-      </S.Heading>
       <S.FormContainer>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (

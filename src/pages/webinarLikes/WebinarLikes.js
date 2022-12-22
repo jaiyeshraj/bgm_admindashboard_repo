@@ -20,8 +20,8 @@ const WebinarLikes = () => {
   console.log(weblikeList, 'weblikeList');
 
   const totalLikesCount = useSelector(state => state.auth.weblikeList);
-  const totalPages_pre = totalLikesCount / limit;
-  const totalPages = totalLikesCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalLikesCount?.totalCount / limit;
+  const totalPages = totalLikesCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   useEffect(() => {
     dispatch(AuthActions.likeWebRequest({ skip: page, limit: limit, keyword: '' }));
@@ -56,7 +56,7 @@ const WebinarLikes = () => {
             ))}
           </S.tr>
         </thead>
-        {weblikeList?.map(likes => (
+        {weblikeList?.data?.map(likes => (
           <S.tr>
             <S.td>{likes.title}</S.td>
             <S.td>{moment(likes.createdAt).format('MM/DD/YYYY')}</S.td>

@@ -19,8 +19,8 @@ const ActiveCodes = () => {
   const activeCodeList = useSelector(state => state.auth.activeCodeList);
 
   const totalCodesCount = useSelector(state => state.auth.activeCodeList);
-  const totalPages_pre = totalCodesCount / limit;
-  const totalPages = totalCodesCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalCodesCount?.totalCount / limit;
+  const totalPages = totalCodesCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   useEffect(() => {
     dispatch(AuthActions.activeCodeRequest({ skip: page, limit: limit }));
@@ -42,7 +42,7 @@ const ActiveCodes = () => {
             ))}
           </S.tr>
         </thead>
-        {activeCodeList?.map(code => (
+        {activeCodeList?.data?.map(code => (
           <S.tr>
             <S.td>{code.company}</S.td>
             <S.td>{code.firstName}</S.td>

@@ -78,6 +78,13 @@ const Users = () => {
     setPage(Number(value));
   };
 
+  // function doupload() {
+  //   let data = document.getElementById('file').files[0];
+  //   let entry = document.getElementById('file').files[0];
+  //   console.log('doupload', entry, data);
+
+  //   location.reload();
+  // }
   useEffect(() => {
     dispatch(AuthActions.listUserRequest({ skip: page, limit: limit, keyword: '' }));
   }, [page]);
@@ -100,6 +107,11 @@ const Users = () => {
           style={{ marginTop: '48px', border: '1px solid black', padding: '6px', borderRadius: '6px', width: '20%' }}
           onChange={() => {}}
         />
+        <input type="file" id="myFile" style={{ marginTop: '48px', padding: '8px', width: '20%' }} name="filename"></input>
+
+        {/* <S.button type="submit" onClick={doupload()}>
+          Import
+        </S.button> */}
         <S.button onClick={() => history.push(ADD_USER)}>Add User</S.button>
       </S.buttonContainer>
       <S.table className="table">

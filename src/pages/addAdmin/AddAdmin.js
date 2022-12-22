@@ -128,9 +128,6 @@ const AddAdmin = props => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_Admin' })}>
-      <S.Heading>
-        <TranslationMessage id="heading.admin" />
-      </S.Heading>
       <S.FormContainer>
         <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (
