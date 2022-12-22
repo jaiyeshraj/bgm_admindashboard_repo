@@ -88,3 +88,9 @@ export const dropInputContainer = styled.div`
   color: black;
   margin: 20px 0px;
 `;
+export const Head = styled.h1`
+  font-size: 18px;
+  font-family: Inter;
+  font-weight: 100;
+  color: black;
+`;

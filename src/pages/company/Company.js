@@ -21,7 +21,7 @@ const Company = () => {
   const history = useHistory();
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
-  const limit = 30;
+  const limit = 10;
 
   const totalCompanyCount = useSelector(state => state.auth.getCompanyList);
   const totalPages_pre = totalCompanyCount?.totalCount / limit;
@@ -140,7 +140,7 @@ const Company = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 3} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 30} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

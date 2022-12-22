@@ -138,7 +138,7 @@ const AddAdmin = props => {
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>First Name:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', fontSize: '16px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"
                   name="firstName"
                   value={values.firstName}
@@ -151,7 +151,7 @@ const AddAdmin = props => {
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Last Name:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px', fontSize: '16px' }}
                   type="text"
                   name="lastName"
                   value={values.lastName}
@@ -165,7 +165,7 @@ const AddAdmin = props => {
                 {!editData && <S.Head style={{ color: '#000' }}>Email:</S.Head>}
                 {!editData && (
                   <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    style={{ borderRadius: '8px', border: '1px solid grey', fontSize: '16px', width: '70%', padding: '12px 12px' }}
                     type="email"
                     name="email"
                     value={values.email}
@@ -180,7 +180,7 @@ const AddAdmin = props => {
                 {!editData && <S.Head style={{ color: '#000' }}>Password:</S.Head>}
                 {!editData && (
                   <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px', fontSize: '16px' }}
                     type="password"
                     name="password"
                     value={values.password}
@@ -202,7 +202,7 @@ const AddAdmin = props => {
                     onChange={e => {
                       setCompanyIds(e.target.value);
                     }}
-                    style={{ padding: '8px', borderRadius: '6px' }}
+                    style={{ padding: '8px', borderRadius: '6px', fontSize: '16px' }}
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (

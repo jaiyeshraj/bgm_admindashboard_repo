@@ -23,8 +23,8 @@ const AccessCodes = () => {
   const limit = 10;
 
   const totalAccessCount = useSelector(state => state.auth.listAccess);
-  const totalPages_pre = totalAccessCount?.totalAccessCodes / limit;
-  const totalPages = totalAccessCount?.totalAccessCodes % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalAccessCount?.totalCount / limit;
+  const totalPages = totalAccessCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const listAccess = useSelector(state => state.auth.listAccess);
   console.log('listAccess', listAccess);
@@ -53,9 +53,6 @@ const AccessCodes = () => {
   }, [page]);
 
   const exportCodes = id => {
-    // const functionStateUpdate = () => {
-    //   dispatch(AuthActions.listUserRequest());
-    // };
     dispatch(
       AuthActions.exportCodesRequest({
         data: {
@@ -68,6 +65,12 @@ const AccessCodes = () => {
   return (
     <Layout heading={intl.formatMessage({ id: 'accesscodes' })}>
       <S.buttonContainer>
+        <input
+          type="text"
+          placeholder="Search"
+          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          onChange={e => handleChange(e)}
+        />
         <S.button onClick={() => history.push(ADD_ACCESS_CODE)}>Add Access Code</S.button>
       </S.buttonContainer>
       <S.table className="table">
@@ -111,7 +114,7 @@ const AccessCodes = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 3} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 30} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

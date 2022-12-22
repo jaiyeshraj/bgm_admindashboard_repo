@@ -25,7 +25,7 @@ const Department = () => {
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
 
-  const limit = 30;
+  const limit = 10;
 
   const [show, setShow] = useState(false);
 
@@ -185,7 +185,7 @@ const Department = () => {
       </S.table>
 
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 30} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

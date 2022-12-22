@@ -131,7 +131,7 @@ const AddVideos = props => {
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Video Title:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', fontSize: '16px', padding: '12px 12px' }}
                   type="text"
                   name="title"
                   value={values.title}

@@ -97,6 +97,7 @@ export const DatePickerWrapperStyles = createGlobalStyle`
       padding: 8px;
       border-radius: 8px;
     border: 1px solid grey;
+    font-size: 16px;
     }
 }
 `;

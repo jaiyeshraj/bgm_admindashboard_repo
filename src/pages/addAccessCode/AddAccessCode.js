@@ -115,7 +115,7 @@ const AddAccessCode = props => {
                       console.log(e.target.value);
                       setCompanyIds(e.target.value);
                     }}
-                    style={{ padding: '8px', borderRadius: '6px', width: '50%' }}
+                    style={{ padding: '8px', borderRadius: '6px', fontSize: '16px', width: '70%' }}
                   >
                     <option value="">Select company</option>
                     {allCompanyList?.map(opt => (
@@ -138,7 +138,7 @@ const AddAccessCode = props => {
                       console.log(e.target.value);
                       setDepartmentIds(e.target.value);
                     }}
-                    style={{ padding: '8px', borderRadius: '6px', width: '50%' }}
+                    style={{ padding: '8px', fontSize: '16px', borderRadius: '6px', width: '70%' }}
                   >
                     <option value="">Select Department</option>
                     {allDepartmentList?.map(opt => (
@@ -154,7 +154,7 @@ const AddAccessCode = props => {
                   <TranslationMessage id="code_required" />
                 </S.Title>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', fontSize: '16px', border: '1px solid grey', width: '50%', padding: '12px 12px' }}
                   type="number"
                   name="length"
                   value={values.length}

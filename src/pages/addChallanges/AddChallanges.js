@@ -91,7 +91,7 @@ const AddChallanges = props => {
                   <TranslationMessage id="type" />
                 </S.Title>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', fontSize: '16px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
                   type="text"
                   name="type"
                   value="Steps"
@@ -102,7 +102,7 @@ const AddChallanges = props => {
                   <TranslationMessage id="target_steps" />
                 </S.Title>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px', fontSize: '16px' }}
                   type="number"
                   name="targetSteps"
                   value={values.targetSteps}

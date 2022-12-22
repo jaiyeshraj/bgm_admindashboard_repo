@@ -124,7 +124,7 @@ const AddDepartment = props => {
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Department Name:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px', fontSize: '16px' }}
                   type="text"
                   name="name"
                   error={errors.name}
@@ -138,7 +138,7 @@ const AddDepartment = props => {
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Department Code:</S.Head>
                 <input
-                  style={{ border: '1px solid grey', width: '70%', borderRadius: '8px', padding: '12px 12px' }}
+                  style={{ border: '1px solid grey', width: '70%', fontSize: '16px', borderRadius: '8px', padding: '12px 12px' }}
                   type="text"
                   name="departmentCode"
                   value={values.departmentCode}
@@ -156,7 +156,7 @@ const AddDepartment = props => {
                   <select
                     name="companyId"
                     value={companyIds}
-                    style={{ padding: '8px', borderRadius: '6px' }}
+                    style={{ padding: '8px', borderRadius: '6px', fontSize: '16px' }}
                     onChange={e => {
                       console.log(e.target.value);
                       setCompanyIds(e.target.value);
@@ -173,7 +173,7 @@ const AddDepartment = props => {
               </S.dropInputContainer>
               {editData && (
                 <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Status</S.Head>
+                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
                   <div>
                     <S.checkBoxWrapper>
                       <S.checkBox

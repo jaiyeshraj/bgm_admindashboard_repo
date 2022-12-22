@@ -242,7 +242,7 @@ const AddArticle = props => {
         </S.uploadContent>
         <button
           type="button"
-          style={{ padding: '6px', marginBottom: '8px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
+          style={{ padding: '6px', margin: '8px 0px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
           onClick={() => handledelete(key)}
         >
           Remove
@@ -254,10 +254,15 @@ const AddArticle = props => {
   const paragraphSkeleton = (key, value) => {
     return (
       <div>
-        <TextArea type="text" value={value} onChange={e => handleTxtChange(e, key)} />
+        <TextArea
+          type="text"
+          value={value}
+          style={{ border: '1px solid grey', width: '70%', fontSize: '16px' }}
+          onChange={e => handleTxtChange(e, key)}
+        />
         <button
           type="button"
-          style={{ padding: '6px', marginBottom: '8px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
+          style={{ padding: '6px', margin: '8px 0px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
           onClick={() => handledelete(key)}
         >
           Remove
@@ -279,6 +284,7 @@ const AddArticle = props => {
             padding: '12px 12px',
             marginRight: '8px',
             marginBottom: '8px',
+            fontSize: '16px',
           }}
           onChange={e => handleTxtChange(e, key)}
         ></input>
@@ -320,7 +326,7 @@ const AddArticle = props => {
               <S.EditInputContainer>
                 <S.head style={{ color: 'black' }}>Title:</S.head>
                 <input
-                  style={{ borderRadius: '8px', width: '70%', padding: '12px 12px', border: '1px solid grey' }}
+                  style={{ borderRadius: '8px', width: '70%', padding: '12px 12px', border: '1px solid grey', fontSize: '16px' }}
                   type="text"
                   name="title"
                   error={errors.title}
@@ -333,7 +339,7 @@ const AddArticle = props => {
               <S.EditInputContainer>
                 <S.head style={{ color: 'black' }}>Written By:</S.head>
                 <input
-                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px', fontSize: '16px' }}
                   type="text"
                   name="writtenBy"
                   value={values.writtenBy}
@@ -365,6 +371,7 @@ const AddArticle = props => {
                     borderRadius: '6px',
                     border: 'none',
                     marginRight: '16px',
+                    fontSize: '16px',
                   }}
                   onClick={() => handleAdd()}
                 >
@@ -380,6 +387,7 @@ const AddArticle = props => {
                     borderRadius: '6px',
                     border: 'none',
                     marginRight: '16px',
+                    fontSize: '16px',
                   }}
                   onClick={() => handleAdd('paragraph')}
                 >
@@ -387,7 +395,15 @@ const AddArticle = props => {
                 </button>
                 <button
                   type="button"
-                  style={{ padding: '8px', marginBottom: '8px', background: '#7ad97a', color: '#181616', borderRadius: '6px', border: 'none' }}
+                  style={{
+                    padding: '8px',
+                    marginBottom: '8px',
+                    background: '#7ad97a',
+                    color: '#181616',
+                    borderRadius: '6px',
+                    border: 'none',
+                    fontSize: '16px',
+                  }}
                   onClick={() => handleAdd('image')}
                 >
                   Add Image
