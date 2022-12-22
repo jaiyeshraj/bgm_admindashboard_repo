@@ -149,16 +149,14 @@ const AddCompany = props => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_company' })}>
-      <S.Heading>
-        <TranslationMessage id="heading.company" />
-      </S.Heading>
       <S.FormContainer>
         <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, errors, values }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
+                <S.Head>Company Name:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px', fontSize: '16px' }}
                   type="text"
                   name="name"
                   value={values.name}
@@ -169,8 +167,9 @@ const AddCompany = props => {
                 <S.ErrorMessage>{errors.name}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
+                <S.Head>Company Code:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px', fontSize: '16px' }}
                   type="text"
                   name="companyCode"
                   error={errors.companyCode}
@@ -187,9 +186,16 @@ const AddCompany = props => {
               </S.UploadContent>
 
               <S.EditInputContainer>
-                <S.Head style={{ color: '#000' }}>Choose Color Code</S.Head>
+                <S.Head style={{ color: '#000' }}>Choose Color Code:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '20%', padding: '12px 12px', marginBottom: '12px' }}
+                  style={{
+                    borderRadius: '8px',
+                    border: '1px solid grey',
+                    width: '20%',
+                    padding: '12px 12px',
+                    marginBottom: '12px',
+                    fontSize: '16px',
+                  }}
                   type="text"
                   name="colorCode"
                   value={background}

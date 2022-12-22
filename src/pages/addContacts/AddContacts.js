@@ -95,7 +95,7 @@ const AddContacts = props => {
                 </S.LabelDiv>
                 <S.FormInput>
                   <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', fontSize: '16px', padding: '12px 12px' }}
                     type="email"
                     name="email"
                     value={values.email}
@@ -112,7 +112,7 @@ const AddContacts = props => {
                 </S.LabelDiv>
                 <S.FormInput>
                   <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    style={{ borderRadius: '8px', fontSize: '16px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                     type="text"
                     name="phone"
                     value={values.phone}
@@ -129,7 +129,7 @@ const AddContacts = props => {
                 </S.LabelDiv>
                 <S.FormInput>
                   <input
-                    style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                    style={{ borderRadius: '8px', border: '1px solid grey', fontSize: '16px', width: '70%', padding: '12px 12px' }}
                     type="url"
                     name="website"
                     value={values.website}

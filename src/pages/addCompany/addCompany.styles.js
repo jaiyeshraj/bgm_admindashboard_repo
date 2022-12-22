@@ -63,6 +63,7 @@ export const Head = styled.h1`
   font-size: 18px;
   font-family: Inter;
   font-weight: 100;
+  color: black;
 `;
 export const EditInnerContainer = styled.div`
   // width: 370px;

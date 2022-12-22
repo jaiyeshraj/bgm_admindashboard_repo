@@ -24,8 +24,8 @@ const Company = () => {
   const limit = 10;
 
   const totalCompanyCount = useSelector(state => state.auth.getCompanyList);
-  const totalPages_pre = totalCompanyCount / limit;
-  const totalPages = totalCompanyCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalCompanyCount?.totalCount / limit;
+  const totalPages = totalCompanyCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const getCompanyList = useSelector(state => state.auth.getCompanyList);
   console.log('getCompanyList', getCompanyList);
@@ -104,7 +104,7 @@ const Company = () => {
         </thead>
 
         <tbody className="table-body">
-          {getCompanyList?.map(x => (
+          {getCompanyList?.data?.map(x => (
             <S.tr>
               <S.td>{x.name}</S.td>
               <S.td>
@@ -140,7 +140,7 @@ const Company = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 10} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 30} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

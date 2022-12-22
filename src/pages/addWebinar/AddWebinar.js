@@ -97,9 +97,9 @@ const AddWebinar = props => {
   };
 
   const handledelete = ind => {
-    const deleteVal = [...contentVal];
+    const deleteVal = [...val];
     deleteVal.splice(ind, 1);
-    setContentVal(deleteVal);
+    setVal(deleteVal);
   };
 
   const initialValues = {
@@ -200,6 +200,7 @@ const AddWebinar = props => {
             padding: '12px 12px',
             marginRight: '8px',
             marginBottom: '8px',
+            fontSize: '16px',
           }}
           onChange={e => handleContentChange(e, key)}
         ></input>
@@ -217,8 +218,17 @@ const AddWebinar = props => {
   const paragraphSkeleton = (key, value) => {
     return (
       <div>
-        <TextArea type="text" value={value} onChange={e => handleContentChange(e, key)} />
-        <button type="button" onClick={() => handleContentDelete(key)}>
+        <TextArea
+          type="text"
+          value={value}
+          style={{ border: '1px solid grey', width: '70%', fontSize: '16px' }}
+          onChange={e => handleContentChange(e, key)}
+        />
+        <button
+          type="button"
+          style={{ padding: '6px', margin: '8px 0px', background: '#e52929', color: 'white', borderRadius: '6px', border: 'none' }}
+          onClick={() => handleContentDelete(key)}
+        >
           Remove
         </button>
       </div>
@@ -255,7 +265,7 @@ const AddWebinar = props => {
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Title:</S.head>
                 <input
-                  style={{ padding: '12px 12px', borderRadius: '8px', width: '70%', border: '1px solid grey' }}
+                  style={{ padding: '12px 12px', borderRadius: '8px', width: '70%', border: '1px solid grey', fontSize: '16px' }}
                   type="text"
                   name="title"
                   error={errors.title}
@@ -268,7 +278,7 @@ const AddWebinar = props => {
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Webinar Link:</S.head>
                 <input
-                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', width: '70%', border: '1px solid grey', padding: '12px 12px', fontSize: '16px' }}
                   type="url"
                   name="link"
                   value={values.link}
@@ -302,7 +312,15 @@ const AddWebinar = props => {
               <S.editInputContainers>
                 <button
                   type="button"
-                  style={{ padding: '8px', marginBottom: '8px', background: '#7ad97a', color: '#181616', borderRadius: '6px', border: 'none' }}
+                  style={{
+                    padding: '8px',
+                    marginBottom: '8px',
+                    background: '#7ad97a',
+                    color: '#181616',
+                    borderRadius: '6px',
+                    border: 'none',
+                    fontSize: '16px',
+                  }}
                   onClick={() => handleAdd()}
                 >
                   Add Speakers
@@ -320,6 +338,7 @@ const AddWebinar = props => {
                           padding: '12px 12px',
                           marginRight: '8px',
                           marginBottom: '8px',
+                          fontSize: '16px',
                         }}
                         onChange={e => handleSpkChange(e, i)}
                       />
@@ -345,6 +364,7 @@ const AddWebinar = props => {
                     borderRadius: '6px',
                     border: 'none',
                     marginRight: '16px',
+                    fontSize: '16px',
                   }}
                   onClick={() => handleContentAdd()}
                 >
@@ -352,7 +372,15 @@ const AddWebinar = props => {
                 </button>
                 <button
                   type="button"
-                  style={{ padding: '8px', marginBottom: '8px', background: '#7ad97a', color: '#181616', borderRadius: '6px', border: 'none' }}
+                  style={{
+                    padding: '8px',
+                    marginBottom: '8px',
+                    background: '#7ad97a',
+                    color: '#181616',
+                    borderRadius: '6px',
+                    border: 'none',
+                    fontSize: '16px',
+                  }}
                   onClick={() => handleContentAdd('paragraph')}
                 >
                   Add Paragraph

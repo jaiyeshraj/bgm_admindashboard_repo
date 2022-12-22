@@ -104,8 +104,9 @@ const AddUser = props => {
           {({ handleSubmit, handleChange, values, errors }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
+                <S.Head>First Name:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', fontSize: '16px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
                   type="text"
                   name="firstName"
                   value={values.firstName}
@@ -116,8 +117,9 @@ const AddUser = props => {
                 <S.ErrorMessage>{errors.firstName}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
+                <S.Head>Last Name:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', border: '1px solid grey', fontSize: '16px', width: '70%', padding: '12px 12px' }}
                   type="text"
                   name="lastName"
                   value={values.lastName}
@@ -128,8 +130,9 @@ const AddUser = props => {
                 <S.ErrorMessage>{errors.lastName}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
+                <S.Head>Email:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', fontSize: '16px', padding: '12px 12px' }}
                   type="email"
                   name="email"
                   value={values.email}
@@ -140,8 +143,9 @@ const AddUser = props => {
                 <S.ErrorMessage>{errors.email}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
+                <S.Head>Access Code:</S.Head>
                 <input
-                  style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px' }}
+                  style={{ borderRadius: '8px', border: '1px solid grey', fontSize: '16px', width: '70%', padding: '12px 12px' }}
                   type="text"
                   name="accessCode"
                   value={values.accessCode}
@@ -161,9 +165,9 @@ const AddUser = props => {
                     onChange={e => {
                       setDepartmentIds(e.target.value);
                     }}
-                    style={{ padding: '8px', borderRadius: '6px', width: '50%' }}
+                    style={{ padding: '8px', borderRadius: '6px', fontSize: '16px', width: '50%' }}
                   >
-                    <option value="">Select Department</option>
+                    <option value="">Select Department:</option>
                     {DeptUsersList?.map(opt => (
                       <option selected={opt?.name === departmentIds || opt?._id === departmentIds} value={opt?._id}>
                         {opt?.name}

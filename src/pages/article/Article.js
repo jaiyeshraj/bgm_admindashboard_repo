@@ -25,9 +25,9 @@ const Article = () => {
   const [page, setPage] = useState(1);
   const limit = 10;
 
-  const totalArticleCount = useSelector(state => state.auth.getCompanyList);
-  const totalPages_pre = totalArticleCount / limit;
-  const totalPages = totalArticleCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalArticleCount = useSelector(state => state.auth.getArticleList);
+  const totalPages_pre = totalArticleCount?.totalCount / limit;
+  const totalPages = totalArticleCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const getArticleList = useSelector(state => state.auth.getArticleList);
   console.log('getArticleList', getArticleList);
@@ -105,7 +105,7 @@ const Article = () => {
         </thead>
 
         <tbody className="table-body">
-          {getArticleList?.map(article => (
+          {getArticleList?.data?.map(article => (
             <S.tr>
               <S.td>{article.writtenBy}</S.td>
               <S.td>
@@ -141,7 +141,7 @@ const Article = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 10} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 30} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );
