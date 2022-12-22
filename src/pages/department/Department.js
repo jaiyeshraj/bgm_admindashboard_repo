@@ -125,7 +125,7 @@ const Department = () => {
           <select
             name="companyId"
             value={companyIds}
-            style={{ borderRadius: '6px', padding: '8px' }}
+            style={{ borderRadius: '6px', padding: '8px', fontSize: '16px' }}
             onChange={e => {
               setCompanyIds(e.target.value);
             }}

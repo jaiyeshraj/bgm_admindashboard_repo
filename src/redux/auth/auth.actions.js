@@ -1023,6 +1023,22 @@ export const exportCodesFailure = error => ({
   payload: error,
 });
 
+// IMPORT ACCESS CODES
+export const importCodesRequest = payload => ({
+  type: AuthActionTypes.IMPORT_CODES_REQ,
+  payload: payload,
+});
+
+export const importCodesSuccess = user => ({
+  type: AuthActionTypes.IMPORT_CODES_SUC,
+  payload: user,
+});
+
+export const importCodesFailure = error => ({
+  type: AuthActionTypes.IMPORT_CODES_FAIL,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQ,

@@ -1589,6 +1589,26 @@ export function* exportCodes({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* importCodes({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.importCodes, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.importCodesSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.importCodesFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -1671,6 +1691,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.ACTIVE_CODE_REQ, getActiveCodelist),
     yield takeLatest(AuthActionTypes.VIDEO_VIEW_REQ, getVideoViewlist),
     yield takeLatest(AuthActionTypes.EXPORT_CODES_REQ, exportCodes),
+    yield takeLatest(AuthActionTypes.IMPORT_CODES_REQ, importCodes),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }

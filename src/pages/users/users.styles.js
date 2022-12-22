@@ -51,3 +51,18 @@ export const buttonContainer = styled.div`
   justify-content: space-between;
   margin: 20px 20px 30px 0px;
 `;
+export const Title = styled.h2`
+  margin-bottom: 8px;
+  font-weight: 500;
+
+  font-size: 18px;
+  color: #000;
+  &.firstTitle {
+    margin-top: -10px;
+  }
+  &.title {
+    margin-bottom: -15px;
+  }
+
+  font-family: Inter;
+`;

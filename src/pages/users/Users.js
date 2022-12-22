@@ -5,10 +5,12 @@ import Pagination from '@material-ui/lab/Pagination';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import CustomModal from 'components/modal/Modal';
+import { Grid } from '@material-ui/core';
 
 //component
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
+import TranslationMessage from 'configs/translations/TranslationMessage';
 
 //ROUTES
 import { ADD_USER } from '../../routes/routes';
@@ -25,16 +27,26 @@ const Users = () => {
   const [page, setPage] = useState(1);
   const limit = 10;
 
+  const [departmentIds, setDepartmentIds] = useState('');
+
+  const DeptUsersList = useSelector(state => state.auth.DeptUsersList);
+  console.log(DeptUsersList, 'DeptUsersList');
+
+  useEffect(() => {
+    dispatch(AuthActions.ListAllDeptUsersRequest());
+  }, []);
+
   const getUserList = useSelector(state => state.auth.getUserList);
 
   const totalUserCount = useSelector(state => state.auth.getUserList);
-  const totalPages_pre = totalUserCount / limit;
-  const totalPages = totalUserCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalUserCount?.totalCount / limit;
+  const totalPages = totalUserCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const [show, setShow] = useState(false);
 
   const handleCancel = () => setShow(false);
   const [userId, setUserId] = useState('');
+  const [excelFile, setExcelFile] = useState();
 
   const deleteItem = val => {
     setUserId(val);
@@ -78,16 +90,23 @@ const Users = () => {
     setPage(Number(value));
   };
 
-  // function doupload() {
-  //   let data = document.getElementById('file').files[0];
-  //   let entry = document.getElementById('file').files[0];
-  //   console.log('doupload', entry, data);
-
-  //   location.reload();
-  // }
   useEffect(() => {
-    dispatch(AuthActions.listUserRequest({ skip: page, limit: limit, keyword: '' }));
+    dispatch(AuthActions.listUserRequest({ skip: page, limit: limit, departmentId: departmentIds }));
   }, [page]);
+
+  useEffect(() => {
+    dispatch(AuthActions.listUserRequest({ skip: 1, limit: limit, departmentId: departmentIds }));
+    setPage(1);
+  }, [departmentIds]);
+
+  const handleFile = e => {
+    console.log(e.target.files[0], 'fileeee');
+    let files = e.target.files;
+    const formData = new FormData();
+    formData.append('files', files[0]);
+    setExcelFile(files[0]);
+    dispatch(AuthActions.importCodesRequest(formData));
+  };
 
   return (
     <Layout heading={intl.formatMessage({ id: 'users' })}>
@@ -100,18 +119,28 @@ const Users = () => {
       />
 
       <S.buttonContainer>
-        <input
-          type="text"
-          name="keyword"
-          placeholder="Search"
-          style={{ marginTop: '48px', border: '1px solid black', padding: '6px', borderRadius: '6px', width: '20%' }}
-          onChange={() => {}}
-        />
-        <input type="file" id="myFile" style={{ marginTop: '48px', padding: '8px', width: '20%' }} name="filename"></input>
+        <Grid item xs={4}>
+          <S.Title>
+            <TranslationMessage id="drop_deptId" />
+          </S.Title>
+          <select
+            name="departmentId"
+            onChange={e => {
+              setDepartmentIds(e.target.value);
+            }}
+            style={{ padding: '8px', borderRadius: '6px', fontSize: '16px', width: '50%' }}
+          >
+            <option value="">Select Department:</option>
+            {DeptUsersList?.map(opt => (
+              <option selected={opt?.name === departmentIds || opt?._id === departmentIds} value={opt?._id}>
+                {opt?.name}
+              </option>
+            ))}
+          </select>
+        </Grid>
 
-        {/* <S.button type="submit" onClick={doupload()}>
-          Import
-        </S.button> */}
+        <input type="file" id="myFile" style={{ marginTop: '48px', padding: '8px', width: '20%' }} onChange={handleFile} name="filename"></input>
+
         <S.button onClick={() => history.push(ADD_USER)}>Add User</S.button>
       </S.buttonContainer>
       <S.table className="table">
@@ -124,7 +153,7 @@ const Users = () => {
         </thead>
 
         <tbody className="table-body">
-          {getUserList.map(user => (
+          {getUserList?.data?.map(user => (
             <S.tr>
               <S.td>{user.firstName}</S.td>
 
@@ -176,7 +205,7 @@ const Users = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 10} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 0} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );
