@@ -125,7 +125,7 @@ const Department = () => {
           <select
             name="companyId"
             value={companyIds}
-            style={{ borderRadius: '6px', padding: '8px' }}
+            style={{ borderRadius: '6px', padding: '8px', fontSize: '16px' }}
             onChange={e => {
               setCompanyIds(e.target.value);
             }}
@@ -185,7 +185,7 @@ const Department = () => {
       </S.table>
 
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 30} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 0} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

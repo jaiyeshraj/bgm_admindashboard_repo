@@ -140,7 +140,7 @@ const Company = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 30} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 0} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

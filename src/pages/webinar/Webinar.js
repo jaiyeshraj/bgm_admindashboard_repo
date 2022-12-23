@@ -23,9 +23,9 @@ const Webinar = () => {
   const [page, setPage] = useState(1);
   const limit = 10;
 
-  const totalWebinarCount = useSelector(state => state.auth.getCompanyList);
-  const totalPages_pre = totalWebinarCount / limit;
-  const totalPages = totalWebinarCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalWebinarCount = useSelector(state => state.auth.getWebinarList);
+  const totalPages_pre = totalWebinarCount?.totalCount / limit;
+  const totalPages = totalWebinarCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const getWebinarList = useSelector(state => state.auth.getWebinarList);
   console.log('getWebinarList', getWebinarList);
@@ -103,7 +103,7 @@ const Webinar = () => {
         </thead>
 
         <tbody className="table-body">
-          {getWebinarList?.map(webinar => (
+          {getWebinarList?.data?.map(webinar => (
             <S.tr>
               <S.td>{webinar.uploaderFirstName}</S.td>
               <S.td>{webinar.uploaderLastName}</S.td>
@@ -131,7 +131,7 @@ const Webinar = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 3} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 0} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

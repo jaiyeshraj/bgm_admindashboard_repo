@@ -13,6 +13,7 @@ export const button = styled.button`
   padding: 8px;
   border-radius: 6px;
   font-family: 'Inter';
+  margin-top: 35px;
 `;
 export const td = styled.td`
   border: 1px solid #dddddd;
@@ -51,4 +52,19 @@ export const verifiedDiv = styled.div`
 `;
 export const Pagination = styled.div`
   margin-top: 20px;
+`;
+export const title = styled.h2`
+  margin-bottom: 8px;
+  font-weight: 500;
+
+  font-size: 18px;
+  color: #000;
+  &.firstTitle {
+    margin-top: -10px;
+  }
+  &.title {
+    margin-bottom: -15px;
+  }
+
+  font-family: Inter;
 `;

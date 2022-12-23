@@ -76,3 +76,18 @@ export const dropInputContainer = styled.div`
 export const Pagination = styled.div`
   margin-top: 20px;
 `;
+export const title = styled.h2`
+  margin-bottom: 8px;
+  font-weight: 500;
+
+  font-size: 18px;
+  color: #000;
+  &.firstTitle {
+    margin-top: -10px;
+  }
+  &.title {
+    margin-bottom: -15px;
+  }
+
+  font-family: Inter;
+`;

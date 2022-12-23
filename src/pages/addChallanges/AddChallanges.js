@@ -78,10 +78,6 @@ const AddChallanges = props => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'challenges' })}>
-      <S.Heading>
-        <TranslationMessage id="challenges" />
-      </S.Heading>
-
       <S.FormContainer>
         <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onFormSubmit}>
           {({ handleSubmit, handleChange, values, errors }) => (

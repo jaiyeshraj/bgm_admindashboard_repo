@@ -9,7 +9,6 @@ import Pagination from '@material-ui/lab/Pagination';
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import { AiOutlineEdit } from 'react-icons/ai';
-import { MdVerified, MdCancel } from 'react-icons/md';
 import { FiDownload } from 'react-icons/fi';
 
 //ROUTES
@@ -28,20 +27,16 @@ const AccessCodes = () => {
 
   const listAccess = useSelector(state => state.auth.listAccess);
   console.log('listAccess', listAccess);
-  const names = [
-    'Company Name',
-    'Department Name',
-    'Access Codes First',
-    'Access Codes Last',
-    'Access Code Count',
-    'Status',
-    'Actions',
-    'Download Codes',
-  ];
+  const names = ['Company Name', 'Department Name', 'Access Codes First', 'Access Codes Last', 'Access Code Count', 'Actions', 'Download Codes'];
 
   const changePage = (_selected, value) => {
     console.log('changePage', value);
     setPage(Number(value));
+  };
+
+  const handleChange = e => {
+    console.log(e.target.value, 'eeee');
+    dispatch(AuthActions.listAccessRequest({ skip: page, limit: limit, keyword: e.target.value }));
   };
 
   const editAccess = editData => {
@@ -49,7 +44,7 @@ const AccessCodes = () => {
   };
 
   useEffect(() => {
-    dispatch(AuthActions.listAccessRequest({ skip: page, limit: limit }));
+    dispatch(AuthActions.listAccessRequest({ skip: page, limit: limit, keyword: '' }));
   }, [page]);
 
   const exportCodes = id => {
@@ -68,7 +63,7 @@ const AccessCodes = () => {
         <input
           type="text"
           placeholder="Search"
-          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          style={{ marginTop: '35px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '25%' }}
           onChange={e => handleChange(e)}
         />
         <S.button onClick={() => history.push(ADD_ACCESS_CODE)}>Add Access Code</S.button>
@@ -90,17 +85,7 @@ const AccessCodes = () => {
               <S.td>{access.accessCodesfirst}</S.td>
               <S.td>{access.accessCodeslast}</S.td>
               <S.td>{access.accessCodeCount}</S.td>
-              <S.td>
-                {access.status ? (
-                  <>
-                    <MdVerified style={{ color: 'green' }} />
-                  </>
-                ) : (
-                  <>
-                    <MdCancel style={{ color: 'red' }} />
-                  </>
-                )}
-              </S.td>
+
               <S.td>
                 <S.ActionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editAccess(access)} />
@@ -114,7 +99,7 @@ const AccessCodes = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 30} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 0} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

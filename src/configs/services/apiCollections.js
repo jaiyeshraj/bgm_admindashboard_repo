@@ -44,13 +44,14 @@ const ApiCollections = {
   deleteAdmin: params => client.delete(`super-admin/admin/remove/${params.id}`),
   uploadVideo: params => client1.imgPost(`super-admin/videos/stream-upload?ext=mp4`, params),
   createVideo: params => client.imgPost(`super-admin/video/save`, params),
-  listVideo: params => client.get(`super-admin/video/list?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),
+  listVideo: params =>
+    client.get(`super-admin/video/list?page=${params.skip}&limit=${params.limit}&title=${params.keyword}&companyId=${params.companyId}`, params),
   getOneVideo: params => client.get(`super-admin/video/${params.id}`, params),
   editVideo: params => client.imgPut(`super-admin/video/modify/${params.id}`, params.data),
   deleteVideo: params => client.delete(`super-admin/video/remove/${params.id}`),
   getAllReport: params => client.get(`super-admin/contact/feedback/list?page=${params.skip}&limit=${params.limit}`, params),
   createAccess: params => client.imgPost(`super-admin/access-code/save`, params),
-  listAccess: params => client.get(`super-admin/access-code/list?page=${params.skip}&limit=${params.limit}`, params),
+  listAccess: params => client.get(`super-admin/access-code/list?page=${params.skip}&limit=${params.limit}&cname=${params.keyword}`, params),
   getOneAccess: params => client.get(`super-admin/access-code/${params.id}`, params),
   editAccess: params => client.imgPut(`super-admin/access-code/append/${params.id}`, params.data),
   uploadFileArticle: params => client.imgPost(`super-admin/article/upload`, params),
@@ -67,7 +68,7 @@ const ApiCollections = {
   uploadImgWeb: params => client.imgPost(`super-admin/webinar/screen-shot`, params),
   listAllUsersDept: params => client.get(`admin/user/department`, params),
   createUser: params => client.imgPost(`admin/user/save`, params),
-  listUser: params => client.get(`admin/user/list?page=${params.skip}&limit=${params.limit}`, params),
+  listUser: params => client.get(`admin/user/list?page=${params.skip}&limit=${params.limit}&departmentId=${params.departmentId}`, params),
   getOneUser: params => client.get(`admin/user/${params.id}`, params),
   editUser: params => client.imgPut(`admin/user/modify/${params.id}`, params.data),
   deleteUser: params => client.delete(`admin/user/remove/${params.id}`),
@@ -77,9 +78,14 @@ const ApiCollections = {
   getOneChallenge: params => client.get(`super-admin/challenge/${params.id}`, params),
   editChallenge: params => client.imgPut(`super-admin/challenge/modify/${params.id}`, params.data),
   likeWeblist: params => client.get(`super-admin/likes/webinar?page=${params.skip}&limit=${params.limit}&title=${params.keyword}`, params),
-  getActiveCodelist: params => client.get(`super-admin/active-code/list?page=${params.skip}&limit=${params.limit}`, params),
+  getActiveCodelist: params =>
+    client.get(
+      `super-admin/active-code/list?page=${params.skip}&limit=${params.limit}&company=${params.companyId}&department=${params.departmentId}`,
+      params
+    ),
   getVideoViewlist: params => client.get(`super-admin/videos/total-views?page=${params.skip}&limit=${params.limit}`, params),
   exportCodes: params => client.get(`super-admin/export/access-codes/${params.id}`, params),
+  importCodes: params => client.imgPost(`admin/import/user-details`, params),
 };
 
 export { FILE_BASE_URL };

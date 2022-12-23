@@ -32,14 +32,14 @@ const Admin = () => {
   console.log(getAdminList, 'getAdminList');
 
   const totalAdminCount = useSelector(state => state.auth.getAdminList);
-  const totalPages_pre = totalAdminCount / limit;
-  const totalPages = totalAdminCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
+  const totalPages_pre = totalAdminCount?.totalCount / limit;
+  const totalPages = totalAdminCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const handleCancel = () => setShow(false);
   const [adminId, setAdminId] = useState('');
   console.log(adminId, 'adminId');
 
-  const names = ['Frist Name', 'Last Name', 'Company', 'Email Address', 'Status', 'Active', 'Date', 'Actions'];
+  const names = ['Frist Name', 'Last Name', 'Company', 'Email Address', 'Is Verified', 'Date', 'Actions'];
 
   const editAdmin = editData => {
     history.push({ pathname: ADD_ADMIN, state: editData });
@@ -103,23 +103,12 @@ const Admin = () => {
         </thead>
 
         <tbody className="table-body">
-          {getAdminList?.map(x => (
+          {getAdminList?.data?.map(x => (
             <S.tr>
               <S.td>{x?.firstName}</S.td>
               <S.td>{x?.lastName}</S.td>
               <S.td>{x?.company}</S.td>
               <S.td>{x?.email}</S.td>
-              <S.td>
-                {x?.status ? (
-                  <>
-                    <MdVerified style={{ color: 'green' }} />
-                  </>
-                ) : (
-                  <>
-                    <MdCancel style={{ color: 'red' }} />
-                  </>
-                )}
-              </S.td>
               <S.td>
                 {x?.isVerified ? (
                   <>
@@ -149,7 +138,7 @@ const Admin = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 0} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

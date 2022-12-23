@@ -68,6 +68,7 @@ const INITIAL_STATE = {
   getOneAccess: [],
   editAccess: [],
   exportAccessCodes: [],
+  importAccessCodes: [],
 };
 
 /*************************************************/
@@ -404,6 +405,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         exportAccessCodes: action.payload,
+      };
+    case AuthActionTypes.IMPORT_CODES_SUC:
+      return {
+        ...state,
+        importAccessCodes: action.payload,
       };
     case AuthActionTypes.SET_TOGGLE:
       return {
