@@ -10,7 +10,6 @@ import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import { AiOutlineEdit } from 'react-icons/ai';
 import { FiDownload } from 'react-icons/fi';
-// import TranslationMessage from 'configs/translations/TranslationMessage';
 
 //ROUTES
 import { ADD_ACCESS_CODE } from '../../routes/routes';
@@ -21,14 +20,6 @@ const AccessCodes = () => {
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
   const limit = 10;
-
-  // const allCompanyList = useSelector(state => state.auth.allCompanyList);
-  // console.log(allCompanyList, 'allCompanyList');
-  // const [companyIds, setCompanyIds] = useState('');
-
-  // useEffect(() => {
-  //   dispatch(AuthActions.listAllCompanyRequest());
-  // }, []);
 
   const totalAccessCount = useSelector(state => state.auth.listAccess);
   const totalPages_pre = totalAccessCount?.totalCount / limit;
@@ -69,25 +60,6 @@ const AccessCodes = () => {
   return (
     <Layout heading={intl.formatMessage({ id: 'accesscodes' })}>
       <S.buttonContainer>
-        {/* <Grid item xs={4}>
-          <S.title>
-            <TranslationMessage id="drop_companyName" />
-          </S.title>
-          <select
-            name="companyId"
-            value={companyIds}
-            style={{ borderRadius: '6px', padding: '8px', fontSize: '16px' }}
-            onChange={e => {
-              setCompanyIds(e.target.value);
-            }}
-          >
-            {allCompanyList?.map(opt => (
-              <option selected={opt?._id === companyIds} value={opt?._id}>
-                {opt?.name}
-              </option>
-            ))}
-          </select>
-        </Grid> */}
         <input
           type="text"
           placeholder="Search"
@@ -127,7 +99,7 @@ const AccessCodes = () => {
         </tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 3} page={page} onChange={changePage} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 0} page={page} onChange={changePage} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

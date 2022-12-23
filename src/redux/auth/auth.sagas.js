@@ -1599,6 +1599,9 @@ export function* importCodes({ payload }) {
     console.log(response, 'tytttyttydsutd');
     yield put(AuthActions.importCodesSuccess(response?.data));
     yield put(AuthActions.loadingStop());
+    setTimeout(() => {
+      window.location.reload();
+    }, '1000');
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());

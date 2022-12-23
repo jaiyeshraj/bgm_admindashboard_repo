@@ -71,7 +71,7 @@ const ActiveCodes = () => {
               setCompanyIds(e.target.value);
             }}
           >
-            <option value="">Select Department</option>
+            <option value="">Select Company</option>
             {allCompanyList?.map(opt => (
               <option selected={opt?._id === companyIds} value={opt?._id}>
                 {opt?.name}
@@ -145,7 +145,7 @@ const ActiveCodes = () => {
         <tbody className="table-body"></tbody>
       </S.table>
       <S.Pagination>
-        <Pagination count={totalPages ? totalPages : 3} onChange={changePage} page={page} variant="outlined" shape="rounded" />
+        <Pagination count={totalPages ? totalPages : 0} onChange={changePage} page={page} variant="outlined" shape="rounded" />
       </S.Pagination>
     </Layout>
   );

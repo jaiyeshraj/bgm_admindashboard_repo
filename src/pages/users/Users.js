@@ -103,8 +103,9 @@ const Users = () => {
     console.log(e.target.files[0], 'fileeee');
     let files = e.target.files;
     const formData = new FormData();
-    formData.append('files', files[0]);
     setExcelFile(files[0]);
+    formData.append('files', excelFile);
+
     dispatch(AuthActions.importCodesRequest(formData));
   };
 
