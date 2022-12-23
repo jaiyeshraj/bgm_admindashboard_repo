@@ -140,13 +140,7 @@ const Users = () => {
           </select>
         </Grid>
 
-        <input
-          type="file"
-          id="myFile"
-          style={{ padding: '8px', marginTop: '48px', padding: '8px', width: '20%' }}
-          onChange={handleFile}
-          name="filename"
-        ></input>
+        <input type="file" id="myFile" style={{ padding: '8px', marginTop: '48px', width: '20%' }} onChange={handleFile} name="filename"></input>
 
         <S.button onClick={() => history.push(ADD_USER)}>Add User</S.button>
       </S.buttonContainer>
