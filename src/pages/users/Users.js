@@ -129,7 +129,7 @@ const Users = () => {
             onChange={e => {
               setDepartmentIds(e.target.value);
             }}
-            style={{ padding: '8px', borderRadius: '6px', fontSize: '16px', width: '50%' }}
+            style={{ padding: '8px', borderRadius: '6px', width: '50%', fontSize: '16px' }}
           >
             <option value="">Select Department:</option>
             {DeptUsersList?.map(opt => (
@@ -140,7 +140,13 @@ const Users = () => {
           </select>
         </Grid>
 
-        <input type="file" id="myFile" style={{ marginTop: '48px', padding: '8px', width: '20%' }} onChange={handleFile} name="filename"></input>
+        <input
+          type="file"
+          id="myFile"
+          style={{ padding: '8px', marginTop: '48px', padding: '8px', width: '20%' }}
+          onChange={handleFile}
+          name="filename"
+        ></input>
 
         <S.button onClick={() => history.push(ADD_USER)}>Add User</S.button>
       </S.buttonContainer>

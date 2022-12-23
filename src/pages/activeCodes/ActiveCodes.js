@@ -87,10 +87,9 @@ const ActiveCodes = () => {
             name="deptId"
             id="deptId"
             onChange={e => {
-              console.log(e.target.value);
               setDepartmentIds(e.target.value);
             }}
-            style={{ padding: '8px', fontSize: '16px', borderRadius: '6px', width: '70%' }}
+            style={{ fontSize: '16px', padding: '8px', borderRadius: '6px', width: '70%' }}
           >
             <option value="">Select Department</option>
             {allDepartmentList?.map(opt => (
