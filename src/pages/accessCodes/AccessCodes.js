@@ -34,6 +34,9 @@ const AccessCodes = () => {
     setPage(Number(value));
   };
 
+  const exportAccessCodes = useSelector(state => state.auth.exportAccessCodes);
+  console.log(exportAccessCodes, 'exportAccessCodes');
+
   const handleChange = e => {
     console.log(e.target.value, 'eeee');
     dispatch(AuthActions.listAccessRequest({ skip: page, limit: limit, keyword: e.target.value }));
@@ -92,7 +95,9 @@ const AccessCodes = () => {
                 </S.ActionDiv>
               </S.td>
               <S.td>
-                <FiDownload onClick={() => exportCodes(access._id)} />
+                <a href={exportAccessCodes.path} target="_blank" onClick={() => exportCodes(access._id)}>
+                  <FiDownload />
+                </a>
               </S.td>
             </S.tr>
           ))}
