@@ -294,13 +294,13 @@ const AddWebinar = props => {
               </S.EditInputContainer>
 
               <S.EditInputContainer>
-                <S.head style={{ color: '#000' }}>Select Start Date:</S.head>
+                <S.head style={{ color: '#000' }}>Select Start Date & Time:</S.head>
                 <DateTimePicker wrapperClassName="date_picker full-width" onChange={date => setStartValue(date)} value={startvalue} />
                 <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
 
               <S.EditInputContainer>
-                <S.head style={{ color: '#000' }}>Select End Date:</S.head>
+                <S.head style={{ color: '#000' }}>Select End Date & Time:</S.head>
                 <DateTimePicker wrapperClassName="date_picker full-width" onChange={date => setEndValue(date)} value={endvalue} />
                 <S.DatePickerWrapperStyles />
               </S.EditInputContainer>

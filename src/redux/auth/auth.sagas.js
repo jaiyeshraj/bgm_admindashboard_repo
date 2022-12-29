@@ -1617,14 +1617,17 @@ export function* importCodes({ payload }) {
 export function* forgetPassword({ payload }) {
   yield put(AuthActions.loadingStart());
   try {
-    console.log('payload.data', payload);
-    const response = yield call(ApiCollections.forgetPassword, payload);
+    console.log('payload777', payload);
+    const response = yield call(ApiCollections.forgetPassword, payload.formValues);
     console.log(response, 'tytttyttydsutd');
     yield put(AuthActions.forgetPassSuccess(response?.data));
     yield put(AuthActions.loadingStop());
-    setTimeout(() => {
-      window.location.reload();
-    }, '1000');
+    Swal.fire({
+      icon: 'success',
+      title: '',
+      allowOutsideClick: false,
+      text: response.message,
+    });
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());
