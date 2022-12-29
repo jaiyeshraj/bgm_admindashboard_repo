@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addWebinar.styles';
-import DatePicker from 'react-datepicker';
+import DateTimePicker from 'react-datetime-picker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { getImageUrl } from '../../configs/utils';
@@ -29,10 +29,18 @@ const AddWebinar = props => {
   const dispatch = useDispatch();
   const history = useHistory();
 
-  const loading = useSelector(state => state.auth.loading);
-
   const editData = props?.location?.state;
   console.log(editData, 'webdata');
+
+  const [startvalue, setStartValue] = useState(
+    editData ? moment.utc(editData.startDate).format('YYYY-MM-DD HH:mm ') : new Date(moment.utc().format('YYYY-MM-DD HH:mm '))
+  );
+
+  const [endvalue, setEndValue] = useState(
+    editData ? moment.utc(editData.endDate).format('YYYY-MM-DD HH:mm ') : new Date(moment.utc().format('YYYY-MM-DD HH:mm '))
+  );
+
+  const loading = useSelector(state => state.auth.loading);
 
   const [imgUpload, setImgUpload] = useState(editData ? editData.image : []);
   console.log(imgUpload, 'imgUpload');
@@ -53,9 +61,6 @@ const AddWebinar = props => {
       setImgUpload(editData?.image);
     }
   }, [editData]);
-
-  const [startDate, setStartDate] = useState(editData ? moment(editData.startDate).format('MM-DD-YYYY') : '');
-  const [endDate, setEndDate] = useState(editData ? moment(editData.endDate).format('MM-DD-YYYY') : '');
 
   const getOneWebinar = useSelector(state => state.auth.getOneWebinar);
   console.log('getOneWebinar', getOneWebinar);
@@ -125,8 +130,10 @@ const AddWebinar = props => {
 
     formData.append('title', values.title);
     formData.append('link', values.link);
-    formData.append('startDate', startDate);
-    formData.append('endDate', endDate);
+
+    formData.append('startDate', moment(startvalue).format('YYYY-MM-DD HH:mm '));
+
+    formData.append('endDate', moment(endvalue).format('YYYY-MM-DD HH:mm '));
 
     contentVal.forEach((data, key) => {
       formData.append(`description[${key}][type]`, data.type);
@@ -288,21 +295,13 @@ const AddWebinar = props => {
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select Start Date:</S.head>
-                <DatePicker
-                  wrapperClassName="date_picker full-width"
-                  value={startDate ? startDate : 'Click to Select Date'}
-                  onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
-                />
+                <DateTimePicker wrapperClassName="date_picker full-width" onChange={date => setStartValue(date)} value={startvalue} />
                 <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select End Date:</S.head>
-                <DatePicker
-                  wrapperClassName="date_picker full-width"
-                  value={endDate ? endDate : 'Click to Select Date'}
-                  onChange={date => setEndDate(moment(date).format('MM-DD-YYYY'))}
-                />
+                <DateTimePicker wrapperClassName="date_picker full-width" onChange={date => setEndValue(date)} value={endvalue} />
                 <S.DatePickerWrapperStyles />
               </S.EditInputContainer>
 

@@ -320,7 +320,8 @@ const AddArticle = props => {
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.head>Title Image:</S.head>
               <S.uploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(parentImage) : parentImage} />
+                {/* <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(parentImage) : parentImage} /> */}
+                <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(parentImage) : UploadImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
               </S.uploadContent>
               <S.EditInputContainer>

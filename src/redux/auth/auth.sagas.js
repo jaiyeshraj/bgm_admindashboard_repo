@@ -1612,6 +1612,29 @@ export function* importCodes({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* forgetPassword({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.forgetPassword, payload);
+    console.log(response, 'tytttyttydsutd');
+    yield put(AuthActions.forgetPassSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+    setTimeout(() => {
+      window.location.reload();
+    }, '1000');
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.forgetPassFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -1695,6 +1718,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.VIDEO_VIEW_REQ, getVideoViewlist),
     yield takeLatest(AuthActionTypes.EXPORT_CODES_REQ, exportCodes),
     yield takeLatest(AuthActionTypes.IMPORT_CODES_REQ, importCodes),
+    yield takeLatest(AuthActionTypes.FORGET_PASS_REQ, forgetPassword),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }

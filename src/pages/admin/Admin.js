@@ -5,6 +5,7 @@ import { useHistory } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import Pagination from '@material-ui/lab/Pagination';
 import CustomModal from 'components/modal/Modal';
+import moment from 'moment';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -120,7 +121,7 @@ const Admin = () => {
                   </>
                 )}
               </S.td>
-              <S.td>{x?.date}</S.td>
+              <S.td>{moment(x?.date).format('MM/DD/YYYY')}</S.td>
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} color={'#2196f3'} size={18} onClick={() => editAdmin(x)} />
