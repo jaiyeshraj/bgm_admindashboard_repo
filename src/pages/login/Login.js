@@ -73,6 +73,15 @@ const Login = () => {
     resetForm();
   };
 
+  const handleClick = data => {
+    console.log(data.email, 'values.email22');
+    dispatch(
+      AuthActions.forgetPassRequest({
+        formValues: { email: data.email },
+      })
+    );
+  };
+
   return (
     <S.LoginContainer>
       <S.LoginInnerContainer>
@@ -110,6 +119,10 @@ const Login = () => {
                   placeholder={intl.formatMessage({ id: 'placeholder.pwd' })}
                 />
               </S.InputField>
+
+              <S.forgetPassword onClick={() => handleClick(values)}>
+                <TranslationMessage id="forget_pass" />
+              </S.forgetPassword>
 
               <S.Button type="submit">
                 <TranslationMessage id="button.login" />

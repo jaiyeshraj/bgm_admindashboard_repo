@@ -66,4 +66,7 @@ export const Title = styled.h2`
 
   font-family: Inter;
 `;
-export const ImportDiv = styled.div``;
+export const ImportDiv = styled.div`
+  width: 40%;
+  margin-top: 5px;
+`;

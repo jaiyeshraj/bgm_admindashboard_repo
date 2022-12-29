@@ -54,3 +54,14 @@ export const ErrorMessage = styled.p`
   color: red;
   font-size: 16px;
 `;
+
+export const forgetPassword = styled.p`
+  color: red;
+  font-size: 16px;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 25px;
+  margin-bottom: 0px;
+  margin-right: 5px;
+  cursor: pointer;
+`;

@@ -86,6 +86,7 @@ const ApiCollections = {
   getVideoViewlist: params => client.get(`super-admin/videos/total-views?page=${params.skip}&limit=${params.limit}`, params),
   exportCodes: params => client.get(`super-admin/export/access-codes/${params.id}`, params),
   importCodes: params => client.imgPost(`admin/import/user-details`, params),
+  forgetPassword: params => client.imgPost(`auth/admin/forgot-password`, params),
 };
 
 export { FILE_BASE_URL };

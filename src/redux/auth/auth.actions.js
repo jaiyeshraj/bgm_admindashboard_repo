@@ -1039,6 +1039,22 @@ export const importCodesFailure = error => ({
   payload: error,
 });
 
+// FORGET PASSWORD
+export const forgetPassRequest = payload => ({
+  type: AuthActionTypes.FORGET_PASS_REQ,
+  payload: payload,
+});
+
+export const forgetPassSuccess = user => ({
+  type: AuthActionTypes.FORGET_PASS_SUC,
+  payload: user,
+});
+
+export const forgetPassFailure = error => ({
+  type: AuthActionTypes.FORGET_PASS_FAIL,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQ,
