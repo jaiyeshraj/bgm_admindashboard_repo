@@ -95,7 +95,6 @@ const AccessCodes = () => {
                 </S.ActionDiv>
               </S.td>
               <S.td>
-                {console.log(exportAccessCodes, 'exportAccessCodesexportAccessCodes')}
                 <a href={exportAccessCodes?.path} onClick={() => exportCodes(access?._id)}>
                   <FiDownload />
                 </a>
