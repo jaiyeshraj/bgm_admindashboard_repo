@@ -89,7 +89,7 @@ const Admin = () => {
         <input
           type="text"
           placeholder="Search"
-          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          style={{ marginTop: '14px', padding: '8px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
           onChange={e => handleChange(e)}
         />
         <S.button onClick={() => history.push(ADD_ADMIN)}>Create Admin</S.button>

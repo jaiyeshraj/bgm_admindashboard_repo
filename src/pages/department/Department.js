@@ -115,7 +115,7 @@ const Department = () => {
           type="text"
           name="keyword"
           placeholder="Search"
-          style={{ marginTop: '48px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          style={{ marginTop: '48px', padding: '8px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
           onChange={e => handleChange(e)}
         />
         <Grid item xs={4}>
@@ -151,13 +151,13 @@ const Department = () => {
         </thead>
         {getDeptList?.data?.map(x => (
           <S.tr>
-            <S.td>{x.name}</S.td>
+            <S.td>{x?.department}</S.td>
 
-            <S.td>{x.departmentCode}</S.td>
-            <S.td>{moment(x.createdAt).format('MM/DD/YYYY')}</S.td>
-            <S.td>{moment(x.updatedAt).format('MM/DD/YYYY')}</S.td>
+            <S.td>{x?.departmentCode}</S.td>
+            <S.td>{moment(x?.createdAt).format('MM/DD/YYYY')}</S.td>
+            <S.td>{moment(x?.updatedAt).format('MM/DD/YYYY')}</S.td>
             <S.td>
-              {x.status ? (
+              {x?.status ? (
                 <>
                   <MdVerified style={{ color: 'green' }} />
                 </>
@@ -174,7 +174,7 @@ const Department = () => {
                   size={18}
                   color={'#ff1931'}
                   onClick={() => {
-                    deleteItem(x._id);
+                    deleteItem(x?._id);
                   }}
                 />
               </S.actionDiv>

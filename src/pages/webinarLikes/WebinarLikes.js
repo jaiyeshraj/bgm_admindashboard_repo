@@ -43,7 +43,7 @@ const WebinarLikes = () => {
         <input
           placeholder="Search"
           type="text"
-          style={{ padding: '6px', marginTop: '48px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          style={{ padding: '8px', marginTop: '48px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
           onChange={e => handleChange(e)}
         />
       </S.buttonContainer>
@@ -58,11 +58,11 @@ const WebinarLikes = () => {
         </thead>
         {weblikeList?.data?.map(likes => (
           <S.tr>
-            <S.td>{likes.title}</S.td>
-            <S.td>{moment(likes.createdAt).format('MM/DD/YYYY')}</S.td>
-            <S.td>{moment(likes.webStartDate).format('MM/DD/YYYY')}</S.td>
-            <S.td>{moment(likes.webEndDate).format('MM/DD/YYYY')}</S.td>
-            <S.td>{likes.totalLikes}</S.td>
+            <S.td>{likes?.title}</S.td>
+            <S.td>{moment(likes?.createdAt).format('MM/DD/YYYY')}</S.td>
+            <S.td>{moment(likes?.webStartDate).format('MM/DD/YYYY')}</S.td>
+            <S.td>{moment(likes?.webEndDate).format('MM/DD/YYYY')}</S.td>
+            <S.td>{likes?.totalLikes}</S.td>
           </S.tr>
         ))}
         <tbody className="table-body"></tbody>

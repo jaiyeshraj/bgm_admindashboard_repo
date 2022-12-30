@@ -91,7 +91,7 @@ const Article = () => {
           type="text"
           placeholder="Search"
           onChange={e => handleChange(e)}
-          style={{ padding: '6px', marginTop: '14px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          style={{ padding: '8px', marginTop: '14px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
         />
         <S.button onClick={() => history.push(ADD_ARTICLE)}>Add Articles</S.button>
       </S.buttonContainer>
@@ -107,14 +107,14 @@ const Article = () => {
         <tbody className="table-body">
           {getArticleList?.data?.map(article => (
             <S.tr>
-              <S.td>{article.writtenBy}</S.td>
+              <S.td>{article?.writtenBy}</S.td>
               <S.td>
                 <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(article?.image)} alt="Article-img" />
               </S.td>
-              <S.td>{article.title}</S.td>
-              <S.td>{moment(article.date).format('MM/DD/YYYY')}</S.td>
+              <S.td>{article?.title}</S.td>
+              <S.td>{moment(article?.date).format('MM/DD/YYYY')}</S.td>
               <S.td>
-                {article.status ? (
+                {article?.status ? (
                   <>
                     <MdVerified style={{ color: 'green' }} />
                   </>
@@ -131,7 +131,7 @@ const Article = () => {
                     size={18}
                     color={'#ff1931'}
                     onClick={() => {
-                      deleteItem(article._id);
+                      deleteItem(article?._id);
                     }}
                   />
                 </S.actionDiv>

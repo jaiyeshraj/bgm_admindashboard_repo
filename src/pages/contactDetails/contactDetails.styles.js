@@ -21,8 +21,9 @@ export const button = styled.button`
   background-color: #0990a6;
   border-radius: 6px;
   font-family: 'Inter';
+  font-size: 16px;
   border: none;
-  padding: 8px;
+  padding: 12px;
   height: 40px;
 `;
 export const buttonContainer = styled.div`

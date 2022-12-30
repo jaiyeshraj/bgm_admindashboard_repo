@@ -40,11 +40,12 @@ export const LogoContainer = styled.div`
 export const Button = styled.button`
   background-color: #0990a6;
   color: white;
-  padding: 8px;
+  padding: 12px;
   border-radius: 6px;
   border: none;
   font-family: 'Inter';
   height: 40px;
+  font-size: 16px;
 `;
 
 export const th = styled.th`

@@ -10,9 +10,10 @@ export const button = styled.button`
   color: white;
   height: 40px;
   border: none;
-  padding: 8px;
+  padding: 12px;
   border-radius: 6px;
   font-family: 'Inter';
+  font-size: 16px;
   margin-top: 35px;
 `;
 export const td = styled.td`
@@ -20,6 +21,7 @@ export const td = styled.td`
   text-align: center;
   padding: 8px;
   font-size: 16px;
+  cursor: pointer;
 `;
 
 export const tr = styled.tr`

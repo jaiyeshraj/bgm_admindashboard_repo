@@ -88,7 +88,7 @@ const Videos = () => {
         <input
           type="text"
           placeholder="Search"
-          style={{ marginTop: '14px', padding: '6px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          style={{ marginTop: '14px', padding: '8px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
           onChange={e => handleChange(e)}
         />
         <S.button onClick={() => history.push(ADD_VIDEOS)}>Add Videos</S.button>

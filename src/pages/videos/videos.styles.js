@@ -10,7 +10,8 @@ export const button = styled.button`
   color: white;
   border-radius: 6px;
   border: none;
-  padding: 8px;
+  font-size: 16px;
+  padding: 12px;
   font-family: 'Inter';
   height: 40px;
 `;

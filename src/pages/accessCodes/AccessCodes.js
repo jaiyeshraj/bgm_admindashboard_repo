@@ -21,11 +21,11 @@ const AccessCodes = () => {
   const [page, setPage] = useState(1);
   const limit = 10;
 
-  const totalAccessCount = useSelector(state => state.auth.listAccess);
+  const totalAccessCount = useSelector(state => state?.auth?.listAccess);
   const totalPages_pre = totalAccessCount?.totalCount / limit;
   const totalPages = totalAccessCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
-  const listAccess = useSelector(state => state.auth.listAccess);
+  const listAccess = useSelector(state => state?.auth?.listAccess);
   console.log('listAccess', listAccess);
   const names = ['Company Name', 'Department Name', 'Access Codes First', 'Access Codes Last', 'Access Code Count', 'Actions', 'Download Codes'];
 
@@ -66,7 +66,7 @@ const AccessCodes = () => {
         <input
           type="text"
           placeholder="Search"
-          style={{ marginTop: '35px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '25%' }}
+          style={{ marginTop: '35px', padding: '8px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
           onChange={e => handleChange(e)}
         />
         <S.button onClick={() => history.push(ADD_ACCESS_CODE)}>Add Access Code</S.button>
@@ -83,11 +83,11 @@ const AccessCodes = () => {
         <tbody className="table-body">
           {listAccess?.data?.map(access => (
             <S.tr>
-              <S.td>{access.companyName}</S.td>
-              <S.td>{access.departmentName}</S.td>
-              <S.td>{access.accessCodesfirst}</S.td>
-              <S.td>{access.accessCodeslast}</S.td>
-              <S.td>{access.accessCodeCount}</S.td>
+              <S.td>{access?.companyName}</S.td>
+              <S.td>{access?.departmentName}</S.td>
+              <S.td>{access?.accessCodesfirst}</S.td>
+              <S.td>{access?.accessCodeslast}</S.td>
+              <S.td>{access?.accessCodeCount}</S.td>
 
               <S.td>
                 <S.ActionDiv>
@@ -95,7 +95,8 @@ const AccessCodes = () => {
                 </S.ActionDiv>
               </S.td>
               <S.td>
-                <a href={exportAccessCodes.path} target="_blank" onClick={() => exportCodes(access._id)}>
+                {console.log(exportAccessCodes, 'exportAccessCodesexportAccessCodes')}
+                <a href={exportAccessCodes?.path} onClick={() => exportCodes(access?._id)}>
                   <FiDownload />
                 </a>
               </S.td>
