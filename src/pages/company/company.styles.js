@@ -12,7 +12,8 @@ export const button = styled.button`
   border-radius: 6px;
   font-family: 'Inter';
   border: none;
-  padding: 8px;
+  padding: 12px;
+  font-size: 16px;
 `;
 export const td = styled.td`
   border: 1px solid #dddddd;

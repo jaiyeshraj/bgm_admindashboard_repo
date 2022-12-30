@@ -17,9 +17,9 @@ const Report = () => {
   const allReportList = useSelector(state => state.auth.allReportList);
 
   const [page, setPage] = useState(1);
-  const limit = 15;
+  const limit = 10;
 
-  const totalReportCount = useSelector(state => state.auth.videoViewist);
+  const totalReportCount = useSelector(state => state.auth.allReportList);
   const totalPages_pre = totalReportCount?.totalCount / limit;
   const totalPages = totalReportCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
@@ -38,19 +38,19 @@ const Report = () => {
       <S.table className="table">
         <thead className="table-th">
           <S.tr>
-            {names.map(x => (
+            {names?.map(x => (
               <S.th>{x}</S.th>
             ))}
           </S.tr>
         </thead>
         {allReportList?.data?.map(x => (
           <S.tr>
-            <S.td>{x.senderCompany}</S.td>
-            <S.td>{x.senderDepartment}</S.td>
-            <S.td>{x.email}</S.td>
-            <S.td>{moment(x.date).format('MM/DD/YYYY')}</S.td>
-            <S.td>{x.subject}</S.td>
-            <S.td>{x.message}</S.td>
+            <S.td>{x?.senderCompany}</S.td>
+            <S.td>{x?.senderDepartment}</S.td>
+            <S.td>{x?.email}</S.td>
+            <S.td>{moment(x?.date).format('MM/DD/YYYY')}</S.td>
+            <S.td>{x?.subject}</S.td>
+            <S.td>{x?.message}</S.td>
           </S.tr>
         ))}
         <tbody className="table-body"></tbody>

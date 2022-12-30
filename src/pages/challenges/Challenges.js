@@ -46,8 +46,8 @@ const Challenges = () => {
 
         <tbody className="table-body">
           <S.tr>
-            <S.td>{getListChallenge.type}</S.td>
-            <S.td>{getListChallenge.targetSteps}</S.td>
+            <S.td>{getListChallenge?.type}</S.td>
+            <S.td>{getListChallenge?.targetSteps}</S.td>
 
             <S.td>
               <S.ActionDiv>

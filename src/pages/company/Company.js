@@ -89,7 +89,7 @@ const Company = () => {
         <input
           type="text"
           placeholder="Search"
-          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          style={{ marginTop: '14px', padding: '8px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
           onChange={e => handleChange(e)}
         />
         <S.button onClick={() => history.push(ADD_COMPANY)}>Add Company Details</S.button>
@@ -104,16 +104,16 @@ const Company = () => {
         </thead>
 
         <tbody className="table-body">
-          {getCompanyList?.data?.map(x => (
+          {getCompanyList?.data?.map(company => (
             <S.tr>
-              <S.td>{x.name}</S.td>
+              <S.td>{company?.name}</S.td>
               <S.td>
-                <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(x?.logo)} alt="companylogo-img" />
+                <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(company?.logo)} alt="companylogo-img" />
               </S.td>
-              <S.td>{x.companyCode}</S.td>
-              <S.td>{x.colorCode}</S.td>
+              <S.td>{company?.companyCode}</S.td>
+              <S.td>{company?.colorCode}</S.td>
               <S.td>
-                {x.status ? (
+                {company?.status ? (
                   <>
                     <MdVerified style={{ color: 'green' }} />
                   </>
@@ -125,12 +125,12 @@ const Company = () => {
               </S.td>
               <S.td>
                 <S.ActionDiv>
-                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editCompany(x)} />
+                  <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editCompany(company)} />
                   <AiOutlineDelete
                     size={18}
                     color={'#ff1931'}
                     onClick={() => {
-                      deleteItem(x._id);
+                      deleteItem(company?._id);
                     }}
                   />
                 </S.ActionDiv>

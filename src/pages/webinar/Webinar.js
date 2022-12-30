@@ -88,7 +88,7 @@ const Webinar = () => {
         <input
           type="text"
           placeholder="Search"
-          style={{ marginTop: '14px', padding: '6px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
+          style={{ marginTop: '14px', padding: '8px', borderRadius: '6px', border: '1px solid black', width: '20%' }}
           onChange={e => handleChange(e)}
         />
         <S.Button onClick={() => history.push(ADD_WEBINAR)}>Add Webinar</S.Button>
@@ -105,15 +105,15 @@ const Webinar = () => {
         <tbody className="table-body">
           {getWebinarList?.data?.map(webinar => (
             <S.tr>
-              <S.td>{webinar.uploaderFirstName}</S.td>
-              <S.td>{webinar.uploaderLastName}</S.td>
-              <S.td>{webinar.title}</S.td>
+              <S.td>{webinar?.uploaderFirstName}</S.td>
+              <S.td>{webinar?.uploaderLastName}</S.td>
+              <S.td>{webinar?.title}</S.td>
               <S.td>
                 <img style={{ width: '100px', padding: '20px' }} src={getImageUrl(webinar?.image)} alt="Article-img" />
               </S.td>
-              <S.td>{webinar.link}</S.td>
+              <S.td>{webinar?.link}</S.td>
 
-              <S.td>{moment(webinar.createdAt).format('MM/DD/YYYY')}</S.td>
+              <S.td>{moment(webinar?.createdAt).format('MM/DD/YYYY')}</S.td>
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editWebinar(webinar)} />
@@ -121,7 +121,7 @@ const Webinar = () => {
                     size={18}
                     color={'#ff1931'}
                     onClick={() => {
-                      deleteItem(webinar._id);
+                      deleteItem(webinar?._id);
                     }}
                   />
                 </S.actionDiv>

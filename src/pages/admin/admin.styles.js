@@ -9,10 +9,11 @@ export const buttonContainer = styled.div`
 export const button = styled.button`
   background-color: #0990a6;
   color: white;
+  font-size: 16px;
   border-radius: 6px;
   border: none;
   font-family: 'Inter';
-  padding: 8px;
+  padding: 12px;
   height: 40px;
 `;
 export const td = styled.td`
