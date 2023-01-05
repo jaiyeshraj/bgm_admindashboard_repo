@@ -90,6 +90,8 @@ const AddAccessCode = props => {
 
   const validationSchema = Yup.object({
     length: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    compId: editData || companyIds ? null : Yup.mixed().required('Company Required'),
+    deptId: editData || departmentIds ? null : Yup.mixed().required('Department Required'),
   });
 
   return (
@@ -122,6 +124,7 @@ const AddAccessCode = props => {
                   </select>
                 </Grid>
               </S.dropInputContainer>
+              <S.ErrorMessage>{errors.compId}</S.ErrorMessage>
               <S.dropInputContainer>
                 <Grid item xs={4}>
                   <S.Title>
@@ -145,6 +148,7 @@ const AddAccessCode = props => {
                   </select>
                 </Grid>
               </S.dropInputContainer>
+              <S.ErrorMessage>{errors.deptId}</S.ErrorMessage>
               <S.EditInputContainer>
                 <S.Title>
                   <TranslationMessage id="code_required" />
