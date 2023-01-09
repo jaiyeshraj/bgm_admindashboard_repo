@@ -98,5 +98,7 @@
   "video_view":"Video Views",
   "import_users": "Import Users:",
   "forget_pass": "Forget Password?",
+  "resend_otp":"Resend OTP",
+  "msg.otp":"Please Enter your otp to continue",
 "Add_contact": "Contact Details"
 }

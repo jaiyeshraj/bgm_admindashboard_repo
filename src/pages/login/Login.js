@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 import * as S from './login.styles';
 import { useIntl } from 'react-intl';
 import { useSelector, useDispatch } from 'react-redux';
 import { useHistory } from 'react-router-dom';
+import OtpInput from 'react-otp-input';
 
 import { ROOT } from '../../routes/routes';
 // Components
@@ -24,16 +25,22 @@ const Login = () => {
   const dispatch = useDispatch();
   const loading = useSelector(state => state.auth.loading);
 
+  const [otp, setOtp] = useState(null);
+  const [showOTP, setShowOTP] = useState(null);
+
   const token = useSelector(state => state.auth.token);
   const authenticated = token?.token;
 
   if (authenticated) history.push(ROOT);
 
   const loginRedirection = data => {
+    console.log(data, 'data122');
     if (data === 3) {
       history.push('/');
-    } else {
+    } else if (data === 2) {
       history.push('/users');
+    } else {
+      history.push('/login');
     }
   };
 
@@ -63,14 +70,48 @@ const Login = () => {
       .min(8, intl.formatMessage({ id: 'valid_pwd_length' })),
   });
 
+  // const onFormSubmit = (values, { resetForm }) => {
+  //   dispatch(
+  //     AuthActions.signInRequest({
+  //       formValues: { email: values.email, password: values.password },
+  //       func: loginRedirection,
+  //     })
+  //   );
+  //   resetForm();
+  // };
+
   const onFormSubmit = (values, { resetForm }) => {
-    dispatch(
-      AuthActions.signInRequest({
-        formValues: { email: values.email, password: values.password },
-        func: loginRedirection,
-      })
-    );
-    resetForm();
+    if (!showOTP) {
+      dispatch(
+        AuthActions.signInRequest({
+          formValues: { email: values.email, password: values.password },
+          func: () => {
+            setShowOTP(true);
+            setEmail(values.email);
+          },
+        })
+      );
+      setShowOTP(true);
+    } else {
+      if (otp.length === 6) {
+        dispatch(
+          AuthActions.signInVerifyRequest({
+            formValues: {
+              email: values.email,
+              verificationCode: +otp,
+            },
+            func: loginRedirection,
+          })
+        );
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'Error',
+          text: `${intl.formatMessage({ id: 'msg.otp' })}`,
+          timer: 5000,
+        });
+      }
+    }
   };
 
   const handleClick = data => {
@@ -81,6 +122,19 @@ const Login = () => {
       })
     );
   };
+
+  const handleOtpChange = otpVal => setOtp(otpVal);
+  // const handleResendOtp = () => {
+  //   console.log(email, 'valuessss');
+  //   dispatch(
+  //     AuthActions.resentOtpRequest({
+  //       formValues: {
+  //         email: values.email,
+  //         password: values.password,
+  //       },
+  //     })
+  //   );
+  // };
 
   return (
     <S.LoginContainer>
@@ -118,6 +172,34 @@ const Login = () => {
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'placeholder.pwd' })}
                 />
+                {showOTP && (
+                  <div style={{ marginBottom: '16px', marginTop: '30px' }}>
+                    <OtpInput
+                      value={otp}
+                      onChange={handleOtpChange}
+                      numInputs={6}
+                      containerStyle={{
+                        justifyContent: 'center',
+                      }}
+                      inputStyle={{
+                        width: '50px',
+                        height: '50px',
+                        marginRight: '10px',
+                        backgroundColor: '#ccc',
+                        border: 'none',
+                        borderRadius: '18px',
+                        color: 'white',
+                        fontFamily: 'DMSansBold',
+                        fontSize: '20px',
+                      }}
+                      isInputNum
+                      separator={<span></span>}
+                    />
+                    {/* <S.ResentOtp onClick={handleResendOtp}>
+                      <TranslationMessage id="resend_otp" />
+                    </S.ResentOtp> */}
+                  </div>
+                )}
               </S.InputField>
 
               <S.forgetPassword onClick={() => handleClick(values)}>
