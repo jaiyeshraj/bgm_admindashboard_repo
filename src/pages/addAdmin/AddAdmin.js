@@ -73,7 +73,7 @@ const AddAdmin = props => {
       lastName: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
       email: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
       password: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-      companyId: editData || companyIds ? null : Yup.mixed().required('Company Required'),
+      companyId: companyIds ? null : Yup.mixed().required('Company Required'),
     });
   } else {
     validationSchema = Yup.object({

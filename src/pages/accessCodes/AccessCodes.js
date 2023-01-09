@@ -108,7 +108,7 @@ const AccessCodes = () => {
 
               <S.td>
                 <div>
-                  <FiDownload onClick={e => handleAction('DOWNLOAD', access?._id)} />
+                  <FiDownload onClick={() => handleAction('DOWNLOAD', access?._id)} />
 
                   {exportAccessCodes?.path ? <CSVLink data={exportAccessCodes?.path} className="hidden" ref={csvLink} /> : ''}
                 </div>
