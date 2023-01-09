@@ -174,6 +174,8 @@ const AddArticle = props => {
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     writtenBy: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    image: editData || uploadListFile?.data?.path ? null : Yup.mixed().required('Image Required'),
+    date: editData || startDate ? null : Yup.mixed().required('Date Required'),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
@@ -324,6 +326,8 @@ const AddArticle = props => {
                 <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(parentImage) : UploadImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
               </S.uploadContent>
+              <S.ErrorMessage>{errors.image}</S.ErrorMessage>
+
               <S.EditInputContainer>
                 <S.head style={{ color: 'black' }}>Title:</S.head>
                 <input
@@ -359,6 +363,7 @@ const AddArticle = props => {
                   onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
                 />
                 <S.DatePickerWrapperStyles />
+                <S.ErrorMessage>{errors.date}</S.ErrorMessage>
               </S.EditInputContainer>
 
               <S.editInputContainer>

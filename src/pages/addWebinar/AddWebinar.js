@@ -115,13 +115,16 @@ const AddWebinar = props => {
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     link: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    image: editData || uploadListImg?.data?.webinarImagepath ? null : Yup.mixed().required('Image Required'),
+    startDate: editData || editData?.startDate ? null : Yup.mixed().required('Start Date Required'),
+    endDate: editData || editData?.endDate ? null : Yup.mixed().required('End Date Required'),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
     const formData = new FormData();
 
     if (uploadListImg?.data?.webinarImagepath) {
-      formData.append('image', uploadListImg.data.webinarImagepath);
+      formData.append('image', uploadListImg?.data?.webinarImagepath);
     } else {
       if (editData) {
         formData.append('image', imgUpload);
@@ -265,6 +268,7 @@ const AddWebinar = props => {
                   <S.UploadContentImage alt="image" ref={uploadedImage} src={editData ? getImageUrl(editData?.image) : UploadImage} />
                   <input hidden type="file" name="image" accept="image/*" onChange={handleWebImageUpload} ref={imageUploader} />
                 </S.UploadContent>
+                <S.ErrorMessage>{errors.image}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Title:</S.head>
@@ -297,12 +301,14 @@ const AddWebinar = props => {
                 <S.head style={{ color: '#000' }}>Select Start Date & Time:</S.head>
                 <DateTimePicker wrapperClassName="date_picker full-width" onChange={date => setStartValue(date)} value={startvalue} />
                 <S.DatePickerWrapperStyles />
+                <S.ErrorMessage>{errors.startDate}</S.ErrorMessage>
               </S.EditInputContainer>
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select End Date & Time:</S.head>
                 <DateTimePicker wrapperClassName="date_picker full-width" onChange={date => setEndValue(date)} value={endvalue} />
                 <S.DatePickerWrapperStyles />
+                <S.ErrorMessage>{errors.endDate}</S.ErrorMessage>
               </S.EditInputContainer>
 
               <S.editInputContainers>
