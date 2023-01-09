@@ -1579,6 +1579,7 @@ export function* exportCodes({ payload }) {
     console.log(response, 'tytttyttydsutd');
     yield put(AuthActions.exportCodesSuccess(response?.data));
     yield put(AuthActions.loadingStop());
+    Swal.fire('', 'Data exported Successfully!', 'success');
   } catch (error) {
     if (error?.response?.status === 401) {
       yield put(AuthActions.refreshTokenRequest());

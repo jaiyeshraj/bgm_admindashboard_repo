@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './accessCodes.styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import Pagination from '@material-ui/lab/Pagination';
+import { CSVLink } from 'react-csv';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -20,6 +21,8 @@ const AccessCodes = () => {
   const dispatch = useDispatch();
   const [page, setPage] = useState(1);
   const limit = 10;
+
+  const csvLink = useRef();
 
   const totalAccessCount = useSelector(state => state?.auth?.listAccess);
   const totalPages_pre = totalAccessCount?.totalCount / limit;
@@ -50,14 +53,22 @@ const AccessCodes = () => {
     dispatch(AuthActions.listAccessRequest({ skip: page, limit: limit, keyword: '' }));
   }, [page]);
 
-  const exportCodes = id => {
-    dispatch(
-      AuthActions.exportCodesRequest({
-        data: {
-          id: id,
-        },
-      })
-    );
+  useEffect(() => {
+    if (csvLink && csvLink.current && exportAccessCodes?.path) {
+      csvLink.current.link.click();
+    }
+  }, [exportAccessCodes?.path]);
+
+  const handleAction = (actionType, id) => {
+    if (actionType === 'DOWNLOAD') {
+      dispatch(
+        AuthActions.exportCodesRequest({
+          data: {
+            id: id,
+          },
+        })
+      );
+    }
   };
 
   return (
@@ -94,10 +105,13 @@ const AccessCodes = () => {
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editAccess(access)} />
                 </S.ActionDiv>
               </S.td>
+
               <S.td>
-                <a href={exportAccessCodes?.path} onClick={() => exportCodes(access?._id)}>
-                  <FiDownload />
-                </a>
+                <div>
+                  <FiDownload onClick={() => handleAction('DOWNLOAD', access?._id)} />
+
+                  {exportAccessCodes?.path ? <CSVLink data={exportAccessCodes?.path} className="hidden" ref={csvLink} /> : ''}
+                </div>
               </S.td>
             </S.tr>
           ))}

@@ -69,6 +69,7 @@ const AddDepartment = props => {
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     departmentCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    companyId: editData || companyIds ? null : Yup.mixed().required('Company Required'),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
@@ -167,6 +168,7 @@ const AddDepartment = props => {
                   </select>
                 </Grid>
               </S.dropInputContainer>
+              <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>
               {editData && (
                 <S.EditInputContainer>
                   <S.Head style={{ color: '#000' }}>Status:</S.Head>

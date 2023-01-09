@@ -43,7 +43,7 @@ const WebinarLikes = () => {
         <input
           placeholder="Search"
           type="text"
-          style={{ padding: '8px', marginTop: '48px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
+          style={{ padding: '8px', marginTop: '25px', border: '1px solid black', borderRadius: '6px', width: '20%' }}
           onChange={e => handleChange(e)}
         />
       </S.buttonContainer>

@@ -97,6 +97,8 @@ const AddCompany = props => {
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     companyCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    logo: editData || uploadCompImg?.data?.logoPath ? null : Yup.mixed().required('Logo Required'),
+    colorCode: editData || background ? null : Yup.mixed().required('Color Code Required'),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
@@ -184,6 +186,7 @@ const AddCompany = props => {
                 <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.logo) : UploadImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
+              <S.ErrorMessage>{errors.logo}</S.ErrorMessage>
 
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Choose Color Code:</S.Head>
@@ -211,6 +214,8 @@ const AddCompany = props => {
                 </button>
 
                 {showColor && <SketchPicker color={background} onChangeComplete={handleChangeComplete} />}
+                <S.ErrorMessage>{errors.colorCode}</S.ErrorMessage>
+
                 {editData && (
                   <S.EditInputContainer>
                     <S.Head style={{ color: '#000' }}>Status</S.Head>
