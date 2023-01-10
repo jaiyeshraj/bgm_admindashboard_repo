@@ -60,19 +60,6 @@ export function* signInVerify({ payload }) {
     }
   }
 }
-/*************************************************/
-export function* resentOtp({ payload }) {
-  try {
-    const response = yield call(ApiCollections.resentOtp, payload.formValues);
-    yield put(AuthActions.resentOtpSuccess(response.data));
-  } catch (error) {
-    if (error?.response?.status === 401) {
-      yield put(AuthActions.refreshTokenRequest());
-    } else {
-      yield put(AuthActions.resentOtpFailure(error));
-    }
-  }
-}
 
 /*************************************************/
 
@@ -1695,7 +1682,6 @@ export function* authSagas() {
   yield all([
     yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn),
     yield takeLatest(AuthActionTypes.SIGN_IN_VERIFY_REQ, signInVerify),
-    yield takeLatest(AuthActionTypes.RESENT_OTP_REQUEST, resentOtp),
     yield takeLatest(AuthActionTypes.SIGN_OUT_REQUEST, signOut),
     yield takeLatest(AuthActionTypes.CREATE_DEPT_REQ, createDepartment),
     yield takeLatest(AuthActionTypes.LIST_DEPT_REQ, listDepartment),

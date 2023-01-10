@@ -70,16 +70,6 @@ const Login = () => {
       .min(8, intl.formatMessage({ id: 'valid_pwd_length' })),
   });
 
-  // const onFormSubmit = (values, { resetForm }) => {
-  //   dispatch(
-  //     AuthActions.signInRequest({
-  //       formValues: { email: values.email, password: values.password },
-  //       func: loginRedirection,
-  //     })
-  //   );
-  //   resetForm();
-  // };
-
   const onFormSubmit = (values, { resetForm }) => {
     if (!showOTP) {
       dispatch(
@@ -93,7 +83,7 @@ const Login = () => {
       );
       setShowOTP(true);
     } else {
-      if (otp.length === 6) {
+      if (otp.length === 5) {
         dispatch(
           AuthActions.signInVerifyRequest({
             formValues: {
@@ -124,17 +114,17 @@ const Login = () => {
   };
 
   const handleOtpChange = otpVal => setOtp(otpVal);
-  // const handleResendOtp = () => {
-  //   console.log(email, 'valuessss');
-  //   dispatch(
-  //     AuthActions.resentOtpRequest({
-  //       formValues: {
-  //         email: values.email,
-  //         password: values.password,
-  //       },
-  //     })
-  //   );
-  // };
+  const handleResendOtp = dt => {
+    console.log(dt.email, 'valuessss123553');
+    dispatch(
+      AuthActions.signInRequest({
+        formValues: {
+          email: dt.email,
+          password: dt.password,
+        },
+      })
+    );
+  };
 
   return (
     <S.LoginContainer>
@@ -177,7 +167,7 @@ const Login = () => {
                     <OtpInput
                       value={otp}
                       onChange={handleOtpChange}
-                      numInputs={6}
+                      numInputs={5}
                       containerStyle={{
                         justifyContent: 'center',
                       }}
@@ -188,16 +178,16 @@ const Login = () => {
                         backgroundColor: '#ccc',
                         border: 'none',
                         borderRadius: '18px',
-                        color: 'white',
+                        color: 'black',
                         fontFamily: 'DMSansBold',
                         fontSize: '20px',
                       }}
                       isInputNum
                       separator={<span></span>}
                     />
-                    {/* <S.ResentOtp onClick={handleResendOtp}>
+                    <S.ResentOtp onClick={() => handleResendOtp(values)}>
                       <TranslationMessage id="resend_otp" />
-                    </S.ResentOtp> */}
+                    </S.ResentOtp>
                   </div>
                 )}
               </S.InputField>
