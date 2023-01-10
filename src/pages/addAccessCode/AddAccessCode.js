@@ -123,8 +123,9 @@ const AddAccessCode = props => {
                     ))}
                   </select>
                 </Grid>
+                <S.ErrorMessage>{errors.compId}</S.ErrorMessage>
               </S.dropInputContainer>
-              <S.ErrorMessage>{errors.compId}</S.ErrorMessage>
+
               <S.dropInputContainer>
                 <Grid item xs={4}>
                   <S.Title>
@@ -147,8 +148,9 @@ const AddAccessCode = props => {
                     ))}
                   </select>
                 </Grid>
+                <S.ErrorMessage>{errors.deptId}</S.ErrorMessage>
               </S.dropInputContainer>
-              <S.ErrorMessage>{errors.deptId}</S.ErrorMessage>
+
               <S.EditInputContainer>
                 <S.Title>
                   <TranslationMessage id="code_required" />
