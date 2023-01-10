@@ -215,7 +215,6 @@ const AddCompany = props => {
 
                 {showColor && <SketchPicker color={background} onChangeComplete={handleChangeComplete} />}
                 <S.ErrorMessage>{errors.colorCode}</S.ErrorMessage>
-
                 {editData && (
                   <S.EditInputContainer>
                     <S.Head style={{ color: '#000' }}>Status</S.Head>

@@ -12,7 +12,7 @@ import * as AuthActions from 'redux/auth/auth.actions';
 
 //images
 import Admin from 'assets/images/admin.png';
-import Company from 'assets/images/company_logo.png';
+import Company from 'assets/images/company.png';
 import Access from 'assets/images/access_code.png';
 import Feedback from 'assets/images/icon_feedback.png';
 import Webinar from 'assets/images/icon_webinars.png';

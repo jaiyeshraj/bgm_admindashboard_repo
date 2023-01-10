@@ -167,8 +167,9 @@ const AddDepartment = props => {
                     ))}
                   </select>
                 </Grid>
+                <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>
               </S.dropInputContainer>
-              <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>
+
               {editData && (
                 <S.EditInputContainer>
                   <S.Head style={{ color: '#000' }}>Status:</S.Head>
