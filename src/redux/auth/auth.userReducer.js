@@ -70,6 +70,7 @@ const INITIAL_STATE = {
   exportAccessCodes: [],
   importAccessCodes: [],
   forgetPassCodes: [],
+  overviewList: [],
 };
 
 /*************************************************/
@@ -416,6 +417,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
       return {
         ...state,
         importAccessCodes: action.payload,
+      };
+    case AuthActionTypes.OVERVIEW_SUC:
+      return {
+        ...state,
+        overviewList: action.payload,
       };
     case AuthActionTypes.FORGET_PASS_SUC:
       return {
