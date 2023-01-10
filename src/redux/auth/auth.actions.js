@@ -47,22 +47,6 @@ export const signInVerifyFailure = error => ({
   payload: error,
 });
 
-//resent otp
-export const resentOtpRequest = payload => ({
-  type: AuthActionTypes.RESENT_OTP_REQUEST,
-  payload: payload,
-});
-
-export const resentOtpSuccess = user => ({
-  type: AuthActionTypes.RESENT_OTP_SUCCESS,
-  payload: user,
-});
-
-export const resentOtpFailure = error => ({
-  type: AuthActionTypes.RESENT_OTP_FAILURE,
-  payload: error,
-});
-
 // Sign OUT
 export const signOutRequest = payload => ({
   type: AuthActionTypes.SIGN_OUT_REQUEST,

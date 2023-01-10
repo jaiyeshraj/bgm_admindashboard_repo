@@ -91,11 +91,6 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         token: action.payload,
       };
-    case AuthActionTypes.RESENT_OTP_SUCCESS:
-      return {
-        ...state,
-        token: action.payload,
-      };
     case AuthActionTypes.SIGN_OUT_SUCCESS:
       return {
         ...state,
