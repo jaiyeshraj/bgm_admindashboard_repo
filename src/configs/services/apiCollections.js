@@ -17,6 +17,7 @@ const client1 = new ApiService({ baseURL: BASE_URL(), apiCall: 'videoStreamCall'
 const ApiCollections = {
   // *********** Auth Module ********
   login: params => client.post('auth/login', params),
+  signInVerify: params => client.post('auth/verify-email', params),
   singOut: params => client.get('auth/logout', params),
   createDepartment: params => client.imgPost(`super-admin/department/save`, params),
   listDepartment: params =>

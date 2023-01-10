@@ -31,6 +31,22 @@ export const signInFailure = error => ({
   payload: error,
 });
 
+// Sign Verify
+export const signInVerifyRequest = payload => ({
+  type: AuthActionTypes.SIGN_IN_VERIFY_REQ,
+  payload: payload,
+});
+
+export const signInVerifySuccess = user => ({
+  type: AuthActionTypes.SIGN_IN_VERIFY_SUC,
+  payload: user,
+});
+
+export const signInVerifyFailure = error => ({
+  type: AuthActionTypes.SIGN_IN_VERIFY_FAI,
+  payload: error,
+});
+
 // Sign OUT
 export const signOutRequest = payload => ({
   type: AuthActionTypes.SIGN_OUT_REQUEST,

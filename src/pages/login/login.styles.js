@@ -65,3 +65,11 @@ export const forgetPassword = styled.p`
   margin-right: 5px;
   cursor: pointer;
 `;
+export const ResentOtp = styled.p`
+  text-align: center;
+  color: #ccc;
+  margin-top: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+`;

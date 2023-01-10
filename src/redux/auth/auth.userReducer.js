@@ -86,6 +86,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         trainer_token: action.payload,
       };
+    case AuthActionTypes.SIGN_IN_VERIFY_SUC:
+      return {
+        ...state,
+        token: action.payload,
+      };
     case AuthActionTypes.SIGN_OUT_SUCCESS:
       return {
         ...state,

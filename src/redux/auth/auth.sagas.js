@@ -12,11 +12,29 @@ export function* signIn({ payload }) {
     const response = yield call(ApiCollections.login, payload.formValues);
     console.log(response, 'loginnn');
     yield put(AuthActions.signInSuccess(response.data));
+    yield put(AuthActions.loadingStop());
+    if (response && response.success) {
+      Swal.fire(response.message, 'success');
+    }
+  } catch (error) {
+    yield put(AuthActions.signInFailure(error));
+    yield put(AuthActions.loadingStop());
+  }
+}
+
+/*************************************************/
+export function* signInVerify({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    const response = yield call(ApiCollections.signInVerify, payload.formValues);
+
+    yield put(AuthActions.signInVerifySuccess(response.data.accessToken));
     localStorage.setItem('token', response.data.accessToken);
     localStorage.setItem('user_role', response.data.user_role);
     console.log(response.data.user_role, 'user_role');
     payload.func(response.data.user_role);
     yield put(AuthActions.loadingStop());
+
     if (response && response.success) {
       Swal.fire('Welcome!', 'You have successfully logged in!', 'success');
     } else {
@@ -27,14 +45,18 @@ export function* signIn({ payload }) {
       });
     }
   } catch (error) {
-    yield put(AuthActions.signInFailure(error));
-    yield put(AuthActions.loadingStop());
-    if (error?.response?.data?.message) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Login Failed',
-        text: error.response.data.message,
-      });
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.signInVerifyFailure(error));
+      yield put(AuthActions.loadingStop());
+      if (error?.response?.data?.message) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Login Failed',
+          text: error.response.data.message,
+        });
+      }
     }
   }
 }
@@ -1659,6 +1681,7 @@ export function* refreshToken() {
 export function* authSagas() {
   yield all([
     yield takeLatest(AuthActionTypes.SIGN_IN_REQUEST, signIn),
+    yield takeLatest(AuthActionTypes.SIGN_IN_VERIFY_REQ, signInVerify),
     yield takeLatest(AuthActionTypes.SIGN_OUT_REQUEST, signOut),
     yield takeLatest(AuthActionTypes.CREATE_DEPT_REQ, createDepartment),
     yield takeLatest(AuthActionTypes.LIST_DEPT_REQ, listDepartment),
