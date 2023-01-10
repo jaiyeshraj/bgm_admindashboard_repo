@@ -1071,6 +1071,22 @@ export const forgetPassFailure = error => ({
   payload: error,
 });
 
+// list OverView
+export const listOverviewRequest = payload => ({
+  type: AuthActionTypes.OVERVIEW_REQ,
+  payload: payload,
+});
+
+export const listOverviewSuccess = user => ({
+  type: AuthActionTypes.OVERVIEW_SUC,
+  payload: user,
+});
+
+export const listOverviewFailure = error => ({
+  type: AuthActionTypes.OVERVIEW_FAIL,
+  payload: error,
+});
+
 //REFRESH TOKEN
 export const refreshTokenRequest = () => ({
   type: AuthActionTypes.REFRESH_TOKEN_REQ,

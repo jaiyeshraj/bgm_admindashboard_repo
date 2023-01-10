@@ -1661,6 +1661,26 @@ export function* forgetPassword({ payload }) {
   }
 }
 
+/*************************************************/
+
+export function* getOverviewlist({ payload }) {
+  yield put(AuthActions.loadingStart());
+  try {
+    console.log('payload.data', payload);
+    const response = yield call(ApiCollections.getOverviewlist, payload);
+    console.log(response, 'rexxxsss');
+    yield put(AuthActions.listOverviewSuccess(response?.data));
+    yield put(AuthActions.loadingStop());
+  } catch (error) {
+    if (error?.response?.status === 401) {
+      yield put(AuthActions.refreshTokenRequest());
+    } else {
+      yield put(AuthActions.listOverviewFailure(error));
+      yield put(AuthActions.loadingStop());
+    }
+  }
+}
+
 /**************************************************/
 export function* refreshToken() {
   yield put(AuthActions.loadingStart());
@@ -1746,6 +1766,7 @@ export function* authSagas() {
     yield takeLatest(AuthActionTypes.EXPORT_CODES_REQ, exportCodes),
     yield takeLatest(AuthActionTypes.IMPORT_CODES_REQ, importCodes),
     yield takeLatest(AuthActionTypes.FORGET_PASS_REQ, forgetPassword),
+    yield takeLatest(AuthActionTypes.OVERVIEW_REQ, getOverviewlist),
     yield takeLatest(AuthActionTypes.REFRESH_TOKEN_REQ, refreshToken),
   ]);
 }

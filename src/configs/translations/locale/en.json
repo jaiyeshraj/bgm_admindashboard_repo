@@ -99,6 +99,17 @@
   "import_users": "Import Users:",
   "forget_pass": "Forget Password?",
   "resend_otp":"Resend OTP",
+  "total_admin":"Total Admin",
+  "total_company":"Total Company",
+  "total_article":"Total Article",
+  "total_video":"Total Video",
+  "total_webinar":"Total Webinar",
+  "total_feedback":"Total Feedback",
+  "total_Access_Codes": "Total Access Codes",
+  "generated_Codes":"Total Access Code Generated",
+  "Database_Codes":"Total Access Codes in DataBase",
+  "active_Codes":"Active Access Codes",
+  "inactive_Codes": "Inactive Access Codes",
   "msg.otp":"Please Enter your otp to continue",
 "Add_contact": "Contact Details"
 }
