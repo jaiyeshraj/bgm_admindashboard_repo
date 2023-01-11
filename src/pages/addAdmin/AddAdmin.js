@@ -28,7 +28,6 @@ const AddAdmin = props => {
   console.log(editData, 'editData');
 
   const [companyIds, setCompanyIds] = useState(editData ? editData.company : '');
-  const [status, setStatus] = useState(editData ? editData?.status : status);
   const [isVerify, setIsVerify] = useState(editData ? editData.isVerified : isVerify);
 
   useEffect(() => {
@@ -38,7 +37,6 @@ const AddAdmin = props => {
   useEffect(() => {
     if (editData) {
       setCompanyIds(editData.company);
-      setStatus(editData?.status);
       setIsVerify(editData?.isVerified);
     }
   }, [editData]);
@@ -96,7 +94,6 @@ const AddAdmin = props => {
     console.log(formData, values.firstName, values.lastName, values.email, values.password, 'formData');
 
     if (editData) {
-      formData.append('status', status);
       formData.append('isVerified', isVerify);
     }
 
@@ -210,32 +207,9 @@ const AddAdmin = props => {
                     ))}
                   </select>
                 </Grid>
-                <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>
+                {companyIds ? '' : <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>}
               </S.DropContainer>
 
-              {editData && (
-                <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Status:</S.Head>
-                  <div>
-                    <S.CheckBoxWrapper>
-                      <S.CheckBox
-                        id="checkbox"
-                        type="checkbox"
-                        checked={status}
-                        onChange={e => {
-                          console.log(e.target.checked, 'cccc');
-                          if (e.target.checked === true) {
-                            setStatus(true);
-                          } else {
-                            setStatus(false);
-                          }
-                        }}
-                      />
-                      <S.CheckBoxLabel htmlFor="checkbox" />
-                    </S.CheckBoxWrapper>
-                  </div>
-                </S.EditInputContainer>
-              )}
               {editData && (
                 <S.EditInputContainer>
                   <S.Head style={{ color: '#000' }}>Is Verify:</S.Head>

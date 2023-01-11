@@ -53,7 +53,7 @@ const AddVideos = props => {
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     video: editData || uploadListVideo?.data?.url ? null : Yup.mixed().required('Video Required'),
-    date: editData || editData?.date ? null : Yup.mixed().required('Date Required'),
+    date: editData || startDate ? null : Yup.mixed().required('Date Required'),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
@@ -148,7 +148,7 @@ const AddVideos = props => {
                   onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
                 />
                 <S.DatePickerWrapperStyles />
-                <S.ErrorMessage>{errors.date}</S.ErrorMessage>
+                {editData || startDate ? '' : <S.ErrorMessage>{errors.date}</S.ErrorMessage>}
               </S.EditInputContainer>
               <S.Head>Upload Video:</S.Head>
               <S.UploadContent onClick={() => videoUploader.current.click()}>
@@ -162,7 +162,7 @@ const AddVideos = props => {
 
                 <input hidden type="file" name="file" onChange={e => onChangefunc(e)} ref={videoUploader} />
               </S.UploadContent>
-              <S.ErrorMessage>{errors.video}</S.ErrorMessage>
+              {editData || uploadListVideo?.data?.url ? '' : <S.ErrorMessage>{errors.video}</S.ErrorMessage>}
 
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />
