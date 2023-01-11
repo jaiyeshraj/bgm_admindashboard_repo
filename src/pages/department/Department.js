@@ -37,7 +37,7 @@ const Department = () => {
   const [companyIds, setCompanyIds] = useState('');
 
   const totalDepartmentCount = useSelector(state => state.auth.getDeptList);
-  console.log('totalDepartmentCount', totalDepartmentCount);
+
   const totalPages_pre = totalDepartmentCount?.totalCount / limit;
   const totalPages = totalDepartmentCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
