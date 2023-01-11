@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import Pagination from '@material-ui/lab/Pagination';
 import { CSVLink } from 'react-csv';
+import { saveAs } from 'file-saver';
 
 //component
 import Layout from 'components/layout/Layout';
@@ -54,8 +55,8 @@ const AccessCodes = () => {
   }, [page]);
 
   useEffect(() => {
-    if (csvLink && csvLink.current && exportAccessCodes?.path) {
-      csvLink.current.link.click();
+    if (exportAccessCodes?.path) {
+      saveAs(exportAccessCodes?.path);
     }
   }, [exportAccessCodes?.path]);
 
@@ -70,6 +71,12 @@ const AccessCodes = () => {
       );
     }
   };
+
+  useEffect(() => {
+    setTimeout(() => {
+      dispatch(AuthActions.deleteCodesRequest());
+    }, 500);
+  }, [exportAccessCodes?.path]);
 
   return (
     <Layout heading={intl.formatMessage({ id: 'accesscodes' })}>
