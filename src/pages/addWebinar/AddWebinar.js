@@ -268,7 +268,7 @@ const AddWebinar = props => {
                   <S.UploadContentImage alt="image" ref={uploadedImage} src={editData ? getImageUrl(editData?.image) : UploadImage} />
                   <input hidden type="file" name="image" accept="image/*" onChange={handleWebImageUpload} ref={imageUploader} />
                 </S.UploadContent>
-                <S.ErrorMessage>{errors.image}</S.ErrorMessage>
+                {editData || uploadListImg?.data?.webinarImagepath ? '' : <S.ErrorMessage>{errors.image}</S.ErrorMessage>}
               </S.EditInputContainer>
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Title:</S.head>

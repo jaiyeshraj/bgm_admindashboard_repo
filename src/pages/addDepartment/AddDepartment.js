@@ -156,7 +156,7 @@ const AddDepartment = props => {
                     ))}
                   </select>
                 </Grid>
-                <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>
+                {editData || companyIds ? '' : <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>}
               </S.dropInputContainer>
 
               <S.Button type="submit">

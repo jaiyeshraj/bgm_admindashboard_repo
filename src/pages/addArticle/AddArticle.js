@@ -326,7 +326,7 @@ const AddArticle = props => {
                 <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(parentImage) : UploadImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
               </S.uploadContent>
-              <S.ErrorMessage>{errors.image}</S.ErrorMessage>
+              {editData || uploadListFile?.data?.path ? '' : <S.ErrorMessage>{errors.image}</S.ErrorMessage>}
 
               <S.EditInputContainer>
                 <S.head style={{ color: 'black' }}>Title:</S.head>
@@ -363,7 +363,7 @@ const AddArticle = props => {
                   onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
                 />
                 <S.DatePickerWrapperStyles />
-                <S.ErrorMessage>{errors.date}</S.ErrorMessage>
+                {editData || startDate ? '' : <S.ErrorMessage>{errors.date}</S.ErrorMessage>}
               </S.EditInputContainer>
 
               <S.editInputContainer>

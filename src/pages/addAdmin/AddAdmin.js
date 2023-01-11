@@ -210,7 +210,7 @@ const AddAdmin = props => {
                     ))}
                   </select>
                 </Grid>
-                <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>
+                {companyIds ? '' : <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>}
               </S.DropContainer>
 
               {editData && (

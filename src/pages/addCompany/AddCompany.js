@@ -94,6 +94,7 @@ const AddCompany = props => {
     companyCode: editData ? editData?.companyCode : '',
     logo: '',
   };
+
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     companyCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
@@ -152,7 +153,7 @@ const AddCompany = props => {
   return (
     <Layout heading={intl.formatMessage({ id: 'Add_company' })}>
       <S.FormContainer>
-        <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit}>
+        <Formik validationSchema={validationSchema} initialValues={initialValues} onSubmit={onFormSubmit} enableReinitialize>
           {({ handleSubmit, handleChange, errors, values }) => (
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.EditInputContainer>
@@ -186,7 +187,7 @@ const AddCompany = props => {
                 <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.logo) : UploadImage} />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
-              <S.ErrorMessage>{errors.logo}</S.ErrorMessage>
+              {editData || uploadCompImg?.data?.logoPath ? '' : <S.ErrorMessage>{errors.logo}</S.ErrorMessage>}
 
               <S.EditInputContainer>
                 <S.Head style={{ color: '#000' }}>Choose Color Code:</S.Head>
@@ -214,7 +215,7 @@ const AddCompany = props => {
                 </button>
 
                 {showColor && <SketchPicker color={background} onChangeComplete={handleChangeComplete} />}
-                <S.ErrorMessage>{errors.colorCode}</S.ErrorMessage>
+                {editData || background ? '' : <S.ErrorMessage>{errors.colorCode}</S.ErrorMessage>}
                 {editData && (
                   <S.EditInputContainer>
                     <S.Head style={{ color: '#000' }}>Status:</S.Head>
