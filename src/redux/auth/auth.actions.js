@@ -1039,6 +1039,12 @@ export const exportCodesFailure = error => ({
   payload: error,
 });
 
+// delete ACCESS CODES
+export const deleteCodesRequest = payload => ({
+  type: AuthActionTypes.DELETE_CODES_REQ,
+  payload: payload,
+});
+
 // IMPORT ACCESS CODES
 export const importCodesRequest = payload => ({
   type: AuthActionTypes.IMPORT_CODES_REQ,

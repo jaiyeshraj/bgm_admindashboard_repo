@@ -413,6 +413,11 @@ const userReducer = (state = INITIAL_STATE, action = {}) => {
         ...state,
         exportAccessCodes: action.payload,
       };
+    case AuthActionTypes.DELETE_CODES_REQ:
+      return {
+        ...state,
+        exportAccessCodes: [],
+      };
     case AuthActionTypes.IMPORT_CODES_SUC:
       return {
         ...state,
