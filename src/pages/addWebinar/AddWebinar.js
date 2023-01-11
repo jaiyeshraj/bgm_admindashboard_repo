@@ -116,8 +116,8 @@ const AddWebinar = props => {
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     link: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     image: editData || uploadListImg?.data?.webinarImagepath ? null : Yup.mixed().required('Image Required'),
-    startDate: editData || editData?.startDate ? null : Yup.mixed().required('Start Date Required'),
-    endDate: editData || editData?.endDate ? null : Yup.mixed().required('End Date Required'),
+    startDate: editData || startvalue ? null : Yup.mixed().required('Start Date Required'),
+    endDate: editData || endvalue ? null : Yup.mixed().required('End Date Required'),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
