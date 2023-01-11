@@ -37,6 +37,7 @@ const Department = () => {
   const [companyIds, setCompanyIds] = useState('');
 
   const totalDepartmentCount = useSelector(state => state.auth.getDeptList);
+  console.log('totalDepartmentCount', totalDepartmentCount);
   const totalPages_pre = totalDepartmentCount?.totalCount / limit;
   const totalPages = totalDepartmentCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
@@ -98,7 +99,7 @@ const Department = () => {
     dispatch(AuthActions.listDepartmentRequest({ skip: page, limit: limit, keyword: e.target.value, companyId: companyIds }));
   };
 
-  const names = ['Department Name', 'Department Code', 'Created At', 'Updated At', 'Actions'];
+  const names = ['Department Name', 'Department Code', 'Date', 'Actions'];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
@@ -153,8 +154,7 @@ const Department = () => {
             <S.td>{x?.department}</S.td>
 
             <S.td>{x?.departmentCode}</S.td>
-            <S.td>{moment(x?.createdAt).format('MM/DD/YYYY')}</S.td>
-            <S.td>{moment(x?.updatedAt).format('MM/DD/YYYY')}</S.td>
+            <S.td>{moment(x?.Date).format('MM/DD/YYYY')}</S.td>
 
             <S.td>
               <S.actionDiv>
