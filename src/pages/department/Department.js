@@ -14,7 +14,6 @@ import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
-import { MdVerified, MdCancel } from 'react-icons/md';
 
 //ROUTES
 import { ADD_DEPARTMENT } from '../../routes/routes';
@@ -99,7 +98,7 @@ const Department = () => {
     dispatch(AuthActions.listDepartmentRequest({ skip: page, limit: limit, keyword: e.target.value, companyId: companyIds }));
   };
 
-  const names = ['Department Name', 'Department Code', 'Created At', 'Updated At', 'Status', 'Actions'];
+  const names = ['Department Name', 'Department Code', 'Created At', 'Updated At', 'Actions'];
 
   return (
     <Layout heading={intl.formatMessage({ id: 'department' })}>
@@ -156,17 +155,7 @@ const Department = () => {
             <S.td>{x?.departmentCode}</S.td>
             <S.td>{moment(x?.createdAt).format('MM/DD/YYYY')}</S.td>
             <S.td>{moment(x?.updatedAt).format('MM/DD/YYYY')}</S.td>
-            <S.td>
-              {x?.status ? (
-                <>
-                  <MdVerified style={{ color: 'green' }} />
-                </>
-              ) : (
-                <>
-                  <MdCancel style={{ color: 'red' }} />
-                </>
-              )}
-            </S.td>
+
             <S.td>
               <S.actionDiv>
                 <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editDepartment(x)} />

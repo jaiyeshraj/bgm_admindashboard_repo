@@ -217,7 +217,7 @@ const AddCompany = props => {
                 <S.ErrorMessage>{errors.colorCode}</S.ErrorMessage>
                 {editData && (
                   <S.EditInputContainer>
-                    <S.Head style={{ color: '#000' }}>Status</S.Head>
+                    <S.Head style={{ color: '#000' }}>Status:</S.Head>
                     <div>
                       <S.CheckBoxWrapper>
                         <S.CheckBox
