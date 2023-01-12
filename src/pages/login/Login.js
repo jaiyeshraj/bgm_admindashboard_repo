@@ -25,6 +25,11 @@ const Login = () => {
   const dispatch = useDispatch();
   const loading = useSelector(state => state.auth.loading);
 
+  // const [email, setEmail] = React.useState('');
+  // const [pass, setPass] = React.useState('');
+
+  // const isValidUser = useSelector(state => state.Auth.responseStatus);
+
   const [otp, setOtp] = useState(null);
   const [showOTP, setShowOTP] = useState(null);
 
@@ -43,6 +48,16 @@ const Login = () => {
       history.push('/login');
     }
   };
+
+  // React.useEffect(() => {
+  //   if (isValidUser) {
+  //     setShowOTP(true);
+  //   } else {
+  //     setEmail('');
+  //     setPass('');
+  //     setShowOTP(false);
+  //   }
+  // }, [otp]);
 
   React.useEffect(() => {
     const isLoggedInLocal = window.localStorage.getItem('token');
@@ -125,6 +140,14 @@ const Login = () => {
       })
     );
   };
+
+  // const handleChange = e => {
+  //   if (e.target.type === 'email') {
+  //     setEmail(e.target.value);
+  //   } else {
+  //     setPass(e.target.value);
+  //   }
+  // };
 
   return (
     <S.LoginContainer>

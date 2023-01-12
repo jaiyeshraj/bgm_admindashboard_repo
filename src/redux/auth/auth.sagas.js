@@ -15,12 +15,61 @@ export function* signIn({ payload }) {
     yield put(AuthActions.loadingStop());
     if (response && response.success) {
       Swal.fire(response.message, 'success');
+    } else {
+      Swal.fire({
+        icon: 'error',
+        title: 'Login Failed',
+        text: response.message,
+      });
     }
   } catch (error) {
     yield put(AuthActions.signInFailure(error));
     yield put(AuthActions.loadingStop());
+    if (error?.response?.data?.message) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Login Failed',
+        text: error.response.data.message,
+      });
+    }
   }
 }
+
+// /*************************************************/
+
+// export function* signIn({ payload }) {
+//   yield put(AuthActions.loadingStart());
+//   try {
+//     const response = yield call(ApiCollections.login, payload.formValues);
+//     console.log(response, 'loginnn');
+//     yield put(AuthActions.signInSuccess(response.data));
+//     if (response.message) {
+//       yield put({
+//         isValidUser: response.success,
+//       });
+//     }
+//     yield put(AuthActions.loadingStop());
+//     if (response && response.success) {
+//       Swal.fire(response.message, 'success');
+//     } else {
+//       Swal.fire({
+//         icon: 'error',
+//         title: 'Login Failed',
+//         text: response.message,
+//       });
+//     }
+//   } catch (error) {
+//     yield put(AuthActions.signInFailure(error));
+//     yield put(AuthActions.loadingStop());
+//     if (error?.response?.data?.message) {
+//       Swal.fire({
+//         icon: 'error',
+//         title: 'Login Failed',
+//         text: error.response.data.message,
+//       });
+//     }
+//   }
+// }
 
 /*************************************************/
 export function* signInVerify({ payload }) {

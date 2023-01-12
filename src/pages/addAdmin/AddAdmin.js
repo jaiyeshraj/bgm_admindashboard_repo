@@ -176,7 +176,7 @@ const AddAdmin = props => {
                 {!editData && (
                   <input
                     style={{ borderRadius: '8px', border: '1px solid grey', width: '70%', padding: '12px 12px', fontSize: '16px' }}
-                    type="password"
+                    type="text"
                     name="password"
                     value={values.password}
                     error={errors.password}

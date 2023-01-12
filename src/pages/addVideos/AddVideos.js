@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useIntl } from 'react-intl';
 import * as S from './addVideos.styles';
 import { useDispatch, useSelector } from 'react-redux';
-import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { getImageUrl } from '../../configs/utils';
 import { useHistory } from 'react-router-dom';
@@ -19,7 +18,6 @@ import { Formik } from 'formik';
 import * as Yup from 'yup';
 import TranslationMessage from 'configs/translations/TranslationMessage';
 import * as AuthActions from 'redux/auth/auth.actions';
-import moment from 'moment';
 
 //ROUTES
 import { VIDEOS } from '../../routes/routes';
@@ -33,8 +31,6 @@ const AddVideos = props => {
 
   const editData = props?.location?.state;
   console.log(editData, 'SHGDX');
-  const [startDate, setStartDate] = useState(editData ? moment(editData.date).format('MM-DD-YYYY') : '');
-  console.log(startDate, 'startDate');
 
   const uploadListVideo = useSelector(state => state.auth.uploadListVideo);
   console.log('uploadListVideo', uploadListVideo);
@@ -53,7 +49,6 @@ const AddVideos = props => {
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
     video: editData || uploadListVideo?.data?.url ? null : Yup.mixed().required('Video Required'),
-    date: editData || startDate ? null : Yup.mixed().required('Date Required'),
   });
 
   const onFormSubmit = (values, { resetForm }) => {
@@ -61,7 +56,6 @@ const AddVideos = props => {
     const formData = new FormData();
     console.log('uploadListVideo', uploadListVideo);
     formData.append('title', values.title);
-    formData.append('date', startDate);
 
     if (uploadListVideo) {
       if (uploadListVideo?.data?.url) {
@@ -140,16 +134,7 @@ const AddVideos = props => {
                 />
                 <S.ErrorMessage>{errors.title}</S.ErrorMessage>
               </S.EditInputContainer>
-              <S.EditInputContainer>
-                <S.Head style={{ color: '#000' }}>Select Date:</S.Head>
-                <DatePicker
-                  wrapperClassName="date_picker full-width"
-                  value={startDate ? startDate : 'Click to Select Date'}
-                  onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
-                />
-                <S.DatePickerWrapperStyles />
-                {editData || startDate ? '' : <S.ErrorMessage>{errors.date}</S.ErrorMessage>}
-              </S.EditInputContainer>
+
               <S.Head>Upload Video:</S.Head>
               <S.UploadContent onClick={() => videoUploader.current.click()}>
                 <S.UploadContentVideo alt="image" src={editData ? getImageUrl(editData?.image) : UploadVideoImage} />
