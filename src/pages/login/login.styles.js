@@ -55,14 +55,9 @@ export const ErrorMessage = styled.p`
   font-size: 16px;
 `;
 
-export const forgetPassword = styled.p`
+export const forgetPassword = styled.span`
   color: red;
   font-size: 16px;
-  display: flex;
-  justify-content: flex-end;
-  margin-top: 25px;
-  margin-bottom: 0px;
-  margin-right: 5px;
   cursor: pointer;
 `;
 export const ResentOtp = styled.p`

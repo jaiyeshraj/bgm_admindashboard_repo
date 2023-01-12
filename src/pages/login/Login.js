@@ -190,10 +190,11 @@ const Login = () => {
                   </div>
                 )}
               </S.InputField>
-
-              <S.forgetPassword onClick={() => handleClick(values)}>
-                <TranslationMessage id="forget_pass" />
-              </S.forgetPassword>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', width: '100%' }}>
+                <S.forgetPassword onClick={() => handleClick(values)}>
+                  <TranslationMessage id="forget_pass" />
+                </S.forgetPassword>
+              </div>
 
               <S.Button type="submit">
                 <TranslationMessage id="button.login" />

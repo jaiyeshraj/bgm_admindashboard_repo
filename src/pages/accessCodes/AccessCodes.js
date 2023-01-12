@@ -44,6 +44,7 @@ const AccessCodes = () => {
   const handleChange = e => {
     console.log(e.target.value, 'eeee');
     dispatch(AuthActions.listAccessRequest({ skip: page, limit: limit, keyword: e.target.value }));
+    setPage(1);
   };
 
   const editAccess = editData => {

@@ -51,7 +51,8 @@ export const UploadContent = styled.div`
   position: relative;
   border: 1px dashed #ced4da;
   flex-direction: column;
-  width: 20%;
+  width: fit-content;
+  padding: 10px;
 `;
 
 export const UploadContentImg = styled.img`

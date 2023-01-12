@@ -183,8 +183,13 @@ const AddCompany = props => {
                 <S.ErrorMessage>{errors.companyCode}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.Head>Company Logo:</S.Head>
-              <S.UploadContent onClick={() => imageUploader.current.click()}>
-                <S.UploadContentImg ref={uploadedImage} alt="image" src={editData ? getImageUrl(editData?.logo) : UploadImage} />
+              <S.UploadContent onClick={() => imageUploader.current.click()} style={{ width: !editData && '200px' }}>
+                <S.UploadContentImg
+                  ref={uploadedImage}
+                  alt="image"
+                  src={editData ? getImageUrl(editData?.logo) : UploadImage}
+                  style={{ height: editData ? '100px' : '50px', width: editData ? '150px' : '50px' }}
+                />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>
               {editData || uploadCompImg?.data?.logoPath ? '' : <S.ErrorMessage>{errors.logo}</S.ErrorMessage>}

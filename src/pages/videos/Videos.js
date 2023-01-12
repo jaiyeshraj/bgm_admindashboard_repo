@@ -40,6 +40,7 @@ const Videos = () => {
   const handleChange = e => {
     console.log(e.target.value, 'eeee');
     dispatch(AuthActions.listVideoRequest({ skip: page, limit: limit, keyword: e.target.value }));
+    setPage(1);
   };
 
   const handleCancel = () => setShow(false);
