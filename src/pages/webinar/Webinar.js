@@ -28,7 +28,7 @@ const Webinar = () => {
   const totalPages = totalWebinarCount?.totalCount % limit === 0 ? totalPages_pre : Math.trunc(totalPages_pre) + 1;
 
   const getWebinarList = useSelector(state => state.auth.getWebinarList);
-  console.log('getWebinarList', getWebinarList);
+  console.log(' ', getWebinarList);
   const names = ['First Name', 'Last Name', 'Title', 'Image', 'LinK', 'Created At', 'Actions'];
 
   const handleChange = e => {

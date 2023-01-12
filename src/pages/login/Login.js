@@ -81,7 +81,6 @@ const Login = () => {
           },
         })
       );
-      setShowOTP(true);
     } else {
       if (otp.length === 5) {
         dispatch(

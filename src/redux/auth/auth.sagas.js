@@ -15,10 +15,26 @@ export function* signIn({ payload }) {
     yield put(AuthActions.loadingStop());
     if (response && response.success) {
       Swal.fire(response.message, 'success');
+      if (payload.func) {
+        payload.func();
+      }
+    } else {
+      Swal.fire({
+        icon: 'error',
+        title: 'Login Failed',
+        text: response.message,
+      });
     }
   } catch (error) {
     yield put(AuthActions.signInFailure(error));
     yield put(AuthActions.loadingStop());
+    if (error?.response?.data?.message) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Login Failed',
+        text: error.response.data.message,
+      });
+    }
   }
 }
 
