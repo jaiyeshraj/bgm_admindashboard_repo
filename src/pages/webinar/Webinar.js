@@ -34,6 +34,7 @@ const Webinar = () => {
   const handleChange = e => {
     console.log(e.target.value, 'eeee');
     dispatch(AuthActions.listWebinarRequest({ skip: page, limit: limit, keyword: e.target.value }));
+    setPage(1);
   };
 
   const [show, setShow] = useState(false);

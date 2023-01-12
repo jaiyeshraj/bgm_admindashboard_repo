@@ -36,6 +36,7 @@ const Article = () => {
   const handleChange = e => {
     console.log(e.target.value, 'eeee');
     dispatch(AuthActions.listArticleRequest({ skip: page, limit: limit, keyword: e.target.value }));
+    setPage(1);
   };
 
   const [show, setShow] = useState(false);

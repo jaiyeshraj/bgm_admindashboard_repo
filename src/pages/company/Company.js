@@ -32,8 +32,11 @@ const Company = () => {
   const names = ['Company Name', 'Company Logo', 'Company Code', 'Color Code', 'Status', 'Actions'];
 
   const handleChange = e => {
-    console.log(e.target.value, 'eeee');
-    dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: e.target.value }));
+    console.log(typeof e.target.value, 'eeee');
+    if (typeof e.target.value === 'string') {
+      dispatch(AuthActions.listCompanyRequest({ skip: page, limit: limit, keyword: e.target.value }));
+      setPage(1);
+    }
   };
 
   const [show, setShow] = useState(false);

@@ -33,6 +33,7 @@ const WebinarLikes = () => {
 
   const handleChange = e => {
     dispatch(AuthActions.likeWebRequest({ skip: page, limit: limit, keyword: e.target.value }));
+    setPage(1);
   };
 
   const names = ['Title', 'created At', 'web StartDate', 'web EndDatete', 'Total Likes'];
