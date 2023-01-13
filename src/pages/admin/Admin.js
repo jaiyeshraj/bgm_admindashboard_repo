@@ -11,7 +11,6 @@ import moment from 'moment';
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
-import { MdVerified, MdCancel } from 'react-icons/md';
 
 //ROUTES
 import { ADD_ADMIN } from '../../routes/routes';
@@ -40,7 +39,7 @@ const Admin = () => {
   const [adminId, setAdminId] = useState('');
   console.log(adminId, 'adminId');
 
-  const names = ['Frist Name', 'Last Name', 'Company', 'Email Address', 'Is Verified', 'Date', 'Actions'];
+  const names = ['Frist Name', 'Last Name', 'Company', 'Email Address', 'Date', 'Actions'];
 
   const editAdmin = editData => {
     history.push({ pathname: ADD_ADMIN, state: editData });
@@ -111,17 +110,6 @@ const Admin = () => {
               <S.td>{x?.lastName}</S.td>
               <S.td>{x?.company}</S.td>
               <S.td>{x?.email}</S.td>
-              <S.td>
-                {x?.isVerified ? (
-                  <>
-                    <MdVerified style={{ color: 'green' }} />
-                  </>
-                ) : (
-                  <>
-                    <MdCancel style={{ color: 'red' }} />
-                  </>
-                )}
-              </S.td>
               <S.td>{moment(x?.date).format('MM/DD/YYYY')}</S.td>
               <S.td>
                 <S.actionDiv>

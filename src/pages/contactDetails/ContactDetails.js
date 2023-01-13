@@ -3,7 +3,6 @@ import { useIntl } from 'react-intl';
 import * as S from './contactDetails.styles';
 import { useHistory } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import CustomModal from 'components/modal/Modal';
 
 //ROUTES
 import { ADD_CONTACT } from '../../routes/routes';
@@ -12,7 +11,7 @@ import { ADD_CONTACT } from '../../routes/routes';
 import Layout from 'components/layout/Layout';
 import * as AuthActions from 'redux/auth/auth.actions';
 
-import { AiOutlineEdit, AiOutlineDelete } from 'react-icons/ai';
+import { AiOutlineEdit } from 'react-icons/ai';
 
 const ContactDetails = () => {
   const intl = useIntl();
@@ -20,32 +19,6 @@ const ContactDetails = () => {
   const dispatch = useDispatch();
   const getContactList = useSelector(state => state.auth.getContactList);
   console.log(getContactList, 'dfcszfcsf');
-
-  const [show, setShow] = useState(false);
-
-  const handleCancel = () => setShow(false);
-  const [contactId, setContactId] = useState('');
-
-  console.log(contactId, 'contactId');
-
-  const deleteItem = val => {
-    setContactId(val);
-    setShow(true);
-  };
-
-  const handleDelete = () => {
-    const functionStateUpdate = () => {
-      dispatch(AuthActions.listContactRequest());
-    };
-
-    dispatch(
-      AuthActions.deleteContactRequest({
-        id: contactId,
-        functionStateUpdate,
-      })
-    );
-    setShow(false);
-  };
 
   const editContact = editData => {
     history.push({ pathname: ADD_CONTACT, state: editData });
@@ -59,16 +32,6 @@ const ContactDetails = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'contact_details' })}>
-      <CustomModal
-        confirmBtn
-        show={show}
-        handleOk={handleDelete}
-        handleCancel={handleCancel}
-        heading={intl.formatMessage({ id: 'delete_warning' })}
-      />
-      <S.buttonContainer>
-        <S.button onClick={() => history.push(ADD_CONTACT)}>Add Contacts</S.button>
-      </S.buttonContainer>
       <S.table className="table">
         <thead className="table-th">
           <S.tr>
@@ -88,13 +51,6 @@ const ContactDetails = () => {
               <S.td>
                 <S.actionDiv>
                   <AiOutlineEdit style={{ marginRight: '16px' }} size={18} color={'#2196f3'} onClick={() => editContact(x)} />
-                  <AiOutlineDelete
-                    size={18}
-                    color={'#ff1931'}
-                    onClick={() => {
-                      deleteItem(x._id);
-                    }}
-                  />
                 </S.actionDiv>
               </S.td>
             </S.tr>

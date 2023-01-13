@@ -73,7 +73,9 @@ const AddChallanges = props => {
   };
 
   const validationSchema = Yup.object({
-    targetSteps: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    targetSteps: Yup.string()
+      .required(intl.formatMessage({ id: 'required_msg' }))
+      .test('Is positive?', 'ERROR: The number must be greater than 0!', value => value > 0),
   });
 
   return (
@@ -101,6 +103,8 @@ const AddChallanges = props => {
                   style={{ borderRadius: '8px', border: '1px solid grey', width: '30%', padding: '12px 12px', fontSize: '16px' }}
                   type="number"
                   name="targetSteps"
+                  // min="0"
+                  // oninput="validity.valid||(value='');"
                   value={values.targetSteps}
                   error={errors.targetSteps}
                   onChange={handleChange}

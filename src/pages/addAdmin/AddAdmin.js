@@ -28,7 +28,6 @@ const AddAdmin = props => {
   console.log(editData, 'editData');
 
   const [companyIds, setCompanyIds] = useState(editData ? editData.company : '');
-  const [isVerify, setIsVerify] = useState(editData ? editData.isVerified : isVerify);
 
   useEffect(() => {
     dispatch(AuthActions.getOneAdminRequest());
@@ -37,7 +36,6 @@ const AddAdmin = props => {
   useEffect(() => {
     if (editData) {
       setCompanyIds(editData.company);
-      setIsVerify(editData?.isVerified);
     }
   }, [editData]);
 
@@ -92,10 +90,6 @@ const AddAdmin = props => {
 
     formData.append('companyId', companyIds);
     console.log(formData, values.firstName, values.lastName, values.email, values.password, 'formData');
-
-    if (editData) {
-      formData.append('isVerified', isVerify);
-    }
 
     if (editData) {
       dispatch(
@@ -209,30 +203,6 @@ const AddAdmin = props => {
                 </Grid>
                 {companyIds ? '' : <S.ErrorMessage>{errors.companyId}</S.ErrorMessage>}
               </S.DropContainer>
-
-              {editData && (
-                <S.EditInputContainer>
-                  <S.Head style={{ color: '#000' }}>Is Verify:</S.Head>
-                  <div>
-                    <S.CheckBoxWrapper>
-                      <S.CheckBox
-                        id="verify"
-                        type="checkbox"
-                        checked={isVerify}
-                        onChange={e => {
-                          console.log(e.target.checked, 'cccc');
-                          if (e.target.checked === true) {
-                            setIsVerify(true);
-                          } else {
-                            setIsVerify(false);
-                          }
-                        }}
-                      />
-                      <S.CheckBoxLabel htmlFor="verify" />
-                    </S.CheckBoxWrapper>
-                  </div>
-                </S.EditInputContainer>
-              )}
 
               <S.Button type="submit">
                 <TranslationMessage id="button.save" />

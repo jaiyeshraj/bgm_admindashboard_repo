@@ -44,6 +44,8 @@ export const table = styled.table`
   border-collapse: collapse;
   font-family: Inter;
   width: 100%;
+  margin-top: 60px;
+}
 `;
 export const ActionDiv = styled.div`
   cursor: pointer;

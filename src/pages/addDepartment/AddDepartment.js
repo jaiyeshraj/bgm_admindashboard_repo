@@ -60,7 +60,9 @@ const AddDepartment = props => {
 
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    departmentCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    departmentCode: Yup.string()
+      .required(intl.formatMessage({ id: 'required_msg' }))
+      .max(3, intl.formatMessage({ id: 'max_dept_code' })),
     companyId: editData || companyIds ? null : Yup.mixed().required('Company Required'),
   });
 

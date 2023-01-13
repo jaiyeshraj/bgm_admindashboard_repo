@@ -57,8 +57,12 @@ export const UploadContent = styled.div`
 
 export const UploadContentImg = styled.img`
   height: 30px;
-
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
   cursor: pointer;
+  border-radius: 12px;
 `;
 export const Head = styled.h1`
   font-size: 18px;
@@ -93,9 +97,9 @@ export const UploadContentImage = styled.img`
   position: absolute;
 `;
 export const UploadContentImagePlayer = styled.img`
-  width: 50%;
+  // width: 50%;
   cursor: pointer;
-  height: 50%;
+  // height: 50%;
 `;
 export const uploadContent = styled.div`
   display: flex;

@@ -154,7 +154,7 @@ const Department = () => {
             <S.td>{x?.department}</S.td>
 
             <S.td>{x?.departmentCode}</S.td>
-            <S.td>{moment(x?.Date).format('MM/DD/YYYY')}</S.td>
+            <S.td>{moment(x?.date).format('MM/DD/YYYY')}</S.td>
 
             <S.td>
               <S.actionDiv>
