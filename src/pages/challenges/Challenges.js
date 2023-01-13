@@ -32,9 +32,6 @@ const Challenges = () => {
 
   return (
     <Layout heading={intl.formatMessage({ id: 'challenges' })}>
-      <S.buttonContainer>
-        <S.button onClick={() => history.push(ADD_CHALLENGES)}>Add Challenges</S.button>
-      </S.buttonContainer>
       <S.table className="table">
         <thead className="table-th">
           <S.tr>

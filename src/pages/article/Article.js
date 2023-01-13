@@ -31,7 +31,7 @@ const Article = () => {
 
   const getArticleList = useSelector(state => state.auth.getArticleList);
   console.log('getArticleList', getArticleList);
-  const names = ['Company Name', 'Image', 'Title', 'Date', 'Status', 'Actions'];
+  const names = ['Written By', 'Image', 'Title', 'Date', 'Status', 'Actions'];
 
   const handleChange = e => {
     console.log(e.target.value, 'eeee');

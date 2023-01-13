@@ -229,7 +229,15 @@ const AddArticle = props => {
     return (
       <div>
         <S.uploadContent onClick={() => imageArtUploader.current[key].current.click()}>
-          <S.UploadContentImg ref={uploadArtImg.current[key]} alt="image" src={value ? getImageUrl(value) : UploadImage} />
+          <S.UploadContentImg
+            ref={uploadArtImg.current[key]}
+            alt="image"
+            src={value ? getImageUrl(value) : UploadImage}
+            style={{
+              height: editData || upArticleImg.length > 0 ? '100%' : '50px',
+              width: editData || upArticleImg.length > 0 ? '100%' : '50px',
+            }}
+          />
           <input
             hidden
             type="file"
@@ -259,7 +267,7 @@ const AddArticle = props => {
         <TextArea
           type="text"
           value={value}
-          style={{ border: '1px solid grey', width: '70%', fontSize: '16px' }}
+          style={{ border: '1px solid grey', width: '70%', fontSize: '16px', fontFamily: 'Inter' }}
           onChange={e => handleTxtChange(e, key)}
         />
         <button
@@ -322,8 +330,15 @@ const AddArticle = props => {
             <S.Form noValidate autoComplete="off" onSubmit={handleSubmit}>
               <S.head>Title Image:</S.head>
               <S.uploadContent onClick={() => imageUploader.current.click()}>
-                {/* <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(parentImage) : parentImage} /> */}
-                <S.UploadContentImg ref={uploadArticleImg} alt="image" src={editData ? getImageUrl(parentImage) : UploadImage} />
+                <S.UploadContentImg
+                  ref={uploadArticleImg}
+                  alt="image"
+                  src={editData ? getImageUrl(parentImage) : UploadImage}
+                  style={{
+                    height: editData || uploadImg.length > 0 ? '100%' : '50px',
+                    width: editData || uploadImg.length > 0 ? '100%' : '50px',
+                  }}
+                />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleArticleImgUpd} ref={imageUploader} />
               </S.uploadContent>
               {editData || uploadListFile?.data?.path ? '' : <S.ErrorMessage>{errors.image}</S.ErrorMessage>}
@@ -360,6 +375,7 @@ const AddArticle = props => {
                 <DatePicker
                   wrapperClassName="date_picker full-width"
                   value={startDate ? startDate : 'Click to Select Date'}
+                  minDate={moment().toDate()}
                   onChange={date => setStartDate(moment(date).format('MM-DD-YYYY'))}
                 />
                 <S.DatePickerWrapperStyles />

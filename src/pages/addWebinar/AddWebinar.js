@@ -231,7 +231,7 @@ const AddWebinar = props => {
         <TextArea
           type="text"
           value={value}
-          style={{ border: '1px solid grey', width: '70%', fontSize: '16px' }}
+          style={{ border: '1px solid grey', width: '70%', fontSize: '16px', fontFamily: 'Inter' }}
           onChange={e => handleContentChange(e, key)}
         />
         <button
@@ -265,7 +265,15 @@ const AddWebinar = props => {
               <S.EditInputContainer>
                 <S.head>Upload Image:</S.head>
                 <S.UploadContent onClick={() => imageUploader.current.click()}>
-                  <S.UploadContentImage alt="image" ref={uploadedImage} src={editData ? getImageUrl(editData?.image) : UploadImage} />
+                  <S.UploadContentImage
+                    alt="image"
+                    ref={uploadedImage}
+                    src={editData ? getImageUrl(editData?.image) : UploadImage}
+                    style={{
+                      height: editData || webUpImg.length > 0 ? '100%' : '50px',
+                      width: editData || webUpImg.length > 0 ? '100%' : '50px',
+                    }}
+                  />
                   <input hidden type="file" name="image" accept="image/*" onChange={handleWebImageUpload} ref={imageUploader} />
                 </S.UploadContent>
                 {editData || uploadListImg?.data?.webinarImagepath ? '' : <S.ErrorMessage>{errors.image}</S.ErrorMessage>}
@@ -299,14 +307,24 @@ const AddWebinar = props => {
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select Start Date & Time:</S.head>
-                <DateTimePicker wrapperClassName="date_picker full-width" onChange={date => setStartValue(date)} value={startvalue} />
+                <DateTimePicker
+                  wrapperClassName="date_picker full-width"
+                  onChange={date => setStartValue(date)}
+                  minDate={moment().toDate()}
+                  value={startvalue}
+                />
                 <S.DatePickerWrapperStyles />
                 <S.ErrorMessage>{errors.startDate}</S.ErrorMessage>
               </S.EditInputContainer>
 
               <S.EditInputContainer>
                 <S.head style={{ color: '#000' }}>Select End Date & Time:</S.head>
-                <DateTimePicker wrapperClassName="date_picker full-width" onChange={date => setEndValue(date)} value={endvalue} />
+                <DateTimePicker
+                  wrapperClassName="date_picker full-width"
+                  onChange={date => setEndValue(date)}
+                  minDate={moment().toDate()}
+                  value={endvalue}
+                />
                 <S.DatePickerWrapperStyles />
                 <S.ErrorMessage>{errors.endDate}</S.ErrorMessage>
               </S.EditInputContainer>

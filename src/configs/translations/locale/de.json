@@ -104,9 +104,11 @@
   "total_feedback":"Gesamtes Feedback",
   "total_Access_Codes": "Zugangscodes insgesamt",
   "generated_Codes":"Gesamtzugangscode generiert",
-  "Database_Codes":"Zugangscodes in der Datenbank insgesamt",
+  "Database_Codes":"Gesamtzahl der von der Verwaltung zugewiesenen Zugangscodes",
   "active_Codes":"Aktive Zugangscodes",
   "inactive_Codes": "Inaktive Zugangscodes",
   "msg.otp":"Bitte geben Sie Ihre E-Mail-Adresse ein, um fortzufahren",
+  "max_code": "Maximal 3 Zeichen Unternehmenscode sind erlaubt",
+  "max_dept_code":"Maximal 3 Zeichen Abteilungscode ist erlaubt",
   "department": "Abteilung"
 }

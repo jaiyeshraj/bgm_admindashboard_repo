@@ -97,7 +97,9 @@ const AddCompany = props => {
 
   const validationSchema = Yup.object({
     name: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    companyCode: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    companyCode: Yup.string()
+      .required(intl.formatMessage({ id: 'required_msg' }))
+      .max(3, intl.formatMessage({ id: 'max_code' })),
     logo: editData || uploadCompImg?.data?.logoPath ? null : Yup.mixed().required('Logo Required'),
     colorCode: editData || background ? null : Yup.mixed().required('Color Code Required'),
   });
@@ -179,16 +181,17 @@ const AddCompany = props => {
                   value={values.companyCode}
                   onChange={handleChange}
                   placeholder={intl.formatMessage({ id: 'ph.code' })}
+                  max="3"
                 />
                 <S.ErrorMessage>{errors.companyCode}</S.ErrorMessage>
               </S.EditInputContainer>
               <S.Head>Company Logo:</S.Head>
-              <S.UploadContent onClick={() => imageUploader.current.click()} style={{ width: !editData && '200px' }}>
+              <S.UploadContent onClick={() => imageUploader.current.click()} style={{ width: !editData && '200px', padding: '1px' }}>
                 <S.UploadContentImg
                   ref={uploadedImage}
                   alt="image"
                   src={editData ? getImageUrl(editData?.logo) : UploadImage}
-                  style={{ height: editData ? '100px' : '50px', width: editData ? '150px' : '50px' }}
+                  style={{ height: editData || uploadImg.length > 0 ? '100%' : '50px', width: editData || uploadImg.length > 0 ? '100%' : '50px' }}
                 />
                 <input hidden type="file" name="image" accept="image/*" onChange={handleImageUpload} ref={imageUploader} />
               </S.UploadContent>

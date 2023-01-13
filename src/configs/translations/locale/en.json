@@ -106,9 +106,11 @@
   "total_feedback":"Total Feedback",
   "total_Access_Codes": "Total Access Codes",
   "generated_Codes":"Total Access Code Generated",
-  "Database_Codes":"Total Access Codes in DataBase",
+  "Database_Codes":"Total Access codes Assigned by Admin",
   "active_Codes":"Active Access Codes",
   "inactive_Codes": "Inactive Access Codes",
   "msg.otp":"Please Enter your otp to continue",
+  "max_code": "Maximum 3 character Company Code is allowed",
+  "max_dept_code":"Maximum 3 character Department Code is allowed",
 "Add_contact": "Contact Details"
 }
