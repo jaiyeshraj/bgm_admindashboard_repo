@@ -114,7 +114,12 @@ const AddWebinar = props => {
 
   const validationSchema = Yup.object({
     title: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
-    link: Yup.string().required(intl.formatMessage({ id: 'required_msg' })),
+    link: Yup.string()
+      .matches(
+        /((https?):\/\/)?(www.)?[a-z0-9]+(\.[a-z]{2,}){1,3}(#?\/?[a-zA-Z0-9#]+)*\/?(\?[a-zA-Z0-9-_]+=[a-zA-Z0-9-%]+&?)?$/,
+        'Enter correct url!'
+      )
+      .required('Please enter website'),
     image: editData || uploadListImg?.data?.webinarImagepath ? null : Yup.mixed().required('Image Required'),
     startDate: editData || startvalue ? null : Yup.mixed().required('Start Date Required'),
     endDate: editData || endvalue ? null : Yup.mixed().required('End Date Required'),

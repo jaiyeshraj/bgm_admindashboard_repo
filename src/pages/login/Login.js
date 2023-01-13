@@ -146,46 +146,7 @@ const Login = () => {
 
   return (
     <>
-      {/* <Modal title="Basic Modal" open={isModalOpen} onOk={handleOk} onCancel={handleCancel}>
-        <div>
-          <input
-            style={{ borderRadius: '6px', width: '90%', padding: '6px 6px', border: '1px solid grey', fontSize: '16px' }}
-            type="email"
-            name="title"
-            placeholder=""
-            required
-            onChange={e => setPassEmail(e.target.value)}
-          />
-          <button style={{ marginTop: '6px' }} onClick={handleClick}>
-            Forgot Password
-          </button>
-
-          {false && (
-            <input
-              style={{ borderRadius: '8px', width: '70%', padding: '12px 12px', border: '1px solid grey', fontSize: '16px' }}
-              type="password"
-              name="title"
-              placeholder="Temporary password"
-            />
-          )}
-        </div>
-      </Modal> */}
-
-      <Modal
-        title="Forgot Password"
-        open={isModalOpen}
-        onOk={handleOk}
-        onCancel={handleCancel}
-        // visible={isModalVisible}
-        okText={'Submit'}
-        cancelText={'Cancel'}
-        centered
-        okButtonProps={
-          {
-            // disabled: /\S+@\S+\.\S+/.test(passEmail) ? false : true,
-          }
-        }
-      >
+      <Modal title="Forgot Password" open={isModalOpen} onOk={handleOk} onCancel={handleCancel} okText={'Submit'} cancelText={'Cancel'} centered>
         <div>
           <label>Email: </label>
           <Input
