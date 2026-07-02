@@ -593,7 +593,7 @@ export function* listAdmin({ payload }) {
   try {
     console.log('payload.data', payload);
     const response = yield call(ApiCollections.listAdmin, payload);
-    console.log(response, 'rexxxsss');
+    console.log(response, 'rexss');
     yield put(AuthActions.listAdminSuccess(response?.data));
     yield put(AuthActions.loadingStop());
   } catch (error) {
@@ -606,7 +606,7 @@ export function* listAdmin({ payload }) {
   }
 }
 
-/*************************************************/
+/************************************************* /
 
 export function* getOneAdmin({ payload }) {
   yield put(AuthActions.loadingStart());
